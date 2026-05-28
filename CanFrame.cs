@@ -8,7 +8,7 @@ namespace W12_7S
 {
     internal class CanFrame
     {
-        public uint Id { get; set; }//CAN ID
+        public uint CanId { get; set; }//CAN ID
         public byte[] Data { get; set; } = new byte[8];//CAN数据
         public byte DataLength { get; set; }//CAN数据长度
         public DateTime Timestamp { get; set; }//时间戳

@@ -19,7 +19,7 @@ namespace W12_7S
                 return false;
             }
 
-            switch (frame.Id)
+            switch (frame.CanId)
             {
                 case TelemetryFrame1Id:
                     ParseTelemetryFrame1(frame.Data, telemetry);
