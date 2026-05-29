@@ -75,6 +75,7 @@ namespace W12_7S
             panelHistoryPlaceholder = new Panel();
             tabPageDebug = new TabPage();
             panelDebugPlaceholder = new Panel();
+            button2 = new Button();
             statusStrip1.SuspendLayout();
             tabControl1.SuspendLayout();
             tabPageRealtime.SuspendLayout();
@@ -462,6 +463,7 @@ namespace W12_7S
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(button2);
             groupBox1.Controls.Add(button1);
             groupBox1.Controls.Add(cB_BaudRate);
             groupBox1.Controls.Add(cB_Channel);
@@ -476,9 +478,9 @@ namespace W12_7S
             // 
             // button1
             // 
-            button1.Location = new Point(246, 37);
+            button1.Location = new Point(240, 36);
             button1.Name = "button1";
-            button1.Size = new Size(96, 76);
+            button1.Size = new Size(96, 39);
             button1.TabIndex = 4;
             button1.Text = "连接can";
             button1.UseVisualStyleBackColor = true;
@@ -560,6 +562,16 @@ namespace W12_7S
             panelDebugPlaceholder.Size = new Size(1168, 668);
             panelDebugPlaceholder.TabIndex = 0;
             // 
+            // button2
+            // 
+            button2.Location = new Point(240, 85);
+            button2.Name = "button2";
+            button2.Size = new Size(96, 39);
+            button2.TabIndex = 5;
+            button2.Text = "随机数据";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
@@ -634,6 +646,7 @@ namespace W12_7S
         private DataGridViewTextBoxColumn Column1;
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column3;
+        private Button button2;
     }
 }
 

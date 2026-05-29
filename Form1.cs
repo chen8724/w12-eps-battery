@@ -5,6 +5,7 @@ namespace W12_7S
         private readonly CanDevice _canDevice = new CanDevice();
         private readonly BatteryProtocolParser _bPP = new BatteryProtocolParser();
         private readonly BatteryTelemetry _bT = new BatteryTelemetry();
+        private readonly FrameQueue _frameQueue = new FrameQueue();
         private readonly CanConfig _canConfig = new CanConfig();
         private const int TrendPointLimit = 50;
         private const uint TrendSourceFrameId = 0x00440040;
@@ -124,18 +125,8 @@ namespace W12_7S
             button1.Text = "连接CAN";
             UpdateConnectionStatus("已断开");
         }
-        private void timer_rec_Tick(object sender, EventArgs e)
+        private void ProcessFrames(List<CanFrame> frames)
         {
-            if (!_canDevice.IsConnected)
-            {
-                timer_rec.Stop();
-                _timerSend.Stop();
-                button1.Text = "连接CAN";
-                UpdateConnectionStatus("已断开");
-                return;
-            }
-
-            List<CanFrame> frames = _canDevice.receiveframe();
             bool hasNewVoltageCurrent = false;
 
             foreach (var frame in frames)
@@ -154,10 +145,29 @@ namespace W12_7S
                 AppendTrendPoint();
                 RefreshTrendChart();
             }
+        }
+        private void timer_rec_Tick(object sender, EventArgs e)
+        {
+            if (!_canDevice.IsConnected)
+            {
+                timer_rec.Stop();
+                _timerSend.Stop();
+                button1.Text = "连接CAN";
+                UpdateConnectionStatus("已断开");
+                return;
+            }
 
+            List<CanFrame> frames = _canDevice.receiveframe();
+            ProcessFrames(frames);
             UpdateConnectionStatus("已连接");
         }
 
+        private void button2_Click(object sender, EventArgs e)
+        {
+            List<CanFrame> frames = _frameQueue.CreateRandomTelemetryFrames();
+            ProcessFrames(frames);
+            UpdateConnectionStatus("随机数据");
+        }
         private void timer_send_Tick(object? sender, EventArgs e)
         {
             if (!_canDevice.IsConnected)
