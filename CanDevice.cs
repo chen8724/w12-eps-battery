@@ -143,14 +143,14 @@ namespace W12_7S
 
             return canObj;
         }
-        public void sendframe(CanFrame frame)
+        public bool sendframe(CanFrame frame)
         {
             try
             {
                 if (!IsConnected)
                 {
                     Console.WriteLine("设备未连接，无法发送");
-                    return;
+                    return false;
                 }
 
                 VCI_CAN_OBJ canObj = ConvertToVCICANObj(frame);
@@ -160,13 +160,18 @@ namespace W12_7S
                 if (result == 0)
                 {
                     Console.WriteLine($"发送失败，返回值: {result}");
+                    return false;
                 }
+
+                return true;
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"发送CAN帧失败: {ex.Message}");
+                return false;
             }
         }
+
         // Form1 的定时器固定时间调用该方法，本次收到多少帧就返回多少帧
         public List<CanFrame> receiveframe()
         {

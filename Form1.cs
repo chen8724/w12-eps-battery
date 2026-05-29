@@ -7,6 +7,15 @@ namespace W12_7S
         private readonly BatteryTelemetry _bT = new BatteryTelemetry();
         private readonly CanConfig _canConfig = new CanConfig();
         private readonly CommStatistics _commStatistics = new CommStatistics();
+        private readonly System.Windows.Forms.Timer _timerSend = new System.Windows.Forms.Timer();
+        private readonly CanFrame _periodicSendFrame = new CanFrame
+        {
+            CanId = 0x14400,
+            Data = new byte[] { 0xEB, 0x90, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
+            DataLength = 8,
+            IsExtendedFrame = true,
+            IsRemoteFrame = false
+        };
         private readonly Dictionary<string, string> _lastIndicatorStates = new Dictionary<string, string>();
 
         public Form1()
@@ -24,6 +33,7 @@ namespace W12_7S
 
             InitializeTelemetryGrid();
             InitializeLog();
+            InitializeSendTimer();
             button1.Text = "连接CAN";
             UpdateConnectionStatus("已断开");
         }
@@ -53,6 +63,11 @@ namespace W12_7S
             dataGridViewLog.Rows.Clear();
         }
 
+        private void InitializeSendTimer()
+        {
+            _timerSend.Interval = 1000;
+            _timerSend.Tick += timer_send_Tick;
+        }
         private void button1_Click(object sender, EventArgs e)
         {
             if (!_canDevice.IsConnected)
@@ -66,11 +81,13 @@ namespace W12_7S
                     _commStatistics.Reset();
                     button1.Text = "断开CAN";
                     timer_rec.Start();
+                    _timerSend.Start();
                     UpdateConnectionStatus("已连接");
                 }
                 else
                 {
                     timer_rec.Stop();
+                    _timerSend.Stop();
                     button1.Text = "连接CAN";
                     UpdateConnectionStatus("连接失败");
                 }
@@ -79,6 +96,7 @@ namespace W12_7S
             }
 
             timer_rec.Stop();
+            _timerSend.Stop();
             _canDevice.Disconnect();
             button1.Text = "连接CAN";
             UpdateConnectionStatus("已断开");
@@ -88,6 +106,7 @@ namespace W12_7S
             if (!_canDevice.IsConnected)
             {
                 timer_rec.Stop();
+                _timerSend.Stop();
                 button1.Text = "连接CAN";
                 UpdateConnectionStatus("已断开");
                 return;
@@ -103,6 +122,21 @@ namespace W12_7S
 
             UpdateUi();
             UpdateConnectionStatus("已连接");
+        }
+
+        private void timer_send_Tick(object? sender, EventArgs e)
+        {
+            if (!_canDevice.IsConnected)
+            {
+                _timerSend.Stop();
+                return;
+            }
+
+            if (_canDevice.sendframe(_periodicSendFrame))
+            {
+                _commStatistics.RecordSend();
+                UpdateConnectionStatus("已连接");
+            }
         }
         private void UpdateUi()
         {
@@ -243,9 +277,5 @@ namespace W12_7S
             }
         }
 
-        private void groupBoxState_Enter(object sender, EventArgs e)
-        {
-
-        }
     }
 }
