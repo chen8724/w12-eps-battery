@@ -263,7 +263,11 @@ namespace W12_7S
 
         private void UpdateConnectionStatus(string statusText)
         {
-            toolStripStatusLabel1.Text = $"{statusText}  RX: {_commStatistics.ReceiveCount}  TX: {_commStatistics.SendCount}";
+            string lastReceiveText = _commStatistics.LastReceiveTime == DateTime.MinValue
+                ? "--"
+                : _commStatistics.LastReceiveTime.ToString("HH:mm:ss");
+
+            toolStripStatusLabel1.Text = $"{statusText}  RX: {_commStatistics.ReceiveCount}  TX: {_commStatistics.SendCount}  最后接收: {lastReceiveText}";
         }
         private int ConvertBaudRateToInt(string baudString)
         {
