@@ -376,7 +376,7 @@ namespace W12_7S
         {
             if (_lastIndicatorStates.TryGetValue(key, out string? oldText) && oldText != text)
             {
-                dataGridViewLog.Rows.Insert(0, DateTime.Now.ToString("HH:mm:ss"), text, remark);
+                dataGridViewLog.Rows.Insert(0, DateTime.Now.ToString("MM-dd HH:mm:ss"), text, remark);
             }
 
             _lastIndicatorStates[key] = text;
@@ -386,7 +386,7 @@ namespace W12_7S
         {
             string lastReceiveText = _commStatistics.LastReceiveTime == DateTime.MinValue
                 ? "--"
-                : _commStatistics.LastReceiveTime.ToString("HH:mm:ss");
+                : _commStatistics.LastReceiveTime.ToString("MM-dd HH:mm:ss");
 
             toolStripStatusLabel1.Text = $"{statusText}  RX: {_commStatistics.ReceiveCount}  TX: {_commStatistics.SendCount}  最后接收: {lastReceiveText}";
         }
