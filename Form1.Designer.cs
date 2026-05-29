@@ -36,26 +36,24 @@ namespace W12_7S
             toolStripStatusLabel1 = new ToolStripStatusLabel();
             tabControl1 = new TabControl();
             tabPageRealtime = new TabPage();
-            groupBoxTrend = new GroupBox();
-            panelTrendPlaceholder = new Panel();
-            groupBoxState = new GroupBox();
-            lblHeatingState = new Label();
-            lblChargeLimitState = new Label();
-            lblChargeMainState = new Label();
-            groupBoxAlarm = new GroupBox();
-            lblVoltageDiffAlarm = new Label();
-            lblTempDiffAlarm = new Label();
-            lblLowTempAlarm = new Label();
-            lblHighTempAlarm = new Label();
-            lblDischargeOverCurrentAlarm = new Label();
-            lblChargeOverCurrentAlarm = new Label();
-            lblPackUnderVoltageAlarm = new Label();
-            lblPackOverVoltageAlarm = new Label();
             groupBoxLog = new GroupBox();
             dataGridViewLog = new DataGridView();
             ColumnLogTime = new DataGridViewTextBoxColumn();
             ColumnLogType = new DataGridViewTextBoxColumn();
             ColumnLogRemark = new DataGridViewTextBoxColumn();
+            groupBoxAlarm = new GroupBox();
+            lblHeatingState = new Label();
+            lblVoltageDiffAlarm = new Label();
+            lblChargeLimitState = new Label();
+            lblTempDiffAlarm = new Label();
+            lblChargeMainState = new Label();
+            lblLowTempAlarm = new Label();
+            lblHighTempAlarm = new Label();
+            lblDischargeOverCurrentAlarm = new Label();
+            lblChargeOverCurrentAlarm = new Label();
+            lblPackOverVoltageAlarm = new Label();
+            groupBoxTrend = new GroupBox();
+            panelTrendPlaceholder = new Panel();
             dataGridView1 = new DataGridView();
             Column1 = new DataGridViewTextBoxColumn();
             Column2 = new DataGridViewTextBoxColumn();
@@ -73,11 +71,10 @@ namespace W12_7S
             statusStrip1.SuspendLayout();
             tabControl1.SuspendLayout();
             tabPageRealtime.SuspendLayout();
-            groupBoxTrend.SuspendLayout();
-            groupBoxState.SuspendLayout();
-            groupBoxAlarm.SuspendLayout();
             groupBoxLog.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewLog).BeginInit();
+            groupBoxAlarm.SuspendLayout();
+            groupBoxTrend.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             groupBox1.SuspendLayout();
             tabPageHistory.SuspendLayout();
@@ -93,7 +90,7 @@ namespace W12_7S
             // 
             statusStrip1.ImageScalingSize = new Size(20, 20);
             statusStrip1.Items.AddRange(new ToolStripItem[] { toolStripSplitButton1, toolStripStatusLabel1 });
-            statusStrip1.Location = new Point(0, 527);
+            statusStrip1.Location = new Point(0, 707);
             statusStrip1.Name = "statusStrip1";
             statusStrip1.Size = new Size(1182, 26);
             statusStrip1.TabIndex = 0;
@@ -123,200 +120,30 @@ namespace W12_7S
             tabControl1.Location = new Point(0, 0);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(1182, 527);
+            tabControl1.Size = new Size(1182, 707);
             tabControl1.TabIndex = 1;
             // 
             // tabPageRealtime
             // 
             tabPageRealtime.Controls.Add(groupBoxLog);
             tabPageRealtime.Controls.Add(groupBoxAlarm);
-            tabPageRealtime.Controls.Add(groupBoxState);
             tabPageRealtime.Controls.Add(groupBoxTrend);
             tabPageRealtime.Controls.Add(dataGridView1);
             tabPageRealtime.Controls.Add(groupBox1);
             tabPageRealtime.Location = new Point(4, 29);
             tabPageRealtime.Name = "tabPageRealtime";
             tabPageRealtime.Padding = new Padding(3);
-            tabPageRealtime.Size = new Size(1174, 494);
+            tabPageRealtime.Size = new Size(1174, 674);
             tabPageRealtime.TabIndex = 0;
             tabPageRealtime.Text = "实时监控";
             tabPageRealtime.UseVisualStyleBackColor = true;
             // 
-            // groupBoxTrend
-            // 
-            groupBoxTrend.Controls.Add(panelTrendPlaceholder);
-            groupBoxTrend.Location = new Point(411, 28);
-            groupBoxTrend.Name = "groupBoxTrend";
-            groupBoxTrend.Size = new Size(720, 205);
-            groupBoxTrend.TabIndex = 5;
-            groupBoxTrend.TabStop = false;
-            groupBoxTrend.Text = "电压/电流曲线";
-            // 
-            // panelTrendPlaceholder
-            // 
-            panelTrendPlaceholder.BorderStyle = BorderStyle.FixedSingle;
-            panelTrendPlaceholder.Dock = DockStyle.Fill;
-            panelTrendPlaceholder.Location = new Point(3, 23);
-            panelTrendPlaceholder.Name = "panelTrendPlaceholder";
-            panelTrendPlaceholder.Size = new Size(714, 179);
-            panelTrendPlaceholder.TabIndex = 0;
-            // 
-            // groupBoxState
-            // 
-            groupBoxState.Controls.Add(lblHeatingState);
-            groupBoxState.Controls.Add(lblChargeLimitState);
-            groupBoxState.Controls.Add(lblChargeMainState);
-            groupBoxState.Location = new Point(411, 250);
-            groupBoxState.Name = "groupBoxState";
-            groupBoxState.Size = new Size(220, 216);
-            groupBoxState.TabIndex = 3;
-            groupBoxState.TabStop = false;
-            groupBoxState.Text = "状态显示";
-            // 
-            // lblHeatingState
-            // 
-            lblHeatingState.BackColor = Color.Gainsboro;
-            lblHeatingState.BorderStyle = BorderStyle.FixedSingle;
-            lblHeatingState.Location = new Point(17, 145);
-            lblHeatingState.Name = "lblHeatingState";
-            lblHeatingState.Size = new Size(185, 34);
-            lblHeatingState.TabIndex = 2;
-            lblHeatingState.Text = "加热关闭";
-            lblHeatingState.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblChargeLimitState
-            // 
-            lblChargeLimitState.BackColor = Color.Gainsboro;
-            lblChargeLimitState.BorderStyle = BorderStyle.FixedSingle;
-            lblChargeLimitState.Location = new Point(17, 91);
-            lblChargeLimitState.Name = "lblChargeLimitState";
-            lblChargeLimitState.Size = new Size(185, 34);
-            lblChargeLimitState.TabIndex = 1;
-            lblChargeLimitState.Text = "限流回路异常";
-            lblChargeLimitState.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblChargeMainState
-            // 
-            lblChargeMainState.BackColor = Color.Gainsboro;
-            lblChargeMainState.BorderStyle = BorderStyle.FixedSingle;
-            lblChargeMainState.Location = new Point(17, 37);
-            lblChargeMainState.Name = "lblChargeMainState";
-            lblChargeMainState.Size = new Size(185, 34);
-            lblChargeMainState.TabIndex = 0;
-            lblChargeMainState.Text = "主回路异常";
-            lblChargeMainState.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // groupBoxAlarm
-            // 
-            groupBoxAlarm.Controls.Add(lblVoltageDiffAlarm);
-            groupBoxAlarm.Controls.Add(lblTempDiffAlarm);
-            groupBoxAlarm.Controls.Add(lblLowTempAlarm);
-            groupBoxAlarm.Controls.Add(lblHighTempAlarm);
-            groupBoxAlarm.Controls.Add(lblDischargeOverCurrentAlarm);
-            groupBoxAlarm.Controls.Add(lblChargeOverCurrentAlarm);
-            groupBoxAlarm.Controls.Add(lblPackUnderVoltageAlarm);
-            groupBoxAlarm.Controls.Add(lblPackOverVoltageAlarm);
-            groupBoxAlarm.Location = new Point(642, 250);
-            groupBoxAlarm.Name = "groupBoxAlarm";
-            groupBoxAlarm.Size = new Size(250, 216);
-            groupBoxAlarm.TabIndex = 4;
-            groupBoxAlarm.TabStop = false;
-            groupBoxAlarm.Text = "告警显示";
-            // 
-            // lblVoltageDiffAlarm
-            // 
-            lblVoltageDiffAlarm.BackColor = Color.Gainsboro;
-            lblVoltageDiffAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblVoltageDiffAlarm.Location = new Point(18, 181);
-            lblVoltageDiffAlarm.Name = "lblVoltageDiffAlarm";
-            lblVoltageDiffAlarm.Size = new Size(214, 22);
-            lblVoltageDiffAlarm.TabIndex = 7;
-            lblVoltageDiffAlarm.Text = "压差告警";
-            lblVoltageDiffAlarm.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblTempDiffAlarm
-            // 
-            lblTempDiffAlarm.BackColor = Color.Gainsboro;
-            lblTempDiffAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblTempDiffAlarm.Location = new Point(18, 158);
-            lblTempDiffAlarm.Name = "lblTempDiffAlarm";
-            lblTempDiffAlarm.Size = new Size(214, 22);
-            lblTempDiffAlarm.TabIndex = 6;
-            lblTempDiffAlarm.Text = "温差告警";
-            lblTempDiffAlarm.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblLowTempAlarm
-            // 
-            lblLowTempAlarm.BackColor = Color.Gainsboro;
-            lblLowTempAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblLowTempAlarm.Location = new Point(18, 135);
-            lblLowTempAlarm.Name = "lblLowTempAlarm";
-            lblLowTempAlarm.Size = new Size(214, 22);
-            lblLowTempAlarm.TabIndex = 5;
-            lblLowTempAlarm.Text = "低温告警";
-            lblLowTempAlarm.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblHighTempAlarm
-            // 
-            lblHighTempAlarm.BackColor = Color.Gainsboro;
-            lblHighTempAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblHighTempAlarm.Location = new Point(18, 112);
-            lblHighTempAlarm.Name = "lblHighTempAlarm";
-            lblHighTempAlarm.Size = new Size(214, 22);
-            lblHighTempAlarm.TabIndex = 4;
-            lblHighTempAlarm.Text = "高温告警";
-            lblHighTempAlarm.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblDischargeOverCurrentAlarm
-            // 
-            lblDischargeOverCurrentAlarm.BackColor = Color.Gainsboro;
-            lblDischargeOverCurrentAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblDischargeOverCurrentAlarm.Location = new Point(18, 89);
-            lblDischargeOverCurrentAlarm.Name = "lblDischargeOverCurrentAlarm";
-            lblDischargeOverCurrentAlarm.Size = new Size(214, 22);
-            lblDischargeOverCurrentAlarm.TabIndex = 3;
-            lblDischargeOverCurrentAlarm.Text = "放电过流告警";
-            lblDischargeOverCurrentAlarm.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblChargeOverCurrentAlarm
-            // 
-            lblChargeOverCurrentAlarm.BackColor = Color.Gainsboro;
-            lblChargeOverCurrentAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblChargeOverCurrentAlarm.Location = new Point(18, 66);
-            lblChargeOverCurrentAlarm.Name = "lblChargeOverCurrentAlarm";
-            lblChargeOverCurrentAlarm.Size = new Size(214, 22);
-            lblChargeOverCurrentAlarm.TabIndex = 2;
-            lblChargeOverCurrentAlarm.Text = "充电过流告警";
-            lblChargeOverCurrentAlarm.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblPackUnderVoltageAlarm
-            // 
-            lblPackUnderVoltageAlarm.BackColor = Color.Gainsboro;
-            lblPackUnderVoltageAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblPackUnderVoltageAlarm.Location = new Point(18, 43);
-            lblPackUnderVoltageAlarm.Name = "lblPackUnderVoltageAlarm";
-            lblPackUnderVoltageAlarm.Size = new Size(214, 22);
-            lblPackUnderVoltageAlarm.TabIndex = 1;
-            lblPackUnderVoltageAlarm.Text = "电池组欠压告警";
-            lblPackUnderVoltageAlarm.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblPackOverVoltageAlarm
-            // 
-            lblPackOverVoltageAlarm.BackColor = Color.Gainsboro;
-            lblPackOverVoltageAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblPackOverVoltageAlarm.Location = new Point(18, 20);
-            lblPackOverVoltageAlarm.Name = "lblPackOverVoltageAlarm";
-            lblPackOverVoltageAlarm.Size = new Size(214, 22);
-            lblPackOverVoltageAlarm.TabIndex = 0;
-            lblPackOverVoltageAlarm.Text = "电池组过压告警";
-            lblPackOverVoltageAlarm.TextAlign = ContentAlignment.MiddleLeft;
-            // 
             // groupBoxLog
             // 
             groupBoxLog.Controls.Add(dataGridViewLog);
-            groupBoxLog.Location = new Point(903, 250);
+            groupBoxLog.Location = new Point(726, 353);
             groupBoxLog.Name = "groupBoxLog";
-            groupBoxLog.Size = new Size(228, 216);
+            groupBoxLog.Size = new Size(440, 315);
             groupBoxLog.TabIndex = 6;
             groupBoxLog.TabStop = false;
             groupBoxLog.Text = "状态/告警日志";
@@ -334,7 +161,7 @@ namespace W12_7S
             dataGridViewLog.ReadOnly = true;
             dataGridViewLog.RowHeadersVisible = false;
             dataGridViewLog.RowHeadersWidth = 51;
-            dataGridViewLog.Size = new Size(222, 190);
+            dataGridViewLog.Size = new Size(434, 289);
             dataGridViewLog.TabIndex = 0;
             // 
             // ColumnLogTime
@@ -358,6 +185,154 @@ namespace W12_7S
             ColumnLogRemark.Name = "ColumnLogRemark";
             ColumnLogRemark.ReadOnly = true;
             // 
+            // groupBoxAlarm
+            // 
+            groupBoxAlarm.Controls.Add(lblHeatingState);
+            groupBoxAlarm.Controls.Add(lblVoltageDiffAlarm);
+            groupBoxAlarm.Controls.Add(lblChargeLimitState);
+            groupBoxAlarm.Controls.Add(lblTempDiffAlarm);
+            groupBoxAlarm.Controls.Add(lblChargeMainState);
+            groupBoxAlarm.Controls.Add(lblLowTempAlarm);
+            groupBoxAlarm.Controls.Add(lblHighTempAlarm);
+            groupBoxAlarm.Controls.Add(lblDischargeOverCurrentAlarm);
+            groupBoxAlarm.Controls.Add(lblChargeOverCurrentAlarm);
+            groupBoxAlarm.Controls.Add(lblPackOverVoltageAlarm);
+            groupBoxAlarm.Location = new Point(394, 353);
+            groupBoxAlarm.Name = "groupBoxAlarm";
+            groupBoxAlarm.Size = new Size(326, 312);
+            groupBoxAlarm.TabIndex = 4;
+            groupBoxAlarm.TabStop = false;
+            groupBoxAlarm.Text = "告警显示";
+            // 
+            // lblHeatingState
+            // 
+            lblHeatingState.BackColor = Color.Gainsboro;
+            lblHeatingState.BorderStyle = BorderStyle.FixedSingle;
+            lblHeatingState.Location = new Point(211, 267);
+            lblHeatingState.Name = "lblHeatingState";
+            lblHeatingState.Size = new Size(103, 34);
+            lblHeatingState.TabIndex = 2;
+            lblHeatingState.Text = "加热关闭";
+            lblHeatingState.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblVoltageDiffAlarm
+            // 
+            lblVoltageDiffAlarm.BackColor = Color.Gainsboro;
+            lblVoltageDiffAlarm.BorderStyle = BorderStyle.FixedSingle;
+            lblVoltageDiffAlarm.Location = new Point(16, 213);
+            lblVoltageDiffAlarm.Name = "lblVoltageDiffAlarm";
+            lblVoltageDiffAlarm.Size = new Size(122, 22);
+            lblVoltageDiffAlarm.TabIndex = 7;
+            lblVoltageDiffAlarm.Text = "压差告警";
+            lblVoltageDiffAlarm.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblChargeLimitState
+            // 
+            lblChargeLimitState.BackColor = Color.Gainsboro;
+            lblChargeLimitState.BorderStyle = BorderStyle.FixedSingle;
+            lblChargeLimitState.Location = new Point(98, 267);
+            lblChargeLimitState.Name = "lblChargeLimitState";
+            lblChargeLimitState.Size = new Size(107, 34);
+            lblChargeLimitState.TabIndex = 1;
+            lblChargeLimitState.Text = "限流回路异常";
+            lblChargeLimitState.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblTempDiffAlarm
+            // 
+            lblTempDiffAlarm.BackColor = Color.Gainsboro;
+            lblTempDiffAlarm.BorderStyle = BorderStyle.FixedSingle;
+            lblTempDiffAlarm.Location = new Point(16, 181);
+            lblTempDiffAlarm.Name = "lblTempDiffAlarm";
+            lblTempDiffAlarm.Size = new Size(122, 22);
+            lblTempDiffAlarm.TabIndex = 6;
+            lblTempDiffAlarm.Text = "温差告警";
+            lblTempDiffAlarm.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblChargeMainState
+            // 
+            lblChargeMainState.BackColor = Color.Gainsboro;
+            lblChargeMainState.BorderStyle = BorderStyle.FixedSingle;
+            lblChargeMainState.Location = new Point(6, 267);
+            lblChargeMainState.Name = "lblChargeMainState";
+            lblChargeMainState.Size = new Size(86, 34);
+            lblChargeMainState.TabIndex = 0;
+            lblChargeMainState.Text = "主回路异常";
+            lblChargeMainState.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblLowTempAlarm
+            // 
+            lblLowTempAlarm.BackColor = Color.Gainsboro;
+            lblLowTempAlarm.BorderStyle = BorderStyle.FixedSingle;
+            lblLowTempAlarm.Location = new Point(17, 150);
+            lblLowTempAlarm.Name = "lblLowTempAlarm";
+            lblLowTempAlarm.Size = new Size(121, 22);
+            lblLowTempAlarm.TabIndex = 5;
+            lblLowTempAlarm.Text = "低温告警";
+            lblLowTempAlarm.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblHighTempAlarm
+            // 
+            lblHighTempAlarm.BackColor = Color.Gainsboro;
+            lblHighTempAlarm.BorderStyle = BorderStyle.FixedSingle;
+            lblHighTempAlarm.Location = new Point(17, 117);
+            lblHighTempAlarm.Name = "lblHighTempAlarm";
+            lblHighTempAlarm.Size = new Size(122, 22);
+            lblHighTempAlarm.TabIndex = 4;
+            lblHighTempAlarm.Text = "高温告警";
+            lblHighTempAlarm.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblDischargeOverCurrentAlarm
+            // 
+            lblDischargeOverCurrentAlarm.BackColor = Color.Gainsboro;
+            lblDischargeOverCurrentAlarm.BorderStyle = BorderStyle.FixedSingle;
+            lblDischargeOverCurrentAlarm.Location = new Point(17, 82);
+            lblDischargeOverCurrentAlarm.Name = "lblDischargeOverCurrentAlarm";
+            lblDischargeOverCurrentAlarm.Size = new Size(122, 22);
+            lblDischargeOverCurrentAlarm.TabIndex = 3;
+            lblDischargeOverCurrentAlarm.Text = "放电过流告警";
+            lblDischargeOverCurrentAlarm.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblChargeOverCurrentAlarm
+            // 
+            lblChargeOverCurrentAlarm.BackColor = Color.Gainsboro;
+            lblChargeOverCurrentAlarm.BorderStyle = BorderStyle.FixedSingle;
+            lblChargeOverCurrentAlarm.Location = new Point(18, 52);
+            lblChargeOverCurrentAlarm.Name = "lblChargeOverCurrentAlarm";
+            lblChargeOverCurrentAlarm.Size = new Size(122, 22);
+            lblChargeOverCurrentAlarm.TabIndex = 2;
+            lblChargeOverCurrentAlarm.Text = "充电过流告警";
+            lblChargeOverCurrentAlarm.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblPackOverVoltageAlarm
+            // 
+            lblPackOverVoltageAlarm.BackColor = Color.Gainsboro;
+            lblPackOverVoltageAlarm.BorderStyle = BorderStyle.FixedSingle;
+            lblPackOverVoltageAlarm.Location = new Point(18, 20);
+            lblPackOverVoltageAlarm.Name = "lblPackOverVoltageAlarm";
+            lblPackOverVoltageAlarm.Size = new Size(122, 22);
+            lblPackOverVoltageAlarm.TabIndex = 0;
+            lblPackOverVoltageAlarm.Text = "电池组过压告警";
+            lblPackOverVoltageAlarm.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // groupBoxTrend
+            // 
+            groupBoxTrend.Controls.Add(panelTrendPlaceholder);
+            groupBoxTrend.Location = new Point(411, 28);
+            groupBoxTrend.Name = "groupBoxTrend";
+            groupBoxTrend.Size = new Size(752, 319);
+            groupBoxTrend.TabIndex = 5;
+            groupBoxTrend.TabStop = false;
+            groupBoxTrend.Text = "电压/电流曲线";
+            // 
+            // panelTrendPlaceholder
+            // 
+            panelTrendPlaceholder.BorderStyle = BorderStyle.FixedSingle;
+            panelTrendPlaceholder.Dock = DockStyle.Fill;
+            panelTrendPlaceholder.Location = new Point(3, 23);
+            panelTrendPlaceholder.Name = "panelTrendPlaceholder";
+            panelTrendPlaceholder.Size = new Size(746, 293);
+            panelTrendPlaceholder.TabIndex = 0;
+            // 
             // dataGridView1
             // 
             dataGridView1.AllowUserToAddRows = false;
@@ -365,12 +340,12 @@ namespace W12_7S
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3 });
-            dataGridView1.Location = new Point(23, 195);
+            dataGridView1.Location = new Point(23, 170);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.ReadOnly = true;
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(365, 271);
+            dataGridView1.Size = new Size(365, 484);
             dataGridView1.TabIndex = 2;
             // 
             // Column1
@@ -403,7 +378,7 @@ namespace W12_7S
             groupBox1.Controls.Add(label1);
             groupBox1.Location = new Point(23, 28);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(365, 161);
+            groupBox1.Size = new Size(365, 136);
             groupBox1.TabIndex = 1;
             groupBox1.TabStop = false;
             groupBox1.Text = "通讯连接";
@@ -460,7 +435,7 @@ namespace W12_7S
             tabPageHistory.Location = new Point(4, 29);
             tabPageHistory.Name = "tabPageHistory";
             tabPageHistory.Padding = new Padding(3);
-            tabPageHistory.Size = new Size(1174, 494);
+            tabPageHistory.Size = new Size(1174, 674);
             tabPageHistory.TabIndex = 1;
             tabPageHistory.Text = "历史查询";
             tabPageHistory.UseVisualStyleBackColor = true;
@@ -471,7 +446,7 @@ namespace W12_7S
             panelHistoryPlaceholder.Dock = DockStyle.Fill;
             panelHistoryPlaceholder.Location = new Point(3, 3);
             panelHistoryPlaceholder.Name = "panelHistoryPlaceholder";
-            panelHistoryPlaceholder.Size = new Size(1168, 488);
+            panelHistoryPlaceholder.Size = new Size(1168, 668);
             panelHistoryPlaceholder.TabIndex = 0;
             // 
             // tabPageDebug
@@ -480,7 +455,7 @@ namespace W12_7S
             tabPageDebug.Location = new Point(4, 29);
             tabPageDebug.Name = "tabPageDebug";
             tabPageDebug.Padding = new Padding(3);
-            tabPageDebug.Size = new Size(1174, 494);
+            tabPageDebug.Size = new Size(1174, 674);
             tabPageDebug.TabIndex = 2;
             tabPageDebug.Text = "调试/配置";
             tabPageDebug.UseVisualStyleBackColor = true;
@@ -491,14 +466,14 @@ namespace W12_7S
             panelDebugPlaceholder.Dock = DockStyle.Fill;
             panelDebugPlaceholder.Location = new Point(3, 3);
             panelDebugPlaceholder.Name = "panelDebugPlaceholder";
-            panelDebugPlaceholder.Size = new Size(1168, 488);
+            panelDebugPlaceholder.Size = new Size(1168, 668);
             panelDebugPlaceholder.TabIndex = 0;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1182, 553);
+            ClientSize = new Size(1182, 733);
             Controls.Add(tabControl1);
             Controls.Add(statusStrip1);
             Name = "Form1";
@@ -507,11 +482,10 @@ namespace W12_7S
             statusStrip1.PerformLayout();
             tabControl1.ResumeLayout(false);
             tabPageRealtime.ResumeLayout(false);
-            groupBoxTrend.ResumeLayout(false);
-            groupBoxState.ResumeLayout(false);
-            groupBoxAlarm.ResumeLayout(false);
             groupBoxLog.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewLog).EndInit();
+            groupBoxAlarm.ResumeLayout(false);
+            groupBoxTrend.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
@@ -531,7 +505,6 @@ namespace W12_7S
         private TabPage tabPageRealtime;
         private GroupBox groupBoxTrend;
         private Panel panelTrendPlaceholder;
-        private GroupBox groupBoxState;
         private Label lblHeatingState;
         private Label lblChargeLimitState;
         private Label lblChargeMainState;
@@ -542,7 +515,6 @@ namespace W12_7S
         private Label lblHighTempAlarm;
         private Label lblDischargeOverCurrentAlarm;
         private Label lblChargeOverCurrentAlarm;
-        private Label lblPackUnderVoltageAlarm;
         private Label lblPackOverVoltageAlarm;
         private GroupBox groupBoxLog;
         private DataGridView dataGridViewLog;

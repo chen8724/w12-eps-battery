@@ -21,6 +21,7 @@ namespace W12_7S
             cB_Channel.SelectedIndex = 0;
 
             InitializeTelemetryGrid();
+            InitializePreviewLog();
         }
 
         private void InitializeTelemetryGrid()
@@ -41,6 +42,14 @@ namespace W12_7S
             dataGridView1.Rows.Add("单体7电压", "--", "V");
             dataGridView1.Rows.Add("最高单体", "--", "#");
             dataGridView1.Rows.Add("最低单体", "--", "#");
+        }
+        private void InitializePreviewLog()
+        {
+            dataGridViewLog.Rows.Clear();
+            dataGridViewLog.Rows.Add("09:12:06", "主回路正常", "界面预览数据");
+            dataGridViewLog.Rows.Add("09:12:18", "电池组过压告警", "阈值: 29.40V");
+            dataGridViewLog.Rows.Add("09:12:25", "电池组过压恢复", "恢复到 29.10V");
+            dataGridViewLog.Rows.Add("09:13:02", "加热开启", "环境温度较低");
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -116,6 +125,11 @@ namespace W12_7S
                 case "1M": return 1000000;
                 default: return 125000;
             }
+        }
+
+        private void groupBoxState_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }

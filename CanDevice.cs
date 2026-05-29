@@ -18,8 +18,7 @@ namespace W12_7S
             public byte Mode;
         }
         // 先创建变量
-        VCI_INIT_CONFIG initConfig = new VCI_INIT_CONFIG();
-
+       
 
         [StructLayout(LayoutKind.Sequential)]
         private struct VCI_CAN_OBJ
@@ -66,11 +65,34 @@ namespace W12_7S
         {
             try
             {
-                _canConfig = config;
-                GetTimingValues(_canConfig.BaudRate); //计算波特率对应的time0和time1               
-                VCI_OpenDevice(_canConfig.DeviceType, _canConfig.DeviceIndex, 0);
-                VCI_InitCAN(_canConfig.DeviceType, _canConfig.DeviceIndex, _canConfig.CANInd, ref initConfig);
-                VCI_StartCAN(_canConfig.DeviceType, _canConfig.DeviceIndex, _canConfig.CANInd);
+                 _canConfig = config;
+                (byte timing0, byte timing1) = GetTimingValues(_canConfig.BaudRate);//根据波特率获取Timing0和Timing1的值               
+                VCI_INIT_CONFIG initConfig = new VCI_INIT_CONFIG();    
+                initConfig.AccCode = 0; 
+                initConfig.AccMask = 0xFFFFFFFF; //接收所有帧
+                initConfig.Reserved = 0; //保留字段
+                initConfig.Filter = 1; //根据需要设置过滤器
+                initConfig.Timing0 = timing0; //根据波特率设置
+                initConfig.Timing1 = timing1; //根据波特率设置
+                initConfig.Mode = 0; //正常模式
+       
+                VCI_CloseDevice(_canConfig.DeviceType, _canConfig.DeviceIndex); // 先关闭设备，确保之前的连接被清理
+                uint result = VCI_OpenDevice(_canConfig.DeviceType, _canConfig.DeviceIndex, 0);
+                if (result != 1)
+                {
+                    throw new Exception($"打开CAN设备失败，错误代码: VCI_OpenDevice");
+                }
+                uint initResult = VCI_InitCAN(_canConfig.DeviceType, _canConfig.DeviceIndex, _canConfig.CanInd, ref initConfig);
+                if (initResult != 1)
+                {
+                    throw new Exception($"初始化CAN设备失败，错误代码: VCI_InitCAN");
+                }
+                uint startResult = VCI_StartCAN(_canConfig.DeviceType, _canConfig.DeviceIndex, _canConfig.CanInd);
+                if (startResult != 1)
+                {
+                    throw new Exception($"启动CAN设备失败，错误代码: VCI_StartCAN");
+                }
+
                 IsConnected = true;
             }
             catch (Exception ex)
@@ -84,8 +106,11 @@ namespace W12_7S
         {
             try
             {
-
-                IsConnected = false;
+                if (IsConnected)
+                {
+                    VCI_CloseDevice(_canConfig.DeviceType, _canConfig.DeviceIndex);
+                    IsConnected = false;
+                }
             }
             catch (Exception ex)
             {
@@ -93,18 +118,55 @@ namespace W12_7S
             }
         }
 
+        private VCI_CAN_OBJ ConvertToVCICANObj(CanFrame frame)
+        {
+            VCI_CAN_OBJ canObj = new VCI_CAN_OBJ();
+
+            // 初始化数组（必须）
+            canObj.Data = new byte[8];
+            canObj.Reserved = new byte[3];
+
+            // 赋值
+            canObj.ID = frame.CanId;
+            canObj.DataLen = frame.DataLength;
+            canObj.RemoteFlag = (byte)(frame.IsRemoteFrame ? 1 : 0);
+            canObj.ExternFlag = (byte)(frame.IsExtendedFrame ? 1 : 0);
+            canObj.SendType = 0;      // 正常发送
+            canObj.TimeFlag = 0;      // 不使用时间戳
+
+            // 复制数据
+            if (frame.Data != null)
+            {
+                int copyLen = Math.Min(frame.Data.Length, 8);
+                Array.Copy(frame.Data, canObj.Data, copyLen);
+            }
+
+            return canObj;
+        }
         public void sendframe(CanFrame frame)
         {
             try
             {
-                // 发送CAN帧的代码后续补充
+                if (!IsConnected)
+                {
+                    Console.WriteLine("设备未连接，无法发送");
+                    return;
+                }
+
+                VCI_CAN_OBJ canObj = ConvertToVCICANObj(frame);
+
+                uint result = VCI_Transmit(_canConfig.DeviceType, _canConfig.DeviceIndex, _canConfig.CanInd, ref canObj, 1);
+
+                if (result == 0)
+                {
+                    Console.WriteLine($"发送失败，返回值: {result}");
+                }
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"发送CAN帧失败: {ex.Message}");
             }
         }
-
         // Form1 的定时器固定时间调用该方法，本次收到多少帧就返回多少帧
         public List<CanFrame> receiveframe()
         {
@@ -114,7 +176,7 @@ namespace W12_7S
             {
                 VCI_CAN_OBJ[] receiveBuffer = CreateReceiveBuffer(ReceiveBufferSize);
                 // VCI_Receive:设备类型、设备编号、通道号、接收缓冲区、缓冲区大小、等待时间（ms）
-                uint count = VCI_Receive((uint)_canConfig.DeviceType, (uint)_canConfig.DeviceIndex, (uint)_canConfig.CanInd, receiveBuffer, ReceiveBufferSize, 100);
+                uint count = VCI_Receive(_canConfig.DeviceType, _canConfig.DeviceIndex, _canConfig.CanInd, receiveBuffer, ReceiveBufferSize, 10);
 
                 for (int i = 0; i < count; i++)
                 {
