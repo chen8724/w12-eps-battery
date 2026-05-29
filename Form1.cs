@@ -9,6 +9,7 @@ namespace W12_7S
         private readonly CanConfig _canConfig = new CanConfig();
         private const int TrendPointLimit = 50;
         private const uint TrendSourceFrameId = 0x00440040;
+        private const double PackOverVoltageThreshold = 29.4;
         private readonly CommStatistics _commStatistics = new CommStatistics();
         private readonly System.Windows.Forms.Timer _timerSend = new System.Windows.Forms.Timer();
         private readonly List<double> _trendVoltagePoints = new List<double>();
@@ -333,9 +334,15 @@ namespace W12_7S
                 text = "电池组电压正常";
             }
 
+            string remark = isAlarm ? "告警触发" : "告警恢复";
+            if (_bT.BatteryOverVoltage)
+            {
+                remark = $"告警触发({_bT.BatteryVoltage:F1}V>{PackOverVoltageThreshold:F1}V)";
+            }
+
             lblPackOverVoltageAlarm.Text = text;
             lblPackOverVoltageAlarm.BackColor = isAlarm ? Color.LightCoral : Color.LightGreen;
-            AddLogIfChanged("PackVoltage", text, isAlarm ? "告警触发" : "告警恢复");
+            AddLogIfChanged("PackVoltage", text, remark);
         }
 
         private void SetCellVoltageIndicator(Label label, string key, int cellIndex, bool overVoltage, bool underVoltage)
