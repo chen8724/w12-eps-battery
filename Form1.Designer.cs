@@ -1,4 +1,4 @@
-Ôªønamespace W12_7S
+namespace W12_7S
 {
     partial class Form1
     {
@@ -34,6 +34,8 @@
             statusStrip1 = new StatusStrip();
             toolStripSplitButton1 = new ToolStripSplitButton();
             toolStripStatusLabel1 = new ToolStripStatusLabel();
+            tabControl1 = new TabControl();
+            tabPageRealtime = new TabPage();
             groupBox1 = new GroupBox();
             button1 = new Button();
             cB_BaudRate = new ComboBox();
@@ -44,9 +46,17 @@
             Column1 = new DataGridViewTextBoxColumn();
             Column2 = new DataGridViewTextBoxColumn();
             Column3 = new DataGridViewTextBoxColumn();
+            tabPageHistory = new TabPage();
+            panelHistoryPlaceholder = new Panel();
+            tabPageDebug = new TabPage();
+            panelDebugPlaceholder = new Panel();
             statusStrip1.SuspendLayout();
+            tabControl1.SuspendLayout();
+            tabPageRealtime.SuspendLayout();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            tabPageHistory.SuspendLayout();
+            tabPageDebug.SuspendLayout();
             SuspendLayout();
             // 
             // timer_rec
@@ -77,7 +87,32 @@
             // 
             toolStripStatusLabel1.Name = "toolStripStatusLabel1";
             toolStripStatusLabel1.Size = new Size(69, 20);
-            toolStripStatusLabel1.Text = "ËøûÊé•Áä∂ÊÄÅ";
+            toolStripStatusLabel1.Text = "¡¨Ω”◊¥Ã¨";
+            // 
+            // 
+            // tabControl1
+            // 
+            tabControl1.Controls.Add(tabPageRealtime);
+            tabControl1.Controls.Add(tabPageHistory);
+            tabControl1.Controls.Add(tabPageDebug);
+            tabControl1.Dock = DockStyle.Fill;
+            tabControl1.Location = new Point(0, 0);
+            tabControl1.Name = "tabControl1";
+            tabControl1.SelectedIndex = 0;
+            tabControl1.Size = new Size(1182, 527);
+            tabControl1.TabIndex = 1;
+            // 
+            // tabPageRealtime
+            // 
+            tabPageRealtime.Controls.Add(dataGridView1);
+            tabPageRealtime.Controls.Add(groupBox1);
+            tabPageRealtime.Location = new Point(4, 29);
+            tabPageRealtime.Name = "tabPageRealtime";
+            tabPageRealtime.Padding = new Padding(3);
+            tabPageRealtime.Size = new Size(1174, 494);
+            tabPageRealtime.TabIndex = 0;
+            tabPageRealtime.Text = " µ ±º‡øÿ";
+            tabPageRealtime.UseVisualStyleBackColor = true;
             // 
             // groupBox1
             // 
@@ -86,20 +121,20 @@
             groupBox1.Controls.Add(cB_Channel);
             groupBox1.Controls.Add(label2);
             groupBox1.Controls.Add(label1);
-            groupBox1.Location = new Point(65, 52);
+            groupBox1.Location = new Point(23, 28);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(316, 137);
+            groupBox1.Size = new Size(365, 161);
             groupBox1.TabIndex = 1;
             groupBox1.TabStop = false;
-            groupBox1.Text = "ÈÄöËÆØËøûÊé•";
+            groupBox1.Text = "Õ®—∂¡¨Ω”";
             // 
             // button1
             // 
-            button1.Location = new Point(224, 36);
+            button1.Location = new Point(246, 37);
             button1.Name = "button1";
-            button1.Size = new Size(86, 77);
+            button1.Size = new Size(96, 76);
             button1.TabIndex = 4;
-            button1.Text = "ËøûÊé•can";
+            button1.Text = "¡¨Ω”can";
             button1.UseVisualStyleBackColor = true;
             button1.Click += button1_Click;
             // 
@@ -108,7 +143,7 @@
             cB_BaudRate.FormattingEnabled = true;
             cB_BaudRate.Location = new Point(114, 85);
             cB_BaudRate.Name = "cB_BaudRate";
-            cB_BaudRate.Size = new Size(86, 28);
+            cB_BaudRate.Size = new Size(102, 28);
             cB_BaudRate.TabIndex = 3;
             cB_BaudRate.DropDownStyle = ComboBoxStyle.DropDownList;
             // 
@@ -117,7 +152,7 @@
             cB_Channel.FormattingEnabled = true;
             cB_Channel.Location = new Point(114, 36);
             cB_Channel.Name = "cB_Channel";
-            cB_Channel.Size = new Size(86, 28);
+            cB_Channel.Size = new Size(102, 28);
             cB_Channel.TabIndex = 2;
             cB_Channel.DropDownStyle = ComboBoxStyle.DropDownList;
             // 
@@ -128,63 +163,106 @@
             label2.Name = "label2";
             label2.Size = new Size(54, 20);
             label2.TabIndex = 1;
-            label2.Text = "Ê≥¢ÁâπÁéá";
+            label2.Text = "≤®Ãÿ¬ ";
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Location = new Point(23, 39);
             label1.Name = "label1";
-            label1.Size = new Size(64, 20);
+            label1.Size = new Size(72, 20);
             label1.TabIndex = 0;
-            label1.Text = "canÈÄöÈÅì";
+            label1.Text = "canÕ®µ¿";
             // 
             // dataGridView1
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.AllowUserToAddRows = false;\r\n            dataGridView1.AllowUserToDeleteRows = false;\r\n            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;\r\n            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3 });
-            dataGridView1.Location = new Point(601, 89);
+            dataGridView1.Location = new Point(425, 28);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(300, 188);
+            dataGridView1.ReadOnly = true;\r\n            dataGridView1.RowHeadersVisible = false;\r\n            dataGridView1.Size = new Size(713, 431);
             dataGridView1.TabIndex = 2;
             // 
             // Column1
             // 
-            Column1.HeaderText = "Column1";
+            Column1.HeaderText = "√˚≥∆";
             Column1.MinimumWidth = 6;
             Column1.Name = "Column1";
             Column1.Width = 125;
             // 
             // Column2
             // 
-            Column2.HeaderText = "Column2";
+            Column2.HeaderText = " ˝÷µ";
             Column2.MinimumWidth = 6;
             Column2.Name = "Column2";
             Column2.Width = 125;
             // 
             // Column3
             // 
-            Column3.HeaderText = "Column3";
+            Column3.HeaderText = "µ•Œª/±∏◊¢";
             Column3.MinimumWidth = 6;
             Column3.Name = "Column3";
             Column3.Width = 125;
+            // 
+            // tabPageHistory
+            // 
+            tabPageHistory.Controls.Add(panelHistoryPlaceholder);
+            tabPageHistory.Location = new Point(4, 29);
+            tabPageHistory.Name = "tabPageHistory";
+            tabPageHistory.Padding = new Padding(3);
+            tabPageHistory.Size = new Size(1174, 494);
+            tabPageHistory.TabIndex = 1;
+            tabPageHistory.Text = "¿˙ ∑≤È—Ø";
+            tabPageHistory.UseVisualStyleBackColor = true;
+            // 
+            // panelHistoryPlaceholder
+            // 
+            panelHistoryPlaceholder.BorderStyle = BorderStyle.FixedSingle;
+            panelHistoryPlaceholder.Dock = DockStyle.Fill;
+            panelHistoryPlaceholder.Location = new Point(3, 3);
+            panelHistoryPlaceholder.Name = "panelHistoryPlaceholder";
+            panelHistoryPlaceholder.Size = new Size(1168, 488);
+            panelHistoryPlaceholder.TabIndex = 0;
+            // 
+            // tabPageDebug
+            // 
+            tabPageDebug.Controls.Add(panelDebugPlaceholder);
+            tabPageDebug.Location = new Point(4, 29);
+            tabPageDebug.Name = "tabPageDebug";
+            tabPageDebug.Padding = new Padding(3);
+            tabPageDebug.Size = new Size(1174, 494);
+            tabPageDebug.TabIndex = 2;
+            tabPageDebug.Text = "µ˜ ‘/≈‰÷√";
+            tabPageDebug.UseVisualStyleBackColor = true;
+            // 
+            // panelDebugPlaceholder
+            // 
+            panelDebugPlaceholder.BorderStyle = BorderStyle.FixedSingle;
+            panelDebugPlaceholder.Dock = DockStyle.Fill;
+            panelDebugPlaceholder.Location = new Point(3, 3);
+            panelDebugPlaceholder.Name = "panelDebugPlaceholder";
+            panelDebugPlaceholder.Size = new Size(1168, 488);
+            panelDebugPlaceholder.TabIndex = 0;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1182, 553);
-            Controls.Add(dataGridView1);
-            Controls.Add(groupBox1);
+            Controls.Add(tabControl1);
             Controls.Add(statusStrip1);
             Name = "Form1";
-            Text = "W12_7S‰∏ä‰ΩçÊú∫";
+            Text = "W12_7S…œŒªª˙";
             statusStrip1.ResumeLayout(false);
             statusStrip1.PerformLayout();
+            tabControl1.ResumeLayout(false);
+            tabPageRealtime.ResumeLayout(false);
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            tabPageHistory.ResumeLayout(false);
+            tabPageDebug.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -195,6 +273,12 @@
         private StatusStrip statusStrip1;
         private ToolStripSplitButton toolStripSplitButton1;
         private ToolStripStatusLabel toolStripStatusLabel1;
+        private TabControl tabControl1;
+        private TabPage tabPageRealtime;
+        private TabPage tabPageHistory;
+        private TabPage tabPageDebug;
+        private Panel panelHistoryPlaceholder;
+        private Panel panelDebugPlaceholder;
         private GroupBox groupBox1;
         private Label label1;
         private Button button1;
@@ -207,3 +291,4 @@
         private DataGridViewTextBoxColumn Column3;
     }
 }
+
