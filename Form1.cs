@@ -88,6 +88,22 @@ namespace W12_7S
             dataGridView1[1, 12].Value = _bT.CellVoltage7.ToString("F3");
             dataGridView1[1, 13].Value = _bT.MaxCellIndex;
             dataGridView1[1, 14].Value = _bT.MinCellIndex;
+
+            SetStateLabel(lblChargeMainState, _bT.ChargeMainNormal, "主回路正常", "主回路异常");
+            SetStateLabel(lblChargeLimitState, _bT.ChargeLimitNormal, "限流回路正常", "限流回路异常");
+            SetHeatingLabel();
+        }
+
+        private void SetStateLabel(Label label, bool isNormal, string normalText, string abnormalText)
+        {
+            label.Text = isNormal ? normalText : abnormalText;
+            label.BackColor = isNormal ? Color.LightGreen : Color.LightCoral;
+        }
+
+        private void SetHeatingLabel()
+        {
+            lblHeatingState.Text = _bT.HeatingOn ? "加热开启" : "加热关闭";
+            lblHeatingState.BackColor = _bT.HeatingOn ? Color.Khaki : Color.Gainsboro;
         }
 
         private int ConvertBaudRateToInt(string baudString)

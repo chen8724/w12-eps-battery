@@ -36,16 +36,20 @@ namespace W12_7S
             toolStripStatusLabel1 = new ToolStripStatusLabel();
             tabControl1 = new TabControl();
             tabPageRealtime = new TabPage();
+            groupBoxState = new GroupBox();
+            lblHeatingState = new Label();
+            lblChargeLimitState = new Label();
+            lblChargeMainState = new Label();
+            dataGridView1 = new DataGridView();
+            Column1 = new DataGridViewTextBoxColumn();
+            Column2 = new DataGridViewTextBoxColumn();
+            Column3 = new DataGridViewTextBoxColumn();
             groupBox1 = new GroupBox();
             button1 = new Button();
             cB_BaudRate = new ComboBox();
             cB_Channel = new ComboBox();
             label2 = new Label();
             label1 = new Label();
-            dataGridView1 = new DataGridView();
-            Column1 = new DataGridViewTextBoxColumn();
-            Column2 = new DataGridViewTextBoxColumn();
-            Column3 = new DataGridViewTextBoxColumn();
             tabPageHistory = new TabPage();
             panelHistoryPlaceholder = new Panel();
             tabPageDebug = new TabPage();
@@ -53,8 +57,9 @@ namespace W12_7S
             statusStrip1.SuspendLayout();
             tabControl1.SuspendLayout();
             tabPageRealtime.SuspendLayout();
-            groupBox1.SuspendLayout();
+            groupBoxState.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            groupBox1.SuspendLayout();
             tabPageHistory.SuspendLayout();
             tabPageDebug.SuspendLayout();
             SuspendLayout();
@@ -89,7 +94,6 @@ namespace W12_7S
             toolStripStatusLabel1.Size = new Size(69, 20);
             toolStripStatusLabel1.Text = "连接状态";
             // 
-            // 
             // tabControl1
             // 
             tabControl1.Controls.Add(tabPageRealtime);
@@ -104,6 +108,7 @@ namespace W12_7S
             // 
             // tabPageRealtime
             // 
+            tabPageRealtime.Controls.Add(groupBoxState);
             tabPageRealtime.Controls.Add(dataGridView1);
             tabPageRealtime.Controls.Add(groupBox1);
             tabPageRealtime.Location = new Point(4, 29);
@@ -113,6 +118,87 @@ namespace W12_7S
             tabPageRealtime.TabIndex = 0;
             tabPageRealtime.Text = "实时监控";
             tabPageRealtime.UseVisualStyleBackColor = true;
+            // 
+            // groupBoxState
+            // 
+            groupBoxState.Controls.Add(lblHeatingState);
+            groupBoxState.Controls.Add(lblChargeLimitState);
+            groupBoxState.Controls.Add(lblChargeMainState);
+            groupBoxState.Location = new Point(411, 28);
+            groupBoxState.Name = "groupBoxState";
+            groupBoxState.Size = new Size(332, 161);
+            groupBoxState.TabIndex = 3;
+            groupBoxState.TabStop = false;
+            groupBoxState.Text = "状态显示";
+            // 
+            // lblHeatingState
+            // 
+            lblHeatingState.BackColor = Color.Gainsboro;
+            lblHeatingState.BorderStyle = BorderStyle.FixedSingle;
+            lblHeatingState.Location = new Point(21, 113);
+            lblHeatingState.Name = "lblHeatingState";
+            lblHeatingState.Size = new Size(287, 30);
+            lblHeatingState.TabIndex = 2;
+            lblHeatingState.Text = "加热关闭";
+            lblHeatingState.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblChargeLimitState
+            // 
+            lblChargeLimitState.BackColor = Color.Gainsboro;
+            lblChargeLimitState.BorderStyle = BorderStyle.FixedSingle;
+            lblChargeLimitState.Location = new Point(21, 72);
+            lblChargeLimitState.Name = "lblChargeLimitState";
+            lblChargeLimitState.Size = new Size(287, 30);
+            lblChargeLimitState.TabIndex = 1;
+            lblChargeLimitState.Text = "限流回路异常";
+            lblChargeLimitState.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblChargeMainState
+            // 
+            lblChargeMainState.BackColor = Color.Gainsboro;
+            lblChargeMainState.BorderStyle = BorderStyle.FixedSingle;
+            lblChargeMainState.Location = new Point(21, 31);
+            lblChargeMainState.Name = "lblChargeMainState";
+            lblChargeMainState.Size = new Size(287, 30);
+            lblChargeMainState.TabIndex = 0;
+            lblChargeMainState.Text = "主回路异常";
+            lblChargeMainState.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // dataGridView1
+            // 
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AllowUserToDeleteRows = false;
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3 });
+            dataGridView1.Location = new Point(23, 195);
+            dataGridView1.Name = "dataGridView1";
+            dataGridView1.ReadOnly = true;
+            dataGridView1.RowHeadersVisible = false;
+            dataGridView1.RowHeadersWidth = 51;
+            dataGridView1.Size = new Size(365, 271);
+            dataGridView1.TabIndex = 2;
+            // 
+            // Column1
+            // 
+            Column1.HeaderText = "名称";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            Column1.ReadOnly = true;
+            // 
+            // Column2
+            // 
+            Column2.HeaderText = "数值";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            Column2.ReadOnly = true;
+            // 
+            // Column3
+            // 
+            Column3.HeaderText = "单位/备注";
+            Column3.MinimumWidth = 6;
+            Column3.Name = "Column3";
+            Column3.ReadOnly = true;
             // 
             // groupBox1
             // 
@@ -140,21 +226,21 @@ namespace W12_7S
             // 
             // cB_BaudRate
             // 
+            cB_BaudRate.DropDownStyle = ComboBoxStyle.DropDownList;
             cB_BaudRate.FormattingEnabled = true;
             cB_BaudRate.Location = new Point(114, 85);
             cB_BaudRate.Name = "cB_BaudRate";
             cB_BaudRate.Size = new Size(102, 28);
             cB_BaudRate.TabIndex = 3;
-            cB_BaudRate.DropDownStyle = ComboBoxStyle.DropDownList;
             // 
             // cB_Channel
             // 
+            cB_Channel.DropDownStyle = ComboBoxStyle.DropDownList;
             cB_Channel.FormattingEnabled = true;
             cB_Channel.Location = new Point(114, 36);
             cB_Channel.Name = "cB_Channel";
             cB_Channel.Size = new Size(102, 28);
             cB_Channel.TabIndex = 2;
-            cB_Channel.DropDownStyle = ComboBoxStyle.DropDownList;
             // 
             // label2
             // 
@@ -170,45 +256,9 @@ namespace W12_7S
             label1.AutoSize = true;
             label1.Location = new Point(23, 39);
             label1.Name = "label1";
-            label1.Size = new Size(72, 20);
+            label1.Size = new Size(64, 20);
             label1.TabIndex = 0;
             label1.Text = "can通道";
-            // 
-            // dataGridView1
-            // 
-            dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AllowUserToDeleteRows = false;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3 });
-            dataGridView1.Location = new Point(425, 28);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.Size = new Size(713, 431);
-            dataGridView1.TabIndex = 2;
-            // 
-            // Column1
-            // 
-            Column1.HeaderText = "名称";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            Column1.Width = 125;
-            // 
-            // Column2
-            // 
-            Column2.HeaderText = "数值";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
-            Column2.Width = 125;
-            // 
-            // Column3
-            // 
-            Column3.HeaderText = "单位/备注";
-            Column3.MinimumWidth = 6;
-            Column3.Name = "Column3";
-            Column3.Width = 125;
             // 
             // tabPageHistory
             // 
@@ -263,9 +313,10 @@ namespace W12_7S
             statusStrip1.PerformLayout();
             tabControl1.ResumeLayout(false);
             tabPageRealtime.ResumeLayout(false);
+            groupBoxState.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             tabPageHistory.ResumeLayout(false);
             tabPageDebug.ResumeLayout(false);
             ResumeLayout(false);
@@ -280,6 +331,10 @@ namespace W12_7S
         private ToolStripStatusLabel toolStripStatusLabel1;
         private TabControl tabControl1;
         private TabPage tabPageRealtime;
+        private GroupBox groupBoxState;
+        private Label lblHeatingState;
+        private Label lblChargeLimitState;
+        private Label lblChargeMainState;
         private TabPage tabPageHistory;
         private TabPage tabPageDebug;
         private Panel panelHistoryPlaceholder;
