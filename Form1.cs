@@ -7,6 +7,7 @@ namespace W12_7S
         private readonly BatteryTelemetry _bT = new BatteryTelemetry();
         private readonly FrameQueue _frameQueue = new FrameQueue();
         private readonly CanConfig _canConfig = new CanConfig();
+        private readonly CanFrameRepository _canFrameRepository = new CanFrameRepository();
         private const int TrendPointLimit = 50;
         private const uint TrendSourceFrameId = 0x00440040;
         private const double PackOverVoltageThreshold = 29.4;
@@ -160,6 +161,7 @@ namespace W12_7S
             }
 
             List<CanFrame> frames = _canDevice.receiveframe();
+            SaveReceivedFrames(frames);
             ProcessFrames(frames);
             UpdateConnectionStatus("已连接");
         }
@@ -180,9 +182,45 @@ namespace W12_7S
 
             if (_canDevice.sendframe(_periodicSendFrame))
             {
+                _periodicSendFrame.Timestamp = DateTime.Now;
+                SaveSentFrame(_periodicSendFrame);
                 _commStatistics.RecordSend();
                 UpdateConnectionStatus("已连接");
             }
+        }
+        private void SaveReceivedFrames(List<CanFrame> frames)
+        {
+            if (frames.Count == 0)
+            {
+                return;
+            }
+
+            try
+            {
+                _canFrameRepository.SaveFrames(frames, "RX", _canConfig.CanInd);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"保存接收CAN帧失败: {ex.Message}");
+            }
+        }
+
+        private void SaveSentFrame(CanFrame frame)
+        {
+            try
+            {
+                _canFrameRepository.SaveFrame(frame, "TX", _canConfig.CanInd);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"保存发送CAN帧失败: {ex.Message}");
+            }
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            _canFrameRepository.Dispose();
+            base.OnFormClosed(e);
         }
         private void AppendTrendPoint()
         {
