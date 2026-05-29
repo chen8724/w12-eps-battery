@@ -6,8 +6,15 @@ namespace W12_7S
         private readonly BatteryProtocolParser _bPP = new BatteryProtocolParser();
         private readonly BatteryTelemetry _bT = new BatteryTelemetry();
         private readonly CanConfig _canConfig = new CanConfig();
+        private const int TrendPointLimit = 50;
+        private const uint TrendSourceFrameId = 0x00440040;
         private readonly CommStatistics _commStatistics = new CommStatistics();
         private readonly System.Windows.Forms.Timer _timerSend = new System.Windows.Forms.Timer();
+        private readonly List<double> _trendVoltagePoints = new List<double>();
+        private readonly List<double> _trendCurrentPoints = new List<double>();
+        private readonly ScottPlot.WinForms.FormsPlot _formsPlotTrend = new ScottPlot.WinForms.FormsPlot();
+        private ScottPlot.Plottables.Scatter? _voltagePlot;
+        private ScottPlot.Plottables.Scatter? _currentPlot;
         private readonly CanFrame _periodicSendFrame = new CanFrame
         {
             CanId = 0x14400,
@@ -33,6 +40,7 @@ namespace W12_7S
 
             InitializeTelemetryGrid();
             InitializeLog();
+            InitializeTrendChart();
             InitializeSendTimer();
             button1.Text = "连接CAN";
             UpdateConnectionStatus("已断开");
@@ -63,6 +71,21 @@ namespace W12_7S
             dataGridViewLog.Rows.Clear();
         }
 
+        private void InitializeTrendChart()
+        {
+            panelTrendPlaceholder.Controls.Clear();
+            panelTrendPlaceholder.BorderStyle = BorderStyle.None;
+            _formsPlotTrend.Dock = DockStyle.Fill;
+            panelTrendPlaceholder.Controls.Add(_formsPlotTrend);
+
+            _formsPlotTrend.Plot.Title("总电压/总电流");
+            _formsPlotTrend.Plot.Axes.Bottom.Label.Text = "最近50次采样";
+            _formsPlotTrend.Plot.Axes.Left.Label.Text = "总电压(V)";
+            _formsPlotTrend.Plot.Axes.Right.Label.Text = "总电流(A)";
+            _formsPlotTrend.Plot.Axes.Right.IsVisible = true;
+
+            RefreshTrendChart();
+        }
         private void InitializeSendTimer()
         {
             _timerSend.Interval = 1000;
@@ -113,14 +136,25 @@ namespace W12_7S
             }
 
             List<CanFrame> frames = _canDevice.receiveframe();
+            bool hasNewVoltageCurrent = false;
 
             foreach (var frame in frames)
             {
                 _commStatistics.RecordReceive();
-                _bPP.Parse(frame, _bT);
+                if (_bPP.Parse(frame, _bT) && frame.CanId == TrendSourceFrameId)
+                {
+                    hasNewVoltageCurrent = true;
+                }
             }
 
             UpdateUi();
+
+            if (hasNewVoltageCurrent)
+            {
+                AppendTrendPoint();
+                RefreshTrendChart();
+            }
+
             UpdateConnectionStatus("已连接");
         }
 
@@ -137,6 +171,46 @@ namespace W12_7S
                 _commStatistics.RecordSend();
                 UpdateConnectionStatus("已连接");
             }
+        }
+        private void AppendTrendPoint()
+        {
+            _trendVoltagePoints.Add(_bT.BatteryVoltage);
+            _trendCurrentPoints.Add(_bT.BatteryCurrent);
+
+            while (_trendVoltagePoints.Count > TrendPointLimit)
+            {
+                _trendVoltagePoints.RemoveAt(0);
+                _trendCurrentPoints.RemoveAt(0);
+            }
+        }
+
+        private void RefreshTrendChart()
+        {
+            _formsPlotTrend.Plot.Clear();
+            _formsPlotTrend.Plot.Axes.SetLimitsX(1, TrendPointLimit);
+            _formsPlotTrend.Plot.Axes.Right.IsVisible = true;
+
+            if (_trendVoltagePoints.Count == 0)
+            {
+                _formsPlotTrend.Refresh();
+                return;
+            }
+
+            double[] xs = Enumerable.Range(1, _trendVoltagePoints.Count).Select(x => (double)x).ToArray();
+            double[] voltageValues = _trendVoltagePoints.ToArray();
+            double[] currentValues = _trendCurrentPoints.ToArray();
+
+            _voltagePlot = _formsPlotTrend.Plot.Add.Scatter(xs, voltageValues);
+            _voltagePlot.LegendText = "总电压(V)";
+            _voltagePlot.Color = ScottPlot.Colors.Blue;
+
+            _currentPlot = _formsPlotTrend.Plot.Add.Scatter(xs, currentValues);
+            _currentPlot.LegendText = "总电流(A)";
+            _currentPlot.Color = ScottPlot.Colors.Red;
+            _currentPlot.Axes.YAxis = _formsPlotTrend.Plot.Axes.Right;
+
+            _formsPlotTrend.Plot.ShowLegend();
+            _formsPlotTrend.Refresh();
         }
         private void UpdateUi()
         {
