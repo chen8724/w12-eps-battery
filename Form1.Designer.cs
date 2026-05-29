@@ -42,6 +42,7 @@ namespace W12_7S
             ColumnLogType = new DataGridViewTextBoxColumn();
             ColumnLogRemark = new DataGridViewTextBoxColumn();
             groupBoxAlarm = new GroupBox();
+            lblHeatingState = new Label();
             lblCell7Alarm = new Label();
             lblCell6Alarm = new Label();
             lblCell5Alarm = new Label();
@@ -49,7 +50,6 @@ namespace W12_7S
             lblCell3Alarm = new Label();
             lblCell2Alarm = new Label();
             lblCell1Alarm = new Label();
-            lblHeatingState = new Label();
             lblVoltageDiffAlarm = new Label();
             lblChargeLimitState = new Label();
             lblTempDiffAlarm = new Label();
@@ -218,6 +218,17 @@ namespace W12_7S
             groupBoxAlarm.TabStop = false;
             groupBoxAlarm.Text = "状态/告警显示";
             // 
+            // lblHeatingState
+            // 
+            lblHeatingState.BackColor = Color.Gainsboro;
+            lblHeatingState.BorderStyle = BorderStyle.FixedSingle;
+            lblHeatingState.Location = new Point(211, 267);
+            lblHeatingState.Name = "lblHeatingState";
+            lblHeatingState.Size = new Size(103, 34);
+            lblHeatingState.TabIndex = 2;
+            lblHeatingState.Text = "加热关闭";
+            lblHeatingState.TextAlign = ContentAlignment.MiddleLeft;
+            // 
             // lblCell7Alarm
             // 
             lblCell7Alarm.BackColor = Color.Gainsboro;
@@ -294,16 +305,6 @@ namespace W12_7S
             lblCell1Alarm.TabIndex = 10;
             lblCell1Alarm.Text = "单压1告警";
             lblCell1Alarm.TextAlign = ContentAlignment.MiddleLeft;
-            //             // lblHeatingState
-            // 
-            lblHeatingState.BackColor = Color.Gainsboro;
-            lblHeatingState.BorderStyle = BorderStyle.FixedSingle;
-            lblHeatingState.Location = new Point(211, 267);
-            lblHeatingState.Name = "lblHeatingState";
-            lblHeatingState.Size = new Size(103, 34);
-            lblHeatingState.TabIndex = 2;
-            lblHeatingState.Text = "加热关闭";
-            lblHeatingState.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblVoltageDiffAlarm
             // 
@@ -566,6 +567,7 @@ namespace W12_7S
             ClientSize = new Size(1182, 733);
             Controls.Add(tabControl1);
             Controls.Add(statusStrip1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "Form1";
             Text = "W12_7S上位机";
             statusStrip1.ResumeLayout(false);
