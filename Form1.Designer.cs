@@ -42,6 +42,13 @@ namespace W12_7S
             ColumnLogType = new DataGridViewTextBoxColumn();
             ColumnLogRemark = new DataGridViewTextBoxColumn();
             groupBoxAlarm = new GroupBox();
+            lblCell7Alarm = new Label();
+            lblCell6Alarm = new Label();
+            lblCell5Alarm = new Label();
+            lblCell4Alarm = new Label();
+            lblCell3Alarm = new Label();
+            lblCell2Alarm = new Label();
+            lblCell1Alarm = new Label();
             lblHeatingState = new Label();
             lblVoltageDiffAlarm = new Label();
             lblChargeLimitState = new Label();
@@ -188,6 +195,13 @@ namespace W12_7S
             // groupBoxAlarm
             // 
             groupBoxAlarm.Controls.Add(lblHeatingState);
+            groupBoxAlarm.Controls.Add(lblCell7Alarm);
+            groupBoxAlarm.Controls.Add(lblCell6Alarm);
+            groupBoxAlarm.Controls.Add(lblCell5Alarm);
+            groupBoxAlarm.Controls.Add(lblCell4Alarm);
+            groupBoxAlarm.Controls.Add(lblCell3Alarm);
+            groupBoxAlarm.Controls.Add(lblCell2Alarm);
+            groupBoxAlarm.Controls.Add(lblCell1Alarm);
             groupBoxAlarm.Controls.Add(lblVoltageDiffAlarm);
             groupBoxAlarm.Controls.Add(lblChargeLimitState);
             groupBoxAlarm.Controls.Add(lblTempDiffAlarm);
@@ -202,9 +216,85 @@ namespace W12_7S
             groupBoxAlarm.Size = new Size(326, 312);
             groupBoxAlarm.TabIndex = 4;
             groupBoxAlarm.TabStop = false;
-            groupBoxAlarm.Text = "告警显示";
+            groupBoxAlarm.Text = "状态/告警显示";
             // 
-            // lblHeatingState
+            // lblCell7Alarm
+            // 
+            lblCell7Alarm.BackColor = Color.Gainsboro;
+            lblCell7Alarm.BorderStyle = BorderStyle.FixedSingle;
+            lblCell7Alarm.Location = new Point(165, 212);
+            lblCell7Alarm.Name = "lblCell7Alarm";
+            lblCell7Alarm.Size = new Size(149, 22);
+            lblCell7Alarm.TabIndex = 16;
+            lblCell7Alarm.Text = "单压7告警";
+            lblCell7Alarm.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblCell6Alarm
+            // 
+            lblCell6Alarm.BackColor = Color.Gainsboro;
+            lblCell6Alarm.BorderStyle = BorderStyle.FixedSingle;
+            lblCell6Alarm.Location = new Point(165, 180);
+            lblCell6Alarm.Name = "lblCell6Alarm";
+            lblCell6Alarm.Size = new Size(149, 22);
+            lblCell6Alarm.TabIndex = 15;
+            lblCell6Alarm.Text = "单压6告警";
+            lblCell6Alarm.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblCell5Alarm
+            // 
+            lblCell5Alarm.BackColor = Color.Gainsboro;
+            lblCell5Alarm.BorderStyle = BorderStyle.FixedSingle;
+            lblCell5Alarm.Location = new Point(165, 148);
+            lblCell5Alarm.Name = "lblCell5Alarm";
+            lblCell5Alarm.Size = new Size(149, 22);
+            lblCell5Alarm.TabIndex = 14;
+            lblCell5Alarm.Text = "单压5告警";
+            lblCell5Alarm.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblCell4Alarm
+            // 
+            lblCell4Alarm.BackColor = Color.Gainsboro;
+            lblCell4Alarm.BorderStyle = BorderStyle.FixedSingle;
+            lblCell4Alarm.Location = new Point(165, 116);
+            lblCell4Alarm.Name = "lblCell4Alarm";
+            lblCell4Alarm.Size = new Size(149, 22);
+            lblCell4Alarm.TabIndex = 13;
+            lblCell4Alarm.Text = "单压4告警";
+            lblCell4Alarm.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblCell3Alarm
+            // 
+            lblCell3Alarm.BackColor = Color.Gainsboro;
+            lblCell3Alarm.BorderStyle = BorderStyle.FixedSingle;
+            lblCell3Alarm.Location = new Point(165, 84);
+            lblCell3Alarm.Name = "lblCell3Alarm";
+            lblCell3Alarm.Size = new Size(149, 22);
+            lblCell3Alarm.TabIndex = 12;
+            lblCell3Alarm.Text = "单压3告警";
+            lblCell3Alarm.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblCell2Alarm
+            // 
+            lblCell2Alarm.BackColor = Color.Gainsboro;
+            lblCell2Alarm.BorderStyle = BorderStyle.FixedSingle;
+            lblCell2Alarm.Location = new Point(165, 52);
+            lblCell2Alarm.Name = "lblCell2Alarm";
+            lblCell2Alarm.Size = new Size(149, 22);
+            lblCell2Alarm.TabIndex = 11;
+            lblCell2Alarm.Text = "单压2告警";
+            lblCell2Alarm.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblCell1Alarm
+            // 
+            lblCell1Alarm.BackColor = Color.Gainsboro;
+            lblCell1Alarm.BorderStyle = BorderStyle.FixedSingle;
+            lblCell1Alarm.Location = new Point(165, 20);
+            lblCell1Alarm.Name = "lblCell1Alarm";
+            lblCell1Alarm.Size = new Size(149, 22);
+            lblCell1Alarm.TabIndex = 10;
+            lblCell1Alarm.Text = "单压1告警";
+            lblCell1Alarm.TextAlign = ContentAlignment.MiddleLeft;
+            //             // lblHeatingState
             // 
             lblHeatingState.BackColor = Color.Gainsboro;
             lblHeatingState.BorderStyle = BorderStyle.FixedSingle;
@@ -505,6 +595,13 @@ namespace W12_7S
         private TabPage tabPageRealtime;
         private GroupBox groupBoxTrend;
         private Panel panelTrendPlaceholder;
+        private Label lblCell7Alarm;
+        private Label lblCell6Alarm;
+        private Label lblCell5Alarm;
+        private Label lblCell4Alarm;
+        private Label lblCell3Alarm;
+        private Label lblCell2Alarm;
+        private Label lblCell1Alarm;
         private Label lblHeatingState;
         private Label lblChargeLimitState;
         private Label lblChargeMainState;
