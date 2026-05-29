@@ -200,6 +200,11 @@ namespace W12_7S
             _formsPlotTrend.Plot.Axes.SetLimitsX(1, TrendPointLimit);
             _formsPlotTrend.Plot.Axes.Right.IsVisible = true;
 
+            (double voltageMin, double voltageMax) = CalculateTrendAxisRange(_trendVoltagePoints, 0, 30);
+            (double currentMin, double currentMax) = CalculateTrendAxisRange(_trendCurrentPoints, -10, 30);
+            _formsPlotTrend.Plot.Axes.SetLimitsY(voltageMin, voltageMax);
+            _formsPlotTrend.Plot.Axes.SetLimitsY(currentMin, currentMax, _formsPlotTrend.Plot.Axes.Right);
+
             if (_trendVoltagePoints.Count == 0)
             {
                 _formsPlotTrend.Refresh();
@@ -221,6 +226,31 @@ namespace W12_7S
 
             _formsPlotTrend.Plot.ShowLegend();
             _formsPlotTrend.Refresh();
+        }
+        private (double Min, double Max) CalculateTrendAxisRange(List<double> values, double defaultMin, double defaultMax)
+        {
+            double min = defaultMin;
+            double max = defaultMax;
+
+            foreach (double value in values)
+            {
+                if (value < min)
+                {
+                    min = Math.Floor(value / 5.0) * 5.0;
+                }
+
+                if (value > max)
+                {
+                    max = Math.Ceiling(value / 5.0) * 5.0;
+                }
+            }
+
+            if (max <= min)
+            {
+                max = min + 5.0;
+            }
+
+            return (min, max);
         }
         private void UpdateUi()
         {
