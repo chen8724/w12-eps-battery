@@ -57,9 +57,9 @@ namespace W12_7S
 
         private const int ReceiveBufferSize = 1000;  //缓冲区大小临时存储can帧 
 
-        public bool IsConnected { get; set; } = false; // 是否连接 成功是true
+        public bool IsConnected { get; private set; } = false; // 是否连接 成功是true
 
-        private  CanConfig _canConfig = null!;
+        private CanConfig _canConfig = null!;
 
         public void Connect(CanConfig config)
         {
@@ -172,11 +172,16 @@ namespace W12_7S
         {
             List<CanFrame> frames = new List<CanFrame>();
 
+            if (!IsConnected)
+            {
+                return frames;
+            }
+
             try
             {
                 VCI_CAN_OBJ[] receiveBuffer = CreateReceiveBuffer(ReceiveBufferSize);
                 // VCI_Receive:设备类型、设备编号、通道号、接收缓冲区、缓冲区大小、等待时间（ms）
-                uint count = VCI_Receive(_canConfig.DeviceType, _canConfig.DeviceIndex, _canConfig.CanInd, receiveBuffer, ReceiveBufferSize, 10);
+                uint count = VCI_Receive(_canConfig.DeviceType, _canConfig.DeviceIndex, _canConfig.CanInd, receiveBuffer, ReceiveBufferSize, 0);
 
                 for (int i = 0; i < count; i++)
                 {
