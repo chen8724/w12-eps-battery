@@ -6,6 +6,7 @@ namespace W12_7S
         private readonly BatteryProtocolParser _bPP = new BatteryProtocolParser();
         private readonly BatteryTelemetry _bT = new BatteryTelemetry();
         private readonly CanConfig _canConfig = new CanConfig();
+        private readonly Dictionary<string, string> _lastIndicatorStates = new Dictionary<string, string>();
 
         public Form1()
         {
@@ -21,7 +22,7 @@ namespace W12_7S
             cB_Channel.SelectedIndex = 0;
 
             InitializeTelemetryGrid();
-            InitializePreviewLog();
+            InitializeLog();
         }
 
         private void InitializeTelemetryGrid()
@@ -43,13 +44,10 @@ namespace W12_7S
             dataGridView1.Rows.Add("最高单体", "--", "#");
             dataGridView1.Rows.Add("最低单体", "--", "#");
         }
-        private void InitializePreviewLog()
+
+        private void InitializeLog()
         {
             dataGridViewLog.Rows.Clear();
-            dataGridViewLog.Rows.Add("09:12:06", "主回路正常", "界面预览数据");
-            dataGridViewLog.Rows.Add("09:12:18", "电池组过压告警", "阈值: 29.40V");
-            dataGridViewLog.Rows.Add("09:12:25", "电池组过压恢复", "恢复到 29.10V");
-            dataGridViewLog.Rows.Add("09:13:02", "加热开启", "环境温度较低");
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -98,21 +96,109 @@ namespace W12_7S
             dataGridView1[1, 13].Value = _bT.MaxCellIndex;
             dataGridView1[1, 14].Value = _bT.MinCellIndex;
 
-            SetStateLabel(lblChargeMainState, _bT.ChargeMainNormal, "主回路正常", "主回路异常");
-            SetStateLabel(lblChargeLimitState, _bT.ChargeLimitNormal, "限流回路正常", "限流回路异常");
-            SetHeatingLabel();
+            SetStateIndicator(lblChargeMainState, "ChargeMainNormal", _bT.ChargeMainNormal, "主回路正常", "主回路异常");
+            SetStateIndicator(lblChargeLimitState, "ChargeLimitNormal", _bT.ChargeLimitNormal, "限流回路正常", "限流回路异常");
+            SetHeatingIndicator();
+
+            SetPackVoltageIndicator();
+            SetAlarmIndicator(lblChargeOverCurrentAlarm, "ChargeOverCurrent", _bT.ChargeOverCurrent, "充电过流告警", "充电电流正常");
+            SetAlarmIndicator(lblDischargeOverCurrentAlarm, "DischargeOverCurrent", _bT.DischargeOverCurrent, "放电过流告警", "放电电流正常");
+            SetAlarmIndicator(lblHighTempAlarm, "BatteryHighTemp", _bT.BatteryHighTemp, "高温告警", "高温正常");
+            SetAlarmIndicator(lblLowTempAlarm, "BatteryLowTemp", _bT.BatteryLowTemp, "低温告警", "低温正常");
+            SetAlarmIndicator(lblTempDiffAlarm, "BatteryTempDiff", _bT.BatteryTempDiff, "温差告警", "温差正常");
+            SetAlarmIndicator(lblVoltageDiffAlarm, "BatteryVoltageDiff", _bT.BatteryVoltageDiff, "压差告警", "压差正常");
+
+            SetCellVoltageIndicator(lblCell1Alarm, "Cell1Voltage", 1, _bT.Cell1_OverVoltage, _bT.Cell1_UnderVoltage);
+            SetCellVoltageIndicator(lblCell2Alarm, "Cell2Voltage", 2, _bT.Cell2_OverVoltage, _bT.Cell2_UnderVoltage);
+            SetCellVoltageIndicator(lblCell3Alarm, "Cell3Voltage", 3, _bT.Cell3_OverVoltage, _bT.Cell3_UnderVoltage);
+            SetCellVoltageIndicator(lblCell4Alarm, "Cell4Voltage", 4, _bT.Cell4_OverVoltage, _bT.Cell4_UnderVoltage);
+            SetCellVoltageIndicator(lblCell5Alarm, "Cell5Voltage", 5, _bT.Cell5_OverVoltage, _bT.Cell5_UnderVoltage);
+            SetCellVoltageIndicator(lblCell6Alarm, "Cell6Voltage", 6, _bT.Cell6_OverVoltage, _bT.Cell6_UnderVoltage);
+            SetCellVoltageIndicator(lblCell7Alarm, "Cell7Voltage", 7, _bT.Cell7_OverVoltage, _bT.Cell7_UnderVoltage);
         }
 
-        private void SetStateLabel(Label label, bool isNormal, string normalText, string abnormalText)
+        private void SetStateIndicator(Label label, string key, bool isNormal, string normalText, string abnormalText)
         {
-            label.Text = isNormal ? normalText : abnormalText;
+            string text = isNormal ? normalText : abnormalText;
+            label.Text = text;
             label.BackColor = isNormal ? Color.LightGreen : Color.LightCoral;
+            AddLogIfChanged(key, text, isNormal ? "状态正常" : "状态异常");
         }
 
-        private void SetHeatingLabel()
+        private void SetHeatingIndicator()
         {
-            lblHeatingState.Text = _bT.HeatingOn ? "加热开启" : "加热关闭";
+            string text = _bT.HeatingOn ? "加热开启" : "加热关闭";
+            lblHeatingState.Text = text;
             lblHeatingState.BackColor = _bT.HeatingOn ? Color.Khaki : Color.Gainsboro;
+            AddLogIfChanged("HeatingOn", text, "状态变化");
+        }
+
+        private void SetAlarmIndicator(Label label, string key, bool isAlarm, string alarmText, string normalText)
+        {
+            string text = isAlarm ? alarmText : normalText;
+            label.Text = text;
+            label.BackColor = isAlarm ? Color.LightCoral : Color.LightGreen;
+            AddLogIfChanged(key, text, isAlarm ? "告警触发" : "告警恢复");
+        }
+
+        private void SetPackVoltageIndicator()
+        {
+            string text;
+            bool isAlarm = _bT.BatteryOverVoltage || _bT.BatteryUnderVoltage;
+
+            if (_bT.BatteryOverVoltage)
+            {
+                text = "电池组过压告警";
+            }
+            else if (_bT.BatteryUnderVoltage)
+            {
+                text = "电池组欠压告警";
+            }
+            else
+            {
+                text = "电池组电压正常";
+            }
+
+            lblPackOverVoltageAlarm.Text = text;
+            lblPackOverVoltageAlarm.BackColor = isAlarm ? Color.LightCoral : Color.LightGreen;
+            AddLogIfChanged("PackVoltage", text, isAlarm ? "告警触发" : "告警恢复");
+        }
+
+        private void SetCellVoltageIndicator(Label label, string key, int cellIndex, bool overVoltage, bool underVoltage)
+        {
+            string text;
+            bool isAlarm = overVoltage || underVoltage;
+
+            if (overVoltage && underVoltage)
+            {
+                text = $"单压{cellIndex}过/欠压";
+            }
+            else if (overVoltage)
+            {
+                text = $"单压{cellIndex}过压";
+            }
+            else if (underVoltage)
+            {
+                text = $"单压{cellIndex}欠压";
+            }
+            else
+            {
+                text = $"单压{cellIndex}正常";
+            }
+
+            label.Text = text;
+            label.BackColor = isAlarm ? Color.LightCoral : Color.LightGreen;
+            AddLogIfChanged(key, text, isAlarm ? "告警触发" : "告警恢复");
+        }
+
+        private void AddLogIfChanged(string key, string text, string remark)
+        {
+            if (_lastIndicatorStates.TryGetValue(key, out string? oldText) && oldText != text)
+            {
+                dataGridViewLog.Rows.Insert(0, DateTime.Now.ToString("HH:mm:ss"), text, remark);
+            }
+
+            _lastIndicatorStates[key] = text;
         }
 
         private int ConvertBaudRateToInt(string baudString)
