@@ -6,6 +6,7 @@ namespace W12_7S
         private readonly BatteryProtocolParser _bPP = new BatteryProtocolParser();
         private readonly BatteryTelemetry _bT = new BatteryTelemetry();
         private readonly CanConfig _canConfig = new CanConfig();
+        private readonly CommStatistics _commStatistics = new CommStatistics();
         private readonly Dictionary<string, string> _lastIndicatorStates = new Dictionary<string, string>();
 
         public Form1()
@@ -23,6 +24,8 @@ namespace W12_7S
 
             InitializeTelemetryGrid();
             InitializeLog();
+            button1.Text = "连接CAN";
+            UpdateConnectionStatus("已断开");
         }
 
         private void InitializeTelemetryGrid()
@@ -57,27 +60,50 @@ namespace W12_7S
                 _canConfig.CanInd = (uint)cB_Channel.SelectedIndex;
                 _canConfig.BaudRate = ConvertBaudRateToInt(cB_BaudRate.SelectedItem!.ToString()!);
                 _canDevice.Connect(_canConfig);
-                timer_rec.Start();
+
+                if (_canDevice.IsConnected)
+                {
+                    _commStatistics.Reset();
+                    button1.Text = "断开CAN";
+                    timer_rec.Start();
+                    UpdateConnectionStatus("已连接");
+                }
+                else
+                {
+                    timer_rec.Stop();
+                    button1.Text = "连接CAN";
+                    UpdateConnectionStatus("连接失败");
+                }
+
                 return;
             }
-            else
-            {
-                _canDevice.Disconnect();
-                timer_rec.Stop();
-            }
-        }
 
+            timer_rec.Stop();
+            _canDevice.Disconnect();
+            button1.Text = "连接CAN";
+            UpdateConnectionStatus("已断开");
+        }
         private void timer_rec_Tick(object sender, EventArgs e)
         {
+            if (!_canDevice.IsConnected)
+            {
+                timer_rec.Stop();
+                button1.Text = "连接CAN";
+                UpdateConnectionStatus("已断开");
+                return;
+            }
+
             List<CanFrame> frames = _canDevice.receiveframe();
 
             foreach (var frame in frames)
             {
+                _commStatistics.RecordReceive();
                 _bPP.Parse(frame, _bT);
             }
-            UpdateUi();
-        }
 
+            UpdateUi();
+            UpdateConnectionStatus("已连接");
+        }
         private void UpdateUi()
         {
             dataGridView1[1, 0].Value = _bT.BatteryVoltage.ToString("F2");
@@ -201,6 +227,10 @@ namespace W12_7S
             _lastIndicatorStates[key] = text;
         }
 
+        private void UpdateConnectionStatus(string statusText)
+        {
+            toolStripStatusLabel1.Text = $"{statusText}  RX: {_commStatistics.ReceiveCount}  TX: {_commStatistics.SendCount}";
+        }
         private int ConvertBaudRateToInt(string baudString)
         {
             switch (baudString)
