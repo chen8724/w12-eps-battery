@@ -79,11 +79,12 @@ namespace W12_7S
             panelTrendPlaceholder.BorderStyle = BorderStyle.None;
             _formsPlotTrend.Dock = DockStyle.Fill;
             panelTrendPlaceholder.Controls.Add(_formsPlotTrend);
+            _formsPlotTrend.UserInputProcessor.DoubleLeftClickBenchmark(false);
 
-            _formsPlotTrend.Plot.Title("总电压/总电流");
-            _formsPlotTrend.Plot.Axes.Bottom.Label.Text = "最近50次采样";
-            _formsPlotTrend.Plot.Axes.Left.Label.Text = "总电压(V)";
-            _formsPlotTrend.Plot.Axes.Right.Label.Text = "总电流(A)";
+            _formsPlotTrend.Plot.Title("");
+            _formsPlotTrend.Plot.Axes.Bottom.Label.Text = "";
+            _formsPlotTrend.Plot.Axes.Left.Label.Text = "Voltage (V)";
+            _formsPlotTrend.Plot.Axes.Right.Label.Text = "Current (A)";
             _formsPlotTrend.Plot.Axes.Right.IsVisible = true;
 
             RefreshTrendChart();
@@ -217,11 +218,11 @@ namespace W12_7S
             double[] currentValues = _trendCurrentPoints.ToArray();
 
             _voltagePlot = _formsPlotTrend.Plot.Add.Scatter(xs, voltageValues);
-            _voltagePlot.LegendText = "总电压(V)";
+            _voltagePlot.LegendText = "Voltage";
             _voltagePlot.Color = ScottPlot.Colors.Blue;
 
             _currentPlot = _formsPlotTrend.Plot.Add.Scatter(xs, currentValues);
-            _currentPlot.LegendText = "总电流(A)";
+            _currentPlot.LegendText = "Current";
             _currentPlot.Color = ScottPlot.Colors.Red;
             _currentPlot.Axes.YAxis = _formsPlotTrend.Plot.Axes.Right;
 

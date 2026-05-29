@@ -66,6 +66,7 @@ namespace W12_7S
             Column2 = new DataGridViewTextBoxColumn();
             Column3 = new DataGridViewTextBoxColumn();
             groupBox1 = new GroupBox();
+            button2 = new Button();
             button1 = new Button();
             cB_BaudRate = new ComboBox();
             cB_Channel = new ComboBox();
@@ -75,7 +76,6 @@ namespace W12_7S
             panelHistoryPlaceholder = new Panel();
             tabPageDebug = new TabPage();
             panelDebugPlaceholder = new Panel();
-            button2 = new Button();
             statusStrip1.SuspendLayout();
             tabControl1.SuspendLayout();
             tabPageRealtime.SuspendLayout();
@@ -149,9 +149,9 @@ namespace W12_7S
             // groupBoxLog
             // 
             groupBoxLog.Controls.Add(dataGridViewLog);
-            groupBoxLog.Location = new Point(726, 353);
+            groupBoxLog.Location = new Point(708, 353);
             groupBoxLog.Name = "groupBoxLog";
-            groupBoxLog.Size = new Size(440, 315);
+            groupBoxLog.Size = new Size(458, 315);
             groupBoxLog.TabIndex = 6;
             groupBoxLog.TabStop = false;
             groupBoxLog.Text = "状态/告警日志";
@@ -169,7 +169,7 @@ namespace W12_7S
             dataGridViewLog.ReadOnly = true;
             dataGridViewLog.RowHeadersVisible = false;
             dataGridViewLog.RowHeadersWidth = 51;
-            dataGridViewLog.Size = new Size(434, 289);
+            dataGridViewLog.Size = new Size(452, 289);
             dataGridViewLog.TabIndex = 0;
             // 
             // ColumnLogTime
@@ -212,7 +212,7 @@ namespace W12_7S
             groupBoxAlarm.Controls.Add(lblDischargeOverCurrentAlarm);
             groupBoxAlarm.Controls.Add(lblChargeOverCurrentAlarm);
             groupBoxAlarm.Controls.Add(lblPackOverVoltageAlarm);
-            groupBoxAlarm.Location = new Point(394, 353);
+            groupBoxAlarm.Location = new Point(376, 353);
             groupBoxAlarm.Name = "groupBoxAlarm";
             groupBoxAlarm.Size = new Size(326, 312);
             groupBoxAlarm.TabIndex = 4;
@@ -403,15 +403,15 @@ namespace W12_7S
             lblPackOverVoltageAlarm.Name = "lblPackOverVoltageAlarm";
             lblPackOverVoltageAlarm.Size = new Size(122, 22);
             lblPackOverVoltageAlarm.TabIndex = 0;
-            lblPackOverVoltageAlarm.Text = "电池组过压告警";
+            lblPackOverVoltageAlarm.Text = "电池组正常";
             lblPackOverVoltageAlarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // groupBoxTrend
             // 
             groupBoxTrend.Controls.Add(panelTrendPlaceholder);
-            groupBoxTrend.Location = new Point(411, 28);
+            groupBoxTrend.Location = new Point(376, 28);
             groupBoxTrend.Name = "groupBoxTrend";
-            groupBoxTrend.Size = new Size(752, 319);
+            groupBoxTrend.Size = new Size(787, 319);
             groupBoxTrend.TabIndex = 5;
             groupBoxTrend.TabStop = false;
             groupBoxTrend.Text = "电压/电流曲线";
@@ -422,7 +422,7 @@ namespace W12_7S
             panelTrendPlaceholder.Dock = DockStyle.Fill;
             panelTrendPlaceholder.Location = new Point(3, 23);
             panelTrendPlaceholder.Name = "panelTrendPlaceholder";
-            panelTrendPlaceholder.Size = new Size(746, 293);
+            panelTrendPlaceholder.Size = new Size(781, 293);
             panelTrendPlaceholder.TabIndex = 0;
             // 
             // dataGridView1
@@ -437,7 +437,7 @@ namespace W12_7S
             dataGridView1.ReadOnly = true;
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(365, 484);
+            dataGridView1.Size = new Size(328, 484);
             dataGridView1.TabIndex = 2;
             // 
             // Column1
@@ -471,14 +471,24 @@ namespace W12_7S
             groupBox1.Controls.Add(label1);
             groupBox1.Location = new Point(23, 28);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(365, 136);
+            groupBox1.Size = new Size(328, 136);
             groupBox1.TabIndex = 1;
             groupBox1.TabStop = false;
             groupBox1.Text = "通讯连接";
             // 
+            // button2
+            // 
+            button2.Location = new Point(209, 79);
+            button2.Name = "button2";
+            button2.Size = new Size(96, 39);
+            button2.TabIndex = 5;
+            button2.Text = "随机数据";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
+            // 
             // button1
             // 
-            button1.Location = new Point(240, 36);
+            button1.Location = new Point(209, 30);
             button1.Name = "button1";
             button1.Size = new Size(96, 39);
             button1.TabIndex = 4;
@@ -492,7 +502,7 @@ namespace W12_7S
             cB_BaudRate.FormattingEnabled = true;
             cB_BaudRate.Location = new Point(114, 85);
             cB_BaudRate.Name = "cB_BaudRate";
-            cB_BaudRate.Size = new Size(102, 28);
+            cB_BaudRate.Size = new Size(79, 28);
             cB_BaudRate.TabIndex = 3;
             // 
             // cB_Channel
@@ -501,7 +511,7 @@ namespace W12_7S
             cB_Channel.FormattingEnabled = true;
             cB_Channel.Location = new Point(114, 36);
             cB_Channel.Name = "cB_Channel";
-            cB_Channel.Size = new Size(102, 28);
+            cB_Channel.Size = new Size(79, 28);
             cB_Channel.TabIndex = 2;
             // 
             // label2
@@ -561,16 +571,6 @@ namespace W12_7S
             panelDebugPlaceholder.Name = "panelDebugPlaceholder";
             panelDebugPlaceholder.Size = new Size(1168, 668);
             panelDebugPlaceholder.TabIndex = 0;
-            // 
-            // button2
-            // 
-            button2.Location = new Point(240, 85);
-            button2.Name = "button2";
-            button2.Size = new Size(96, 39);
-            button2.TabIndex = 5;
-            button2.Text = "随机数据";
-            button2.UseVisualStyleBackColor = true;
-            button2.Click += button2_Click;
             // 
             // Form1
             // 

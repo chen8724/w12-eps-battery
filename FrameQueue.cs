@@ -14,8 +14,8 @@ namespace W12_7S
 
         public List<CanFrame> CreateRandomTelemetryFrames()
         {
-            double totalVoltage = NextDouble(24.0, 29.4);
-            double totalCurrent = NextDouble(-12.0, 18.0);
+            double totalVoltage = NextDouble(0.0, 29.4);
+            double totalCurrent = NextDouble(-20.0, 18.0);
             double[] cellVoltages = CreateCellVoltages();
             int maxCellIndex = Array.IndexOf(cellVoltages, cellVoltages.Max());
             int minCellIndex = Array.IndexOf(cellVoltages, cellVoltages.Min());
