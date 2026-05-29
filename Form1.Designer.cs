@@ -176,12 +176,17 @@ namespace W12_7S
             // 
             // dataGridView1
             // 
-            dataGridView1.AllowUserToAddRows = false;\r\n            dataGridView1.AllowUserToDeleteRows = false;\r\n            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;\r\n            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AllowUserToDeleteRows = false;
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3 });
             dataGridView1.Location = new Point(425, 28);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.ReadOnly = true;\r\n            dataGridView1.RowHeadersVisible = false;\r\n            dataGridView1.Size = new Size(713, 431);
+            dataGridView1.ReadOnly = true;
+            dataGridView1.RowHeadersVisible = false;
+            dataGridView1.Size = new Size(713, 431);
             dataGridView1.TabIndex = 2;
             // 
             // Column1
@@ -291,4 +296,5 @@ namespace W12_7S
         private DataGridViewTextBoxColumn Column3;
     }
 }
+
 
