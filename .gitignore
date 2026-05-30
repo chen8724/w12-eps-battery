@@ -6,4 +6,5 @@ artifacts/
 *.suo
 *.userosscache
 *.sln.docstates
+Git-*-64-bit.exe
 

@@ -1,4 +1,4 @@
-namespace W12_7S
+ï»¿namespace W12_EPS_Battery
 {
     public partial class Form1 : Form
     {
@@ -45,28 +45,28 @@ namespace W12_7S
             InitializeLog();
             InitializeTrendChart();
             InitializeSendTimer();
-            button1.Text = "Á¬½ÓCAN";
-            UpdateConnectionStatus("ÒÑ¶Ï¿ª");
+            button1.Text = "è¿æ¥CAN";
+            UpdateConnectionStatus("å·²æ–­å¼€");
         }
 
         private void InitializeTelemetryGrid()
         {
             dataGridView1.Rows.Clear();
-            dataGridView1.Rows.Add("×ÜµçÑ¹", "--", "V");
-            dataGridView1.Rows.Add("×ÜµçÁ÷", "--", "A");
-            dataGridView1.Rows.Add("Ê£ÓàµçÁ¿", "--", "Wh");
-            dataGridView1.Rows.Add("ÎÂ¶È1", "--", "¡æ");
-            dataGridView1.Rows.Add("ÎÂ¶È2", "--", "¡æ");
-            dataGridView1.Rows.Add("ÎÂ¶È3", "--", "¡æ");
-            dataGridView1.Rows.Add("µ¥Ìå1µçÑ¹", "--", "V");
-            dataGridView1.Rows.Add("µ¥Ìå2µçÑ¹", "--", "V");
-            dataGridView1.Rows.Add("µ¥Ìå3µçÑ¹", "--", "V");
-            dataGridView1.Rows.Add("µ¥Ìå4µçÑ¹", "--", "V");
-            dataGridView1.Rows.Add("µ¥Ìå5µçÑ¹", "--", "V");
-            dataGridView1.Rows.Add("µ¥Ìå6µçÑ¹", "--", "V");
-            dataGridView1.Rows.Add("µ¥Ìå7µçÑ¹", "--", "V");
-            dataGridView1.Rows.Add("×î¸ßµ¥Ìå", "--", "#");
-            dataGridView1.Rows.Add("×îµÍµ¥Ìå", "--", "#");
+            dataGridView1.Rows.Add("æ€»ç”µå‹", "--", "V");
+            dataGridView1.Rows.Add("æ€»ç”µæµ", "--", "A");
+            dataGridView1.Rows.Add("å‰©ä½™ç”µé‡", "--", "Wh");
+            dataGridView1.Rows.Add("æ¸©åº¦1", "--", "â„ƒ");
+            dataGridView1.Rows.Add("æ¸©åº¦2", "--", "â„ƒ");
+            dataGridView1.Rows.Add("æ¸©åº¦3", "--", "â„ƒ");
+            dataGridView1.Rows.Add("å•ä½“1ç”µå‹", "--", "V");
+            dataGridView1.Rows.Add("å•ä½“2ç”µå‹", "--", "V");
+            dataGridView1.Rows.Add("å•ä½“3ç”µå‹", "--", "V");
+            dataGridView1.Rows.Add("å•ä½“4ç”µå‹", "--", "V");
+            dataGridView1.Rows.Add("å•ä½“5ç”µå‹", "--", "V");
+            dataGridView1.Rows.Add("å•ä½“6ç”µå‹", "--", "V");
+            dataGridView1.Rows.Add("å•ä½“7ç”µå‹", "--", "V");
+            dataGridView1.Rows.Add("æœ€é«˜å•ä½“", "--", "#");
+            dataGridView1.Rows.Add("æœ€ä½å•ä½“", "--", "#");
         }
 
         private void InitializeLog()
@@ -106,17 +106,17 @@ namespace W12_7S
                 if (_canDevice.IsConnected)
                 {
                     _commStatistics.Reset();
-                    button1.Text = "¶Ï¿ªCAN";
+                    button1.Text = "æ–­å¼€CAN";
                     timer_rec.Start();
                     _timerSend.Start();
-                    UpdateConnectionStatus("ÒÑÁ¬½Ó");
+                    UpdateConnectionStatus("å·²è¿æ¥");
                 }
                 else
                 {
                     timer_rec.Stop();
                     _timerSend.Stop();
-                    button1.Text = "Á¬½ÓCAN";
-                    UpdateConnectionStatus("Á¬½ÓÊ§°Ü");
+                    button1.Text = "è¿æ¥CAN";
+                    UpdateConnectionStatus("è¿æ¥å¤±è´¥");
                 }
 
                 return;
@@ -125,8 +125,8 @@ namespace W12_7S
             timer_rec.Stop();
             _timerSend.Stop();
             _canDevice.Disconnect();
-            button1.Text = "Á¬½ÓCAN";
-            UpdateConnectionStatus("ÒÑ¶Ï¿ª");
+            button1.Text = "è¿æ¥CAN";
+            UpdateConnectionStatus("å·²æ–­å¼€");
         }
         private void ProcessFrames(List<CanFrame> frames)
         {
@@ -155,22 +155,22 @@ namespace W12_7S
             {
                 timer_rec.Stop();
                 _timerSend.Stop();
-                button1.Text = "Á¬½ÓCAN";
-                UpdateConnectionStatus("ÒÑ¶Ï¿ª");
+                button1.Text = "è¿æ¥CAN";
+                UpdateConnectionStatus("å·²æ–­å¼€");
                 return;
             }
 
             List<CanFrame> frames = _canDevice.receiveframe();
             _canFrameHistory.RecordReceivedFrames(frames, _canConfig.CanInd);
             ProcessFrames(frames);
-            UpdateConnectionStatus("ÒÑÁ¬½Ó");
+            UpdateConnectionStatus("å·²è¿æ¥");
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
             List<CanFrame> frames = _frameQueue.CreateRandomTelemetryFrames();
             ProcessFrames(frames);
-            UpdateConnectionStatus("Ëæ»úÊı¾İ");
+            UpdateConnectionStatus("éšæœºæ•°æ®");
         }
         private void timer_send_Tick(object? sender, EventArgs e)
         {
@@ -184,7 +184,7 @@ namespace W12_7S
             {
                 _canFrameHistory.RecordSentFrame(_periodicSendFrame, _canConfig.CanInd);
                 _commStatistics.RecordSend();
-                UpdateConnectionStatus("ÒÑÁ¬½Ó");
+                UpdateConnectionStatus("å·²è¿æ¥");
             }
         }
         protected override void OnFormClosed(FormClosedEventArgs e)
@@ -280,17 +280,17 @@ namespace W12_7S
             dataGridView1[1, 13].Value = _bT.MaxCellIndex;
             dataGridView1[1, 14].Value = _bT.MinCellIndex;
 
-            SetStateIndicator(lblChargeMainState, "ChargeMainNormal", _bT.ChargeMainNormal, "Ö÷»ØÂ·Õı³£", "Ö÷»ØÂ·Òì³£");
-            SetStateIndicator(lblChargeLimitState, "ChargeLimitNormal", _bT.ChargeLimitNormal, "ÏŞÁ÷»ØÂ·Õı³£", "ÏŞÁ÷»ØÂ·Òì³£");
+            SetStateIndicator(lblChargeMainState, "ChargeMainNormal", _bT.ChargeMainNormal, "ä¸»å›è·¯æ­£å¸¸", "ä¸»å›è·¯å¼‚å¸¸");
+            SetStateIndicator(lblChargeLimitState, "ChargeLimitNormal", _bT.ChargeLimitNormal, "é™æµå›è·¯æ­£å¸¸", "é™æµå›è·¯å¼‚å¸¸");
             SetHeatingIndicator();
 
             SetPackVoltageIndicator();
-            SetAlarmIndicator(lblChargeOverCurrentAlarm, "ChargeOverCurrent", _bT.ChargeOverCurrent, "³äµç¹ıÁ÷¸æ¾¯", "³äµçµçÁ÷Õı³£");
-            SetAlarmIndicator(lblDischargeOverCurrentAlarm, "DischargeOverCurrent", _bT.DischargeOverCurrent, "·Åµç¹ıÁ÷¸æ¾¯", "·ÅµçµçÁ÷Õı³£");
-            SetAlarmIndicator(lblHighTempAlarm, "BatteryHighTemp", _bT.BatteryHighTemp, "¸ßÎÂ¸æ¾¯", "¸ßÎÂÕı³£");
-            SetAlarmIndicator(lblLowTempAlarm, "BatteryLowTemp", _bT.BatteryLowTemp, "µÍÎÂ¸æ¾¯", "µÍÎÂÕı³£");
-            SetAlarmIndicator(lblTempDiffAlarm, "BatteryTempDiff", _bT.BatteryTempDiff, "ÎÂ²î¸æ¾¯", "ÎÂ²îÕı³£");
-            SetAlarmIndicator(lblVoltageDiffAlarm, "BatteryVoltageDiff", _bT.BatteryVoltageDiff, "Ñ¹²î¸æ¾¯", "Ñ¹²îÕı³£");
+            SetAlarmIndicator(lblChargeOverCurrentAlarm, "ChargeOverCurrent", _bT.ChargeOverCurrent, "å……ç”µè¿‡æµå‘Šè­¦", "å……ç”µç”µæµæ­£å¸¸");
+            SetAlarmIndicator(lblDischargeOverCurrentAlarm, "DischargeOverCurrent", _bT.DischargeOverCurrent, "æ”¾ç”µè¿‡æµå‘Šè­¦", "æ”¾ç”µç”µæµæ­£å¸¸");
+            SetAlarmIndicator(lblHighTempAlarm, "BatteryHighTemp", _bT.BatteryHighTemp, "é«˜æ¸©å‘Šè­¦", "é«˜æ¸©æ­£å¸¸");
+            SetAlarmIndicator(lblLowTempAlarm, "BatteryLowTemp", _bT.BatteryLowTemp, "ä½æ¸©å‘Šè­¦", "ä½æ¸©æ­£å¸¸");
+            SetAlarmIndicator(lblTempDiffAlarm, "BatteryTempDiff", _bT.BatteryTempDiff, "æ¸©å·®å‘Šè­¦", "æ¸©å·®æ­£å¸¸");
+            SetAlarmIndicator(lblVoltageDiffAlarm, "BatteryVoltageDiff", _bT.BatteryVoltageDiff, "å‹å·®å‘Šè­¦", "å‹å·®æ­£å¸¸");
 
             SetCellVoltageIndicator(lblCell1Alarm, "Cell1Voltage", 1, _bT.Cell1_OverVoltage, _bT.Cell1_UnderVoltage);
             SetCellVoltageIndicator(lblCell2Alarm, "Cell2Voltage", 2, _bT.Cell2_OverVoltage, _bT.Cell2_UnderVoltage);
@@ -306,15 +306,15 @@ namespace W12_7S
             string text = isNormal ? normalText : abnormalText;
             label.Text = text;
             label.BackColor = isNormal ? Color.LightGreen : Color.LightCoral;
-            AddLogIfChanged(key, text, isNormal ? "×´Ì¬Õı³£" : "×´Ì¬Òì³£");
+            AddLogIfChanged(key, text, isNormal ? "çŠ¶æ€æ­£å¸¸" : "çŠ¶æ€å¼‚å¸¸");
         }
 
         private void SetHeatingIndicator()
         {
-            string text = _bT.HeatingOn ? "¼ÓÈÈ¿ªÆô" : "¼ÓÈÈ¹Ø±Õ";
+            string text = _bT.HeatingOn ? "åŠ çƒ­å¼€å¯" : "åŠ çƒ­å…³é—­";
             lblHeatingState.Text = text;
             lblHeatingState.BackColor = _bT.HeatingOn ? Color.Khaki : Color.Gainsboro;
-            AddLogIfChanged("HeatingOn", text, "×´Ì¬±ä»¯");
+            AddLogIfChanged("HeatingOn", text, "çŠ¶æ€å˜åŒ–");
         }
 
         private void SetAlarmIndicator(Label label, string key, bool isAlarm, string alarmText, string normalText)
@@ -322,7 +322,7 @@ namespace W12_7S
             string text = isAlarm ? alarmText : normalText;
             label.Text = text;
             label.BackColor = isAlarm ? Color.LightCoral : Color.LightGreen;
-            AddLogIfChanged(key, text, isAlarm ? "¸æ¾¯´¥·¢" : "¸æ¾¯»Ö¸´");
+            AddLogIfChanged(key, text, isAlarm ? "å‘Šè­¦è§¦å‘" : "å‘Šè­¦æ¢å¤");
         }
 
         private void SetPackVoltageIndicator()
@@ -332,21 +332,21 @@ namespace W12_7S
 
             if (_bT.BatteryOverVoltage)
             {
-                text = "µç³Ø×é¹ıÑ¹¸æ¾¯";
+                text = "ç”µæ± ç»„è¿‡å‹å‘Šè­¦";
             }
             else if (_bT.BatteryUnderVoltage)
             {
-                text = "µç³Ø×éÇ·Ñ¹¸æ¾¯";
+                text = "ç”µæ± ç»„æ¬ å‹å‘Šè­¦";
             }
             else
             {
-                text = "µç³Ø×éµçÑ¹Õı³£";
+                text = "ç”µæ± ç»„ç”µå‹æ­£å¸¸";
             }
 
-            string remark = isAlarm ? "¸æ¾¯´¥·¢" : "¸æ¾¯»Ö¸´";
+            string remark = isAlarm ? "å‘Šè­¦è§¦å‘" : "å‘Šè­¦æ¢å¤";
             if (_bT.BatteryOverVoltage)
             {
-                remark = $"¸æ¾¯´¥·¢({_bT.BatteryVoltage:F1}V>{PackOverVoltageThreshold:F1}V)";
+                remark = $"å‘Šè­¦è§¦å‘({_bT.BatteryVoltage:F1}V>{PackOverVoltageThreshold:F1}V)";
             }
 
             lblPackOverVoltageAlarm.Text = text;
@@ -361,24 +361,24 @@ namespace W12_7S
 
             if (overVoltage && underVoltage)
             {
-                text = $"µ¥Ñ¹{cellIndex}¹ı/Ç·Ñ¹";
+                text = $"å•å‹{cellIndex}è¿‡/æ¬ å‹";
             }
             else if (overVoltage)
             {
-                text = $"µ¥Ñ¹{cellIndex}¹ıÑ¹";
+                text = $"å•å‹{cellIndex}è¿‡å‹";
             }
             else if (underVoltage)
             {
-                text = $"µ¥Ñ¹{cellIndex}Ç·Ñ¹";
+                text = $"å•å‹{cellIndex}æ¬ å‹";
             }
             else
             {
-                text = $"µ¥Ñ¹{cellIndex}Õı³£";
+                text = $"å•å‹{cellIndex}æ­£å¸¸";
             }
 
             label.Text = text;
             label.BackColor = isAlarm ? Color.LightCoral : Color.LightGreen;
-            AddLogIfChanged(key, text, isAlarm ? "¸æ¾¯´¥·¢" : "¸æ¾¯»Ö¸´");
+            AddLogIfChanged(key, text, isAlarm ? "å‘Šè­¦è§¦å‘" : "å‘Šè­¦æ¢å¤");
         }
 
         private void AddLogIfChanged(string key, string text, string remark)
@@ -397,7 +397,7 @@ namespace W12_7S
                 ? "--"
                 : _commStatistics.LastReceiveTime.ToString("MM-dd HH:mm:ss");
 
-            toolStripStatusLabel1.Text = $"{statusText}  RX: {_commStatistics.ReceiveCount}  TX: {_commStatistics.SendCount}  ×îºó½ÓÊÕ: {lastReceiveText}";
+            toolStripStatusLabel1.Text = $"{statusText}  RX: {_commStatistics.ReceiveCount}  TX: {_commStatistics.SendCount}  æœ€åæ¥æ”¶: {lastReceiveText}";
         }
         private int ConvertBaudRateToInt(string baudString)
         {
@@ -413,3 +413,4 @@ namespace W12_7S
 
     }
 }
+

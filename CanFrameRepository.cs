@@ -1,12 +1,11 @@
-using Microsoft.Data.Sqlite;
+﻿using Microsoft.Data.Sqlite;
 using System.Globalization;
 
-namespace W12_7S
+namespace W12_EPS_Battery
 {
     internal sealed class CanFrameRepository : IDisposable
     {
-        private const string HistoryDirectory = @"D:\W12-应急电池历史数据";
-        private const string DatabaseFileName = "W12_7S_CanHistory.db";
+        private const string DatabaseFileName = "W12_EPS_Battery_CanHistory.db";
 
         private readonly SqliteConnection _connection;
 
@@ -14,8 +13,9 @@ namespace W12_7S
 
         public CanFrameRepository()
         {
-            Directory.CreateDirectory(HistoryDirectory);
-            DatabasePath = Path.Combine(HistoryDirectory, DatabaseFileName);
+            string historyDirectory = GetDefaultHistoryDirectory();
+            Directory.CreateDirectory(historyDirectory);
+            DatabasePath = Path.Combine(historyDirectory, DatabaseFileName);
 
             _connection = new SqliteConnection($"Data Source={DatabasePath}");
             _connection.Open();
@@ -70,7 +70,7 @@ namespace W12_7S
                 canId.Value = $"0x{frame.CanId:X8}";
                 data.Value = FormatData(frame);
                 directionParam.Value = direction;
-                frameFormat.Value = frame.IsExtendedFrame ? "扩展帧" : "标准帧";
+                frameFormat.Value = frame.IsExtendedFrame ? "Extended" : "Standard";
                 channelParam.Value = channel;
                 dataLength.Value = frame.DataLength;
                 isRemoteFrame.Value = frame.IsRemoteFrame ? 1 : 0;
@@ -134,5 +134,12 @@ namespace W12_7S
 
             return string.Join(" ", bytes);
         }
+
+        private static string GetDefaultHistoryDirectory()
+        {
+            string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            return Path.Combine(localAppData, "W12_EPS_Battery", "CanHistory");
+        }
     }
 }
+

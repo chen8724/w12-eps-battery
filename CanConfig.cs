@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace W12_7S
+namespace W12_EPS_Battery
 {
     internal class CanConfig
     {              
@@ -15,3 +15,4 @@ namespace W12_7S
 
     }
 }
+

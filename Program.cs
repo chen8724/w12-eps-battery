@@ -1,4 +1,4 @@
-namespace W12_7S
+﻿namespace W12_EPS_Battery
 {
     internal static class Program
     {

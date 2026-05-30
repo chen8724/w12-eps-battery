@@ -1,7 +1,7 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 
-namespace W12_7S
+namespace W12_EPS_Battery
 {
     internal class FrameQueue
     {

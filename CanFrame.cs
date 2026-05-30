@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace W12_7S
+namespace W12_EPS_Battery
 {
     internal class CanFrame
     {
@@ -16,3 +16,4 @@ namespace W12_7S
         public bool IsRemoteFrame { get; set; }//是否远程帧
     }
 }
+

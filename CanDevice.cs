@@ -1,8 +1,8 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
-namespace W12_7S
+namespace W12_EPS_Battery
 {
     internal class CanDevice
     {
@@ -17,7 +17,7 @@ namespace W12_7S
             public byte Timing1;
             public byte Mode;
         }
-        // ÏÈ´´½¨±äÁ¿
+        // å…ˆåˆ›å»ºå˜é‡
        
 
         [StructLayout(LayoutKind.Sequential)]
@@ -55,9 +55,9 @@ namespace W12_7S
         [DllImport("controlcan.dll")]
         private static extern uint VCI_Receive(uint DeviceType, uint DeviceInd, uint CANInd, [In, Out] VCI_CAN_OBJ[] pReceive, uint Len, int WaitTime);
 
-        private const int ReceiveBufferSize = 1000;  //»º³åÇø´óĞ¡ÁÙÊ±´æ´¢canÖ¡ 
+        private const int ReceiveBufferSize = 1000;  //ç¼“å†²åŒºå¤§å°ä¸´æ—¶å­˜å‚¨canå¸§ 
 
-        public bool IsConnected { get; private set; } = false; // ÊÇ·ñÁ¬½Ó ³É¹¦ÊÇtrue
+        public bool IsConnected { get; private set; } = false; // æ˜¯å¦è¿æ¥ æˆåŠŸæ˜¯true
 
         private CanConfig _canConfig = null!;
 
@@ -66,38 +66,38 @@ namespace W12_7S
             try
             {
                  _canConfig = config;
-                (byte timing0, byte timing1) = GetTimingValues(_canConfig.BaudRate);//¸ù¾İ²¨ÌØÂÊ»ñÈ¡Timing0ºÍTiming1µÄÖµ               
+                (byte timing0, byte timing1) = GetTimingValues(_canConfig.BaudRate);//æ ¹æ®æ³¢ç‰¹ç‡è·å–Timing0å’ŒTiming1çš„å€¼               
                 VCI_INIT_CONFIG initConfig = new VCI_INIT_CONFIG();    
                 initConfig.AccCode = 0; 
-                initConfig.AccMask = 0xFFFFFFFF; //½ÓÊÕËùÓĞÖ¡
-                initConfig.Reserved = 0; //±£Áô×Ö¶Î
-                initConfig.Filter = 1; //¸ù¾İĞèÒªÉèÖÃ¹ıÂËÆ÷
-                initConfig.Timing0 = timing0; //¸ù¾İ²¨ÌØÂÊÉèÖÃ
-                initConfig.Timing1 = timing1; //¸ù¾İ²¨ÌØÂÊÉèÖÃ
-                initConfig.Mode = 0; //Õı³£Ä£Ê½
+                initConfig.AccMask = 0xFFFFFFFF; //æ¥æ”¶æ‰€æœ‰å¸§
+                initConfig.Reserved = 0; //ä¿ç•™å­—æ®µ
+                initConfig.Filter = 1; //æ ¹æ®éœ€è¦è®¾ç½®è¿‡æ»¤å™¨
+                initConfig.Timing0 = timing0; //æ ¹æ®æ³¢ç‰¹ç‡è®¾ç½®
+                initConfig.Timing1 = timing1; //æ ¹æ®æ³¢ç‰¹ç‡è®¾ç½®
+                initConfig.Mode = 0; //æ­£å¸¸æ¨¡å¼
        
-                VCI_CloseDevice(_canConfig.DeviceType, _canConfig.DeviceIndex); // ÏÈ¹Ø±ÕÉè±¸£¬È·±£Ö®Ç°µÄÁ¬½Ó±»ÇåÀí
+                VCI_CloseDevice(_canConfig.DeviceType, _canConfig.DeviceIndex); // å…ˆå…³é—­è®¾å¤‡ï¼Œç¡®ä¿ä¹‹å‰çš„è¿æ¥è¢«æ¸…ç†
                 uint result = VCI_OpenDevice(_canConfig.DeviceType, _canConfig.DeviceIndex, 0);
                 if (result != 1)
                 {
-                    throw new Exception($"´ò¿ªCANÉè±¸Ê§°Ü£¬´íÎó´úÂë: VCI_OpenDevice");
+                    throw new Exception($"æ‰“å¼€CANè®¾å¤‡å¤±è´¥ï¼Œé”™è¯¯ä»£ç : VCI_OpenDevice");
                 }
                 uint initResult = VCI_InitCAN(_canConfig.DeviceType, _canConfig.DeviceIndex, _canConfig.CanInd, ref initConfig);
                 if (initResult != 1)
                 {
-                    throw new Exception($"³õÊ¼»¯CANÉè±¸Ê§°Ü£¬´íÎó´úÂë: VCI_InitCAN");
+                    throw new Exception($"åˆå§‹åŒ–CANè®¾å¤‡å¤±è´¥ï¼Œé”™è¯¯ä»£ç : VCI_InitCAN");
                 }
                 uint startResult = VCI_StartCAN(_canConfig.DeviceType, _canConfig.DeviceIndex, _canConfig.CanInd);
                 if (startResult != 1)
                 {
-                    throw new Exception($"Æô¶¯CANÉè±¸Ê§°Ü£¬´íÎó´úÂë: VCI_StartCAN");
+                    throw new Exception($"å¯åŠ¨CANè®¾å¤‡å¤±è´¥ï¼Œé”™è¯¯ä»£ç : VCI_StartCAN");
                 }
 
                 IsConnected = true;
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Á¬½ÓCANÉè±¸Ê§°Ü: {ex.Message}");
+                Console.WriteLine($"è¿æ¥CANè®¾å¤‡å¤±è´¥: {ex.Message}");
                 IsConnected = false;
             }
         }
@@ -114,7 +114,7 @@ namespace W12_7S
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"¶Ï¿ªCANÉè±¸Ê§°Ü: {ex.Message}");
+                Console.WriteLine($"æ–­å¼€CANè®¾å¤‡å¤±è´¥: {ex.Message}");
             }
         }
 
@@ -122,19 +122,19 @@ namespace W12_7S
         {
             VCI_CAN_OBJ canObj = new VCI_CAN_OBJ();
 
-            // ³õÊ¼»¯Êı×é£¨±ØĞë£©
+            // åˆå§‹åŒ–æ•°ç»„ï¼ˆå¿…é¡»ï¼‰
             canObj.Data = new byte[8];
             canObj.Reserved = new byte[3];
 
-            // ¸³Öµ
+            // èµ‹å€¼
             canObj.ID = frame.CanId;
             canObj.DataLen = frame.DataLength;
             canObj.RemoteFlag = (byte)(frame.IsRemoteFrame ? 1 : 0);
             canObj.ExternFlag = (byte)(frame.IsExtendedFrame ? 1 : 0);
-            canObj.SendType = 0;      // Õı³£·¢ËÍ
-            canObj.TimeFlag = 0;      // ²»Ê¹ÓÃÊ±¼ä´Á
+            canObj.SendType = 0;      // æ­£å¸¸å‘é€
+            canObj.TimeFlag = 0;      // ä¸ä½¿ç”¨æ—¶é—´æˆ³
 
-            // ¸´ÖÆÊı¾İ
+            // å¤åˆ¶æ•°æ®
             if (frame.Data != null)
             {
                 int copyLen = Math.Min(frame.Data.Length, 8);
@@ -149,7 +149,7 @@ namespace W12_7S
             {
                 if (!IsConnected)
                 {
-                    Console.WriteLine("Éè±¸Î´Á¬½Ó£¬ÎŞ·¨·¢ËÍ");
+                    Console.WriteLine("è®¾å¤‡æœªè¿æ¥ï¼Œæ— æ³•å‘é€");
                     return false;
                 }
 
@@ -159,7 +159,7 @@ namespace W12_7S
 
                 if (result == 0)
                 {
-                    Console.WriteLine($"·¢ËÍÊ§°Ü£¬·µ»ØÖµ: {result}");
+                    Console.WriteLine($"å‘é€å¤±è´¥ï¼Œè¿”å›å€¼: {result}");
                     return false;
                 }
 
@@ -167,12 +167,12 @@ namespace W12_7S
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"·¢ËÍCANÖ¡Ê§°Ü: {ex.Message}");
+                Console.WriteLine($"å‘é€CANå¸§å¤±è´¥: {ex.Message}");
                 return false;
             }
         }
 
-        // Form1 µÄ¶¨Ê±Æ÷¹Ì¶¨Ê±¼äµ÷ÓÃ¸Ã·½·¨£¬±¾´ÎÊÕµ½¶àÉÙÖ¡¾Í·µ»Ø¶àÉÙÖ¡
+        // Form1 çš„å®šæ—¶å™¨å›ºå®šæ—¶é—´è°ƒç”¨è¯¥æ–¹æ³•ï¼Œæœ¬æ¬¡æ”¶åˆ°å¤šå°‘å¸§å°±è¿”å›å¤šå°‘å¸§
         public List<CanFrame> receiveframe()
         {
             List<CanFrame> frames = new List<CanFrame>();
@@ -185,7 +185,7 @@ namespace W12_7S
             try
             {
                 VCI_CAN_OBJ[] receiveBuffer = CreateReceiveBuffer(ReceiveBufferSize);
-                // VCI_Receive:Éè±¸ÀàĞÍ¡¢Éè±¸±àºÅ¡¢Í¨µÀºÅ¡¢½ÓÊÕ»º³åÇø¡¢»º³åÇø´óĞ¡¡¢µÈ´ıÊ±¼ä£¨ms£©
+                // VCI_Receive:è®¾å¤‡ç±»å‹ã€è®¾å¤‡ç¼–å·ã€é€šé“å·ã€æ¥æ”¶ç¼“å†²åŒºã€ç¼“å†²åŒºå¤§å°ã€ç­‰å¾…æ—¶é—´ï¼ˆmsï¼‰
                 uint count = VCI_Receive(_canConfig.DeviceType, _canConfig.DeviceIndex, _canConfig.CanInd, receiveBuffer, ReceiveBufferSize, 0);
 
                 for (int i = 0; i < count; i++)
@@ -195,7 +195,7 @@ namespace W12_7S
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"½ÓÊÕCANÖ¡Ê§°Ü: {ex.Message}");
+                Console.WriteLine($"æ¥æ”¶CANå¸§å¤±è´¥: {ex.Message}");
             }
 
             return frames;
@@ -239,9 +239,10 @@ namespace W12_7S
                 case 250_000: return (0x01, 0x1C);
                 case 500_000: return (0x00, 0x1C);
                 case 1_000_000: return (0x00, 0x14);
-                default: throw new ArgumentException($"²»Ö§³ÖµÄ²¨ÌØÂÊ: {baudRate}");
+                default: throw new ArgumentException($"ä¸æ”¯æŒçš„æ³¢ç‰¹ç‡: {baudRate}");
             }
         }
 
     }
 }
+

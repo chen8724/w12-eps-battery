@@ -1,4 +1,4 @@
-namespace W12_7S
+ï»¿namespace W12_EPS_Battery
 {
     partial class Form1
     {
@@ -117,7 +117,7 @@ namespace W12_7S
             // 
             toolStripStatusLabel1.Name = "toolStripStatusLabel1";
             toolStripStatusLabel1.Size = new Size(69, 20);
-            toolStripStatusLabel1.Text = "Á¬½Ó×´Ì¬";
+            toolStripStatusLabel1.Text = "è¿æ¥çŠ¶æ€";
             // 
             // tabControl1
             // 
@@ -143,7 +143,7 @@ namespace W12_7S
             tabPageRealtime.Padding = new Padding(3);
             tabPageRealtime.Size = new Size(1174, 674);
             tabPageRealtime.TabIndex = 0;
-            tabPageRealtime.Text = "ÊµÊ±¼à¿Ø";
+            tabPageRealtime.Text = "å®æ—¶ç›‘æ§";
             tabPageRealtime.UseVisualStyleBackColor = true;
             // 
             // groupBoxLog
@@ -154,7 +154,7 @@ namespace W12_7S
             groupBoxLog.Size = new Size(458, 315);
             groupBoxLog.TabIndex = 6;
             groupBoxLog.TabStop = false;
-            groupBoxLog.Text = "×´Ì¬/¸æ¾¯ÈÕÖ¾";
+            groupBoxLog.Text = "çŠ¶æ€/å‘Šè­¦æ—¥å¿—";
             // 
             // dataGridViewLog
             // 
@@ -174,21 +174,21 @@ namespace W12_7S
             // 
             // ColumnLogTime
             // 
-            ColumnLogTime.HeaderText = "Ê±¼ä";
+            ColumnLogTime.HeaderText = "æ—¶é—´";
             ColumnLogTime.MinimumWidth = 6;
             ColumnLogTime.Name = "ColumnLogTime";
             ColumnLogTime.ReadOnly = true;
             // 
             // ColumnLogType
             // 
-            ColumnLogType.HeaderText = "ĞÅÏ¢";
+            ColumnLogType.HeaderText = "ä¿¡æ¯";
             ColumnLogType.MinimumWidth = 6;
             ColumnLogType.Name = "ColumnLogType";
             ColumnLogType.ReadOnly = true;
             // 
             // ColumnLogRemark
             // 
-            ColumnLogRemark.HeaderText = "±¸×¢";
+            ColumnLogRemark.HeaderText = "å¤‡æ³¨";
             ColumnLogRemark.MinimumWidth = 6;
             ColumnLogRemark.Name = "ColumnLogRemark";
             ColumnLogRemark.ReadOnly = true;
@@ -217,7 +217,7 @@ namespace W12_7S
             groupBoxAlarm.Size = new Size(326, 312);
             groupBoxAlarm.TabIndex = 4;
             groupBoxAlarm.TabStop = false;
-            groupBoxAlarm.Text = "×´Ì¬/¸æ¾¯ÏÔÊ¾";
+            groupBoxAlarm.Text = "çŠ¶æ€/å‘Šè­¦æ˜¾ç¤º";
             // 
             // lblHeatingState
             // 
@@ -227,7 +227,7 @@ namespace W12_7S
             lblHeatingState.Name = "lblHeatingState";
             lblHeatingState.Size = new Size(103, 34);
             lblHeatingState.TabIndex = 2;
-            lblHeatingState.Text = "¼ÓÈÈ¹Ø±Õ";
+            lblHeatingState.Text = "åŠ çƒ­å…³é—­";
             lblHeatingState.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCell7Alarm
@@ -238,7 +238,7 @@ namespace W12_7S
             lblCell7Alarm.Name = "lblCell7Alarm";
             lblCell7Alarm.Size = new Size(149, 22);
             lblCell7Alarm.TabIndex = 16;
-            lblCell7Alarm.Text = "µ¥Ñ¹7¸æ¾¯";
+            lblCell7Alarm.Text = "å•å‹7å‘Šè­¦";
             lblCell7Alarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCell6Alarm
@@ -249,7 +249,7 @@ namespace W12_7S
             lblCell6Alarm.Name = "lblCell6Alarm";
             lblCell6Alarm.Size = new Size(149, 22);
             lblCell6Alarm.TabIndex = 15;
-            lblCell6Alarm.Text = "µ¥Ñ¹6¸æ¾¯";
+            lblCell6Alarm.Text = "å•å‹6å‘Šè­¦";
             lblCell6Alarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCell5Alarm
@@ -260,7 +260,7 @@ namespace W12_7S
             lblCell5Alarm.Name = "lblCell5Alarm";
             lblCell5Alarm.Size = new Size(149, 22);
             lblCell5Alarm.TabIndex = 14;
-            lblCell5Alarm.Text = "µ¥Ñ¹5¸æ¾¯";
+            lblCell5Alarm.Text = "å•å‹5å‘Šè­¦";
             lblCell5Alarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCell4Alarm
@@ -271,7 +271,7 @@ namespace W12_7S
             lblCell4Alarm.Name = "lblCell4Alarm";
             lblCell4Alarm.Size = new Size(149, 22);
             lblCell4Alarm.TabIndex = 13;
-            lblCell4Alarm.Text = "µ¥Ñ¹4¸æ¾¯";
+            lblCell4Alarm.Text = "å•å‹4å‘Šè­¦";
             lblCell4Alarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCell3Alarm
@@ -282,7 +282,7 @@ namespace W12_7S
             lblCell3Alarm.Name = "lblCell3Alarm";
             lblCell3Alarm.Size = new Size(149, 22);
             lblCell3Alarm.TabIndex = 12;
-            lblCell3Alarm.Text = "µ¥Ñ¹3¸æ¾¯";
+            lblCell3Alarm.Text = "å•å‹3å‘Šè­¦";
             lblCell3Alarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCell2Alarm
@@ -293,7 +293,7 @@ namespace W12_7S
             lblCell2Alarm.Name = "lblCell2Alarm";
             lblCell2Alarm.Size = new Size(149, 22);
             lblCell2Alarm.TabIndex = 11;
-            lblCell2Alarm.Text = "µ¥Ñ¹2¸æ¾¯";
+            lblCell2Alarm.Text = "å•å‹2å‘Šè­¦";
             lblCell2Alarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCell1Alarm
@@ -304,7 +304,7 @@ namespace W12_7S
             lblCell1Alarm.Name = "lblCell1Alarm";
             lblCell1Alarm.Size = new Size(149, 22);
             lblCell1Alarm.TabIndex = 10;
-            lblCell1Alarm.Text = "µ¥Ñ¹1¸æ¾¯";
+            lblCell1Alarm.Text = "å•å‹1å‘Šè­¦";
             lblCell1Alarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblVoltageDiffAlarm
@@ -315,7 +315,7 @@ namespace W12_7S
             lblVoltageDiffAlarm.Name = "lblVoltageDiffAlarm";
             lblVoltageDiffAlarm.Size = new Size(122, 22);
             lblVoltageDiffAlarm.TabIndex = 7;
-            lblVoltageDiffAlarm.Text = "Ñ¹²î¸æ¾¯";
+            lblVoltageDiffAlarm.Text = "å‹å·®å‘Šè­¦";
             lblVoltageDiffAlarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblChargeLimitState
@@ -326,7 +326,7 @@ namespace W12_7S
             lblChargeLimitState.Name = "lblChargeLimitState";
             lblChargeLimitState.Size = new Size(107, 34);
             lblChargeLimitState.TabIndex = 1;
-            lblChargeLimitState.Text = "ÏŞÁ÷»ØÂ·Òì³£";
+            lblChargeLimitState.Text = "é™æµå›è·¯å¼‚å¸¸";
             lblChargeLimitState.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblTempDiffAlarm
@@ -337,7 +337,7 @@ namespace W12_7S
             lblTempDiffAlarm.Name = "lblTempDiffAlarm";
             lblTempDiffAlarm.Size = new Size(122, 22);
             lblTempDiffAlarm.TabIndex = 6;
-            lblTempDiffAlarm.Text = "ÎÂ²î¸æ¾¯";
+            lblTempDiffAlarm.Text = "æ¸©å·®å‘Šè­¦";
             lblTempDiffAlarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblChargeMainState
@@ -348,7 +348,7 @@ namespace W12_7S
             lblChargeMainState.Name = "lblChargeMainState";
             lblChargeMainState.Size = new Size(86, 34);
             lblChargeMainState.TabIndex = 0;
-            lblChargeMainState.Text = "Ö÷»ØÂ·Òì³£";
+            lblChargeMainState.Text = "ä¸»å›è·¯å¼‚å¸¸";
             lblChargeMainState.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblLowTempAlarm
@@ -359,7 +359,7 @@ namespace W12_7S
             lblLowTempAlarm.Name = "lblLowTempAlarm";
             lblLowTempAlarm.Size = new Size(121, 22);
             lblLowTempAlarm.TabIndex = 5;
-            lblLowTempAlarm.Text = "µÍÎÂ¸æ¾¯";
+            lblLowTempAlarm.Text = "ä½æ¸©å‘Šè­¦";
             lblLowTempAlarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblHighTempAlarm
@@ -370,7 +370,7 @@ namespace W12_7S
             lblHighTempAlarm.Name = "lblHighTempAlarm";
             lblHighTempAlarm.Size = new Size(122, 22);
             lblHighTempAlarm.TabIndex = 4;
-            lblHighTempAlarm.Text = "¸ßÎÂ¸æ¾¯";
+            lblHighTempAlarm.Text = "é«˜æ¸©å‘Šè­¦";
             lblHighTempAlarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblDischargeOverCurrentAlarm
@@ -381,7 +381,7 @@ namespace W12_7S
             lblDischargeOverCurrentAlarm.Name = "lblDischargeOverCurrentAlarm";
             lblDischargeOverCurrentAlarm.Size = new Size(122, 22);
             lblDischargeOverCurrentAlarm.TabIndex = 3;
-            lblDischargeOverCurrentAlarm.Text = "·Åµç¹ıÁ÷¸æ¾¯";
+            lblDischargeOverCurrentAlarm.Text = "æ”¾ç”µè¿‡æµå‘Šè­¦";
             lblDischargeOverCurrentAlarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblChargeOverCurrentAlarm
@@ -392,7 +392,7 @@ namespace W12_7S
             lblChargeOverCurrentAlarm.Name = "lblChargeOverCurrentAlarm";
             lblChargeOverCurrentAlarm.Size = new Size(122, 22);
             lblChargeOverCurrentAlarm.TabIndex = 2;
-            lblChargeOverCurrentAlarm.Text = "³äµç¹ıÁ÷¸æ¾¯";
+            lblChargeOverCurrentAlarm.Text = "å……ç”µè¿‡æµå‘Šè­¦";
             lblChargeOverCurrentAlarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblPackOverVoltageAlarm
@@ -403,7 +403,7 @@ namespace W12_7S
             lblPackOverVoltageAlarm.Name = "lblPackOverVoltageAlarm";
             lblPackOverVoltageAlarm.Size = new Size(122, 22);
             lblPackOverVoltageAlarm.TabIndex = 0;
-            lblPackOverVoltageAlarm.Text = "µç³Ø×éÕı³£";
+            lblPackOverVoltageAlarm.Text = "ç”µæ± ç»„æ­£å¸¸";
             lblPackOverVoltageAlarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // groupBoxTrend
@@ -414,7 +414,7 @@ namespace W12_7S
             groupBoxTrend.Size = new Size(787, 319);
             groupBoxTrend.TabIndex = 5;
             groupBoxTrend.TabStop = false;
-            groupBoxTrend.Text = "µçÑ¹/µçÁ÷ÇúÏß";
+            groupBoxTrend.Text = "ç”µå‹/ç”µæµæ›²çº¿";
             // 
             // panelTrendPlaceholder
             // 
@@ -442,21 +442,21 @@ namespace W12_7S
             // 
             // Column1
             // 
-            Column1.HeaderText = "Ãû³Æ";
+            Column1.HeaderText = "åç§°";
             Column1.MinimumWidth = 6;
             Column1.Name = "Column1";
             Column1.ReadOnly = true;
             // 
             // Column2
             // 
-            Column2.HeaderText = "ÊıÖµ";
+            Column2.HeaderText = "æ•°å€¼";
             Column2.MinimumWidth = 6;
             Column2.Name = "Column2";
             Column2.ReadOnly = true;
             // 
             // Column3
             // 
-            Column3.HeaderText = "µ¥Î»/±¸×¢";
+            Column3.HeaderText = "å•ä½/å¤‡æ³¨";
             Column3.MinimumWidth = 6;
             Column3.Name = "Column3";
             Column3.ReadOnly = true;
@@ -474,7 +474,7 @@ namespace W12_7S
             groupBox1.Size = new Size(328, 136);
             groupBox1.TabIndex = 1;
             groupBox1.TabStop = false;
-            groupBox1.Text = "Í¨Ñ¶Á¬½Ó";
+            groupBox1.Text = "é€šè®¯è¿æ¥";
             // 
             // button2
             // 
@@ -482,7 +482,7 @@ namespace W12_7S
             button2.Name = "button2";
             button2.Size = new Size(96, 39);
             button2.TabIndex = 5;
-            button2.Text = "Ëæ»úÊı¾İ";
+            button2.Text = "éšæœºæ•°æ®";
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
             // 
@@ -492,7 +492,7 @@ namespace W12_7S
             button1.Name = "button1";
             button1.Size = new Size(96, 39);
             button1.TabIndex = 4;
-            button1.Text = "Á¬½Ócan";
+            button1.Text = "è¿æ¥can";
             button1.UseVisualStyleBackColor = true;
             button1.Click += button1_Click;
             // 
@@ -521,7 +521,7 @@ namespace W12_7S
             label2.Name = "label2";
             label2.Size = new Size(54, 20);
             label2.TabIndex = 1;
-            label2.Text = "²¨ÌØÂÊ";
+            label2.Text = "æ³¢ç‰¹ç‡";
             // 
             // label1
             // 
@@ -530,7 +530,7 @@ namespace W12_7S
             label1.Name = "label1";
             label1.Size = new Size(64, 20);
             label1.TabIndex = 0;
-            label1.Text = "canÍ¨µÀ";
+            label1.Text = "cané€šé“";
             // 
             // tabPageHistory
             // 
@@ -540,7 +540,7 @@ namespace W12_7S
             tabPageHistory.Padding = new Padding(3);
             tabPageHistory.Size = new Size(1174, 674);
             tabPageHistory.TabIndex = 1;
-            tabPageHistory.Text = "ÀúÊ·²éÑ¯";
+            tabPageHistory.Text = "å†å²æŸ¥è¯¢";
             tabPageHistory.UseVisualStyleBackColor = true;
             // 
             // panelHistoryPlaceholder
@@ -560,7 +560,7 @@ namespace W12_7S
             tabPageDebug.Padding = new Padding(3);
             tabPageDebug.Size = new Size(1174, 674);
             tabPageDebug.TabIndex = 2;
-            tabPageDebug.Text = "µ÷ÊÔ/ÅäÖÃ";
+            tabPageDebug.Text = "è°ƒè¯•/é…ç½®";
             tabPageDebug.UseVisualStyleBackColor = true;
             // 
             // panelDebugPlaceholder
@@ -581,7 +581,7 @@ namespace W12_7S
             Controls.Add(statusStrip1);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "Form1";
-            Text = "W12_7SÉÏÎ»»ú";
+            Text = "W12 EPS Battery ä¸Šä½æœº";
             statusStrip1.ResumeLayout(false);
             statusStrip1.PerformLayout();
             tabControl1.ResumeLayout(false);
@@ -649,5 +649,6 @@ namespace W12_7S
         private Button button2;
     }
 }
+
 
 

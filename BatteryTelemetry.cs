@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace W12_7S
+namespace W12_EPS_Battery
 {
     internal class BatteryTelemetry
     {
@@ -56,3 +56,4 @@ namespace W12_7S
         public bool BatteryVoltageDiff { get; set; }//=true 电池组压差过大告警
     }
 }
+

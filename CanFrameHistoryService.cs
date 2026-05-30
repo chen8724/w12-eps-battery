@@ -1,4 +1,4 @@
-namespace W12_7S
+﻿namespace W12_EPS_Battery
 {
     internal sealed class CanFrameHistoryService : IDisposable
     {
@@ -20,7 +20,7 @@ namespace W12_7S
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"保存接收CAN帧失败: {ex.Message}");
+                Console.WriteLine($"淇濆瓨鎺ユ敹CAN甯уけ璐? {ex.Message}");
             }
         }
 
@@ -33,7 +33,7 @@ namespace W12_7S
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"保存发送CAN帧失败: {ex.Message}");
+                Console.WriteLine($"淇濆瓨鍙戦€丆AN甯уけ璐? {ex.Message}");
             }
         }
 
@@ -43,3 +43,4 @@ namespace W12_7S
         }
     }
 }
+
