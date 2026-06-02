@@ -4,7 +4,7 @@ namespace W12_EPS_Battery
 {
     public partial class Form1
     {
-        private static readonly Font TabHeaderFont = new Font("Microsoft YaHei UI", 10.5F, FontStyle.Bold, GraphicsUnit.Point);
+        private static readonly Font TabHeaderFont = new Font("Microsoft YaHei UI", 11.5F, FontStyle.Bold, GraphicsUnit.Point);
 
         private void tabControl1_DrawItem(object? sender, DrawItemEventArgs e)
         {

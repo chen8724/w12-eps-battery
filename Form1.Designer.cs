@@ -127,12 +127,16 @@
             tabControl1.Controls.Add(tabPageHistory);
             tabControl1.Controls.Add(tabPageDebug);
             tabControl1.Dock = DockStyle.Fill;
+            tabControl1.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tabControl1.ItemSize = new Size(180, 44);
             tabControl1.Location = new Point(0, 0);
             tabControl1.Margin = new Padding(5);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
+            tabControl1.SizeMode = TabSizeMode.Fixed;
             tabControl1.Size = new Size(1839, 1095);
             tabControl1.TabIndex = 1;
+            tabControl1.DrawItem += tabControl1_DrawItem;
             // 
             // tabPageRealtime
             // 
@@ -244,10 +248,10 @@
             // 
             lblCell7Alarm.BackColor = Color.Gainsboro;
             lblCell7Alarm.BorderStyle = BorderStyle.FixedSingle;
-            lblCell7Alarm.Location = new Point(257, 329);
+            lblCell7Alarm.Location = new Point(285, 361);
             lblCell7Alarm.Margin = new Padding(5, 0, 5, 0);
             lblCell7Alarm.Name = "lblCell7Alarm";
-            lblCell7Alarm.Size = new Size(231, 33);
+            lblCell7Alarm.Size = new Size(190, 40);
             lblCell7Alarm.TabIndex = 16;
             lblCell7Alarm.Text = "单压7告警位";
             lblCell7Alarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -256,10 +260,10 @@
             // 
             lblCell6Alarm.BackColor = Color.Gainsboro;
             lblCell6Alarm.BorderStyle = BorderStyle.FixedSingle;
-            lblCell6Alarm.Location = new Point(257, 279);
+            lblCell6Alarm.Location = new Point(285, 306);
             lblCell6Alarm.Margin = new Padding(5, 0, 5, 0);
             lblCell6Alarm.Name = "lblCell6Alarm";
-            lblCell6Alarm.Size = new Size(231, 33);
+            lblCell6Alarm.Size = new Size(190, 40);
             lblCell6Alarm.TabIndex = 15;
             lblCell6Alarm.Text = "单压6告警位";
             lblCell6Alarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -268,10 +272,10 @@
             // 
             lblCell5Alarm.BackColor = Color.Gainsboro;
             lblCell5Alarm.BorderStyle = BorderStyle.FixedSingle;
-            lblCell5Alarm.Location = new Point(257, 229);
+            lblCell5Alarm.Location = new Point(285, 251);
             lblCell5Alarm.Margin = new Padding(5, 0, 5, 0);
             lblCell5Alarm.Name = "lblCell5Alarm";
-            lblCell5Alarm.Size = new Size(231, 33);
+            lblCell5Alarm.Size = new Size(190, 40);
             lblCell5Alarm.TabIndex = 14;
             lblCell5Alarm.Text = "单压5告警位";
             lblCell5Alarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -280,10 +284,10 @@
             // 
             lblCell4Alarm.BackColor = Color.Gainsboro;
             lblCell4Alarm.BorderStyle = BorderStyle.FixedSingle;
-            lblCell4Alarm.Location = new Point(257, 180);
+            lblCell4Alarm.Location = new Point(285, 196);
             lblCell4Alarm.Margin = new Padding(5, 0, 5, 0);
             lblCell4Alarm.Name = "lblCell4Alarm";
-            lblCell4Alarm.Size = new Size(231, 33);
+            lblCell4Alarm.Size = new Size(190, 40);
             lblCell4Alarm.TabIndex = 13;
             lblCell4Alarm.Text = "单压4告警位";
             lblCell4Alarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -292,10 +296,10 @@
             // 
             lblCell3Alarm.BackColor = Color.Gainsboro;
             lblCell3Alarm.BorderStyle = BorderStyle.FixedSingle;
-            lblCell3Alarm.Location = new Point(257, 130);
+            lblCell3Alarm.Location = new Point(285, 141);
             lblCell3Alarm.Margin = new Padding(5, 0, 5, 0);
             lblCell3Alarm.Name = "lblCell3Alarm";
-            lblCell3Alarm.Size = new Size(231, 33);
+            lblCell3Alarm.Size = new Size(190, 40);
             lblCell3Alarm.TabIndex = 12;
             lblCell3Alarm.Text = "单压3告警位";
             lblCell3Alarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -304,10 +308,10 @@
             // 
             lblCell2Alarm.BackColor = Color.Gainsboro;
             lblCell2Alarm.BorderStyle = BorderStyle.FixedSingle;
-            lblCell2Alarm.Location = new Point(257, 81);
+            lblCell2Alarm.Location = new Point(285, 86);
             lblCell2Alarm.Margin = new Padding(5, 0, 5, 0);
             lblCell2Alarm.Name = "lblCell2Alarm";
-            lblCell2Alarm.Size = new Size(231, 33);
+            lblCell2Alarm.Size = new Size(190, 40);
             lblCell2Alarm.TabIndex = 11;
             lblCell2Alarm.Text = "单压2告警位";
             lblCell2Alarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -316,10 +320,10 @@
             // 
             lblCell1Alarm.BackColor = Color.Gainsboro;
             lblCell1Alarm.BorderStyle = BorderStyle.FixedSingle;
-            lblCell1Alarm.Location = new Point(257, 31);
+            lblCell1Alarm.Location = new Point(285, 31);
             lblCell1Alarm.Margin = new Padding(5, 0, 5, 0);
             lblCell1Alarm.Name = "lblCell1Alarm";
-            lblCell1Alarm.Size = new Size(231, 33);
+            lblCell1Alarm.Size = new Size(190, 40);
             lblCell1Alarm.TabIndex = 10;
             lblCell1Alarm.Text = "单压1告警位";
             lblCell1Alarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -328,10 +332,10 @@
             // 
             lblVoltageDiffAlarm.BackColor = Color.Gainsboro;
             lblVoltageDiffAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblVoltageDiffAlarm.Location = new Point(25, 330);
+            lblVoltageDiffAlarm.Location = new Point(25, 361);
             lblVoltageDiffAlarm.Margin = new Padding(5, 0, 5, 0);
             lblVoltageDiffAlarm.Name = "lblVoltageDiffAlarm";
-            lblVoltageDiffAlarm.Size = new Size(189, 33);
+            lblVoltageDiffAlarm.Size = new Size(190, 40);
             lblVoltageDiffAlarm.TabIndex = 7;
             lblVoltageDiffAlarm.Text = "压差告警";
             lblVoltageDiffAlarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -352,10 +356,10 @@
             // 
             lblTempDiffAlarm.BackColor = Color.Gainsboro;
             lblTempDiffAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblTempDiffAlarm.Location = new Point(25, 281);
+            lblTempDiffAlarm.Location = new Point(25, 306);
             lblTempDiffAlarm.Margin = new Padding(5, 0, 5, 0);
             lblTempDiffAlarm.Name = "lblTempDiffAlarm";
-            lblTempDiffAlarm.Size = new Size(189, 33);
+            lblTempDiffAlarm.Size = new Size(190, 40);
             lblTempDiffAlarm.TabIndex = 6;
             lblTempDiffAlarm.Text = "温差告警";
             lblTempDiffAlarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -376,10 +380,10 @@
             // 
             lblLowTempAlarm.BackColor = Color.Gainsboro;
             lblLowTempAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblLowTempAlarm.Location = new Point(26, 232);
+            lblLowTempAlarm.Location = new Point(26, 251);
             lblLowTempAlarm.Margin = new Padding(5, 0, 5, 0);
             lblLowTempAlarm.Name = "lblLowTempAlarm";
-            lblLowTempAlarm.Size = new Size(187, 33);
+            lblLowTempAlarm.Size = new Size(190, 40);
             lblLowTempAlarm.TabIndex = 5;
             lblLowTempAlarm.Text = "低温告警";
             lblLowTempAlarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -388,10 +392,10 @@
             // 
             lblHighTempAlarm.BackColor = Color.Gainsboro;
             lblHighTempAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblHighTempAlarm.Location = new Point(26, 181);
+            lblHighTempAlarm.Location = new Point(26, 196);
             lblHighTempAlarm.Margin = new Padding(5, 0, 5, 0);
             lblHighTempAlarm.Name = "lblHighTempAlarm";
-            lblHighTempAlarm.Size = new Size(189, 33);
+            lblHighTempAlarm.Size = new Size(190, 40);
             lblHighTempAlarm.TabIndex = 4;
             lblHighTempAlarm.Text = "高温告警";
             lblHighTempAlarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -400,10 +404,10 @@
             // 
             lblDischargeOverCurrentAlarm.BackColor = Color.Gainsboro;
             lblDischargeOverCurrentAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblDischargeOverCurrentAlarm.Location = new Point(26, 127);
+            lblDischargeOverCurrentAlarm.Location = new Point(26, 141);
             lblDischargeOverCurrentAlarm.Margin = new Padding(5, 0, 5, 0);
             lblDischargeOverCurrentAlarm.Name = "lblDischargeOverCurrentAlarm";
-            lblDischargeOverCurrentAlarm.Size = new Size(189, 33);
+            lblDischargeOverCurrentAlarm.Size = new Size(190, 40);
             lblDischargeOverCurrentAlarm.TabIndex = 3;
             lblDischargeOverCurrentAlarm.Text = "放电过流告警";
             lblDischargeOverCurrentAlarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -412,10 +416,10 @@
             // 
             lblChargeOverCurrentAlarm.BackColor = Color.Gainsboro;
             lblChargeOverCurrentAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblChargeOverCurrentAlarm.Location = new Point(28, 81);
+            lblChargeOverCurrentAlarm.Location = new Point(28, 86);
             lblChargeOverCurrentAlarm.Margin = new Padding(5, 0, 5, 0);
             lblChargeOverCurrentAlarm.Name = "lblChargeOverCurrentAlarm";
-            lblChargeOverCurrentAlarm.Size = new Size(189, 33);
+            lblChargeOverCurrentAlarm.Size = new Size(190, 40);
             lblChargeOverCurrentAlarm.TabIndex = 2;
             lblChargeOverCurrentAlarm.Text = "充电过流告警";
             lblChargeOverCurrentAlarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -427,7 +431,7 @@
             lblPackOverVoltageAlarm.Location = new Point(28, 31);
             lblPackOverVoltageAlarm.Margin = new Padding(5, 0, 5, 0);
             lblPackOverVoltageAlarm.Name = "lblPackOverVoltageAlarm";
-            lblPackOverVoltageAlarm.Size = new Size(189, 33);
+            lblPackOverVoltageAlarm.Size = new Size(190, 40);
             lblPackOverVoltageAlarm.TabIndex = 0;
             lblPackOverVoltageAlarm.Text = "电池组电压";
             lblPackOverVoltageAlarm.TextAlign = ContentAlignment.MiddleLeft;

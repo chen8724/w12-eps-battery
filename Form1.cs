@@ -8,10 +8,10 @@
         private readonly FrameQueue _frameQueue = new FrameQueue();
         private readonly CanConfig _canConfig = new CanConfig();
         private readonly CanFrameHistoryService _canFrameHistory = new CanFrameHistoryService();
-        private const int TrendPointLimit = 50;//折现图X坐标最大数量
-        private const uint TrendSourceFrameId = 0x00440040;  //配合日志显示电池组过压 对应ID
-        private const double PackOverVoltageThreshold = 29.4;  //配合日志显示电池组过压 对应阈值
-        private readonly CommStatistics _commStatistics = new CommStatistics();  //状态栏考虑后续布局变化
+        private const int TrendPointLimit = 50;//折线图最多保留50个点
+        private const uint TrendSourceFrameId = 0x00440040;  //用于刷新电压/电流趋势图的帧ID
+        private const double PackOverVoltageThreshold = 29.4;  //日志备注显示用的电池组过压阈值
+        private readonly CommStatistics _commStatistics = new CommStatistics();  //统计收发次数和最后接收时间
         private readonly System.Windows.Forms.Timer _timerSend = new System.Windows.Forms.Timer(); // 查询发送计时器 
         private readonly List<double> _trendVoltagePoints = new List<double>();
         private readonly List<double> _trendCurrentPoints = new List<double>();
@@ -41,13 +41,13 @@
             cB_CanInd.Items.Add(1);
             cB_CanInd.SelectedIndex = 0;
 
-            InitializeTelemetryGrid();
-            InitializeLog();
-            InitializeTrendChart();
-            InitializeSendTimer();
+            InitializeTelemetryGrid();//表格
+            InitializeLog();        //清空日志
+            InitializeTrendChart();//折线图
+            InitializeSendTimer(); //初始化查询帧定时器
             button1.Text = "连接CAN";
-            ResetAlarmIndicatorsToIdle();
-            UpdateConnectionStatus("已断开");
+            ResetAlarmIndicatorsToIdle();//默认颜色
+            UpdateConnectionStatus("未连接");
         }
 
         private void InitializeTelemetryGrid()
@@ -74,7 +74,7 @@
         {
             dataGridViewLog.Rows.Clear();
         }
-
+        //曲线图绘制
         private void InitializeTrendChart()
         {
             panelTrendPlaceholder.Controls.Clear();
@@ -83,13 +83,13 @@
             panelTrendPlaceholder.Controls.Add(_formsPlotTrend);
             _formsPlotTrend.UserInputProcessor.DoubleLeftClickBenchmark(false);
 
-            _formsPlotTrend.Plot.Title("");
-            _formsPlotTrend.Plot.Axes.Bottom.Label.Text = "";
+            _formsPlotTrend.Plot.Title("");//标题
+            _formsPlotTrend.Plot.Axes.Bottom.Label.Text = "";//x坐标名称
             _formsPlotTrend.Plot.Axes.Left.Label.Text = "Voltage (V)";
             _formsPlotTrend.Plot.Axes.Right.Label.Text = "Current (A)";
             _formsPlotTrend.Plot.Axes.Right.IsVisible = true;
 
-            RefreshTrendChart();
+          //  RefreshTrendChart();
         }
         private void InitializeSendTimer()
         {
@@ -138,22 +138,13 @@
         }
         private void ProcessFrames(List<CanFrame> frames)
         {
-            bool hasNewVoltageCurrent = false;
-
             foreach (var frame in frames)
             {
                 _commStatistics.RecordReceive();
-                if (_bPP.Parse(frame, _bT) && frame.CanId == TrendSourceFrameId)
+                if (_bPP.Parse(frame, _bT))
                 {
-                    hasNewVoltageCurrent = true;
+                    UpdateUiForFrame(frame.CanId);
                 }
-            }                       
-
-            if (hasNewVoltageCurrent)
-            {
-                AppendTrendPoint();
-                RefreshTrendChart();
-                UpdateUi();
             }
         }
         private void timer_rec_Tick(object sender, EventArgs e)
@@ -232,7 +223,6 @@
             double[] xs = Enumerable.Range(1, _trendVoltagePoints.Count).Select(x => (double)x).ToArray();
             double[] voltageValues = _trendVoltagePoints.ToArray();
             double[] currentValues = _trendCurrentPoints.ToArray();
-
             _voltagePlot = _formsPlotTrend.Plot.Add.Scatter(xs, voltageValues);
             _voltagePlot.LegendText = "Voltage";
             _voltagePlot.Color = ScottPlot.Colors.Blue;
@@ -243,6 +233,7 @@
             _currentPlot.Axes.YAxis = _formsPlotTrend.Plot.Axes.Right;
 
             _formsPlotTrend.Plot.ShowLegend();
+            _formsPlotTrend.Plot.Legend.FontSize = 20;
             _formsPlotTrend.Refresh();
         }
         private (double Min, double Max) CalculateTrendAxisRange(List<double> values, double defaultMin, double defaultMax)
@@ -270,27 +261,60 @@
 
             return (min, max);
         }
-        private void UpdateUi()
+        private void UpdateUiForFrame(uint canId)
+        {
+            switch (canId)
+            {
+                case TrendSourceFrameId: // 00440040：更新总压、总流、剩余电量、主回路/限流回路/加热状态、趋势曲线
+                    UpdateFrame1Ui();      // 刷新总压、总流、剩余电量、主回路/限流回路/加热状态
+                    AppendTrendPoint();    // 把当前总压和总流追加到折线图数据列表
+                    RefreshTrendChart();   // 按最新数据列表重绘电压/电流曲线
+                    break;
+                case 0x00440041: // 00440041：更新单体1~4电压
+                    UpdateFrame2Ui();
+                    break;
+                case 0x00440043: // 00440043：更新单体5~7电压、最高单体、最低单体
+                    UpdateFrame3Ui();
+                    break;
+                case 0x00440044: // 00440044：更新温度和各类告警状态
+                    UpdateFrame4Ui();
+                    break;
+            }
+        }
+
+        private void UpdateFrame1Ui()
         {
             dataGridView1[1, 0].Value = _bT.BatteryVoltage.ToString("F2");
             dataGridView1[1, 1].Value = _bT.BatteryCurrent.ToString("F2");
             dataGridView1[1, 2].Value = _bT.BatteryWh;
-            dataGridView1[1, 3].Value = _bT.BatteryTemp1;
-            dataGridView1[1, 4].Value = _bT.BatteryTemp2;
-            dataGridView1[1, 5].Value = _bT.BatteryTemp3;
+ 
+            SetStateIndicator(lblChargeMainState, "ChargeMainNormal", _bT.ChargeMainNormal, "主回路正常", "主回路异常");
+            SetStateIndicator(lblChargeLimitState, "ChargeLimitNormal", _bT.ChargeLimitNormal, "限流回路正常", "限流回路异常");
+            SetHeatingIndicator();
+        }
+
+        private void UpdateFrame2Ui()
+        {
             dataGridView1[1, 6].Value = _bT.CellVoltage1.ToString("F3");
             dataGridView1[1, 7].Value = _bT.CellVoltage2.ToString("F3");
             dataGridView1[1, 8].Value = _bT.CellVoltage3.ToString("F3");
             dataGridView1[1, 9].Value = _bT.CellVoltage4.ToString("F3");
+        }
+
+        private void UpdateFrame3Ui()
+        {
             dataGridView1[1, 10].Value = _bT.CellVoltage5.ToString("F3");
             dataGridView1[1, 11].Value = _bT.CellVoltage6.ToString("F3");
             dataGridView1[1, 12].Value = _bT.CellVoltage7.ToString("F3");
             dataGridView1[1, 13].Value = _bT.MaxCellIndex;
             dataGridView1[1, 14].Value = _bT.MinCellIndex;
+        }
 
-            SetStateIndicator(lblChargeMainState, "ChargeMainNormal", _bT.ChargeMainNormal, "主回路正常", "主回路异常");
-            SetStateIndicator(lblChargeLimitState, "ChargeLimitNormal", _bT.ChargeLimitNormal, "限流回路正常", "限流回路异常");
-            SetHeatingIndicator();
+        private void UpdateFrame4Ui()
+        {
+            dataGridView1[1, 3].Value = _bT.BatteryTemp1;
+            dataGridView1[1, 4].Value = _bT.BatteryTemp2;
+            dataGridView1[1, 5].Value = _bT.BatteryTemp3;
 
             SetPackVoltageIndicator();
             SetAlarmIndicator(lblChargeOverCurrentAlarm, "ChargeOverCurrent", _bT.ChargeOverCurrent, "充电过流告警", "充电电流正常");
