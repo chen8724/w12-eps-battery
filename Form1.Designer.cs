@@ -69,7 +69,7 @@
             button2 = new Button();
             button1 = new Button();
             cB_BaudRate = new ComboBox();
-            cB_Channel = new ComboBox();
+            cB_CanInd = new ComboBox();
             label2 = new Label();
             label1 = new Label();
             tabPageHistory = new TabPage();
@@ -98,9 +98,10 @@
             // 
             statusStrip1.ImageScalingSize = new Size(20, 20);
             statusStrip1.Items.AddRange(new ToolStripItem[] { toolStripSplitButton1, toolStripStatusLabel1 });
-            statusStrip1.Location = new Point(0, 707);
+            statusStrip1.Location = new Point(0, 1095);
             statusStrip1.Name = "statusStrip1";
-            statusStrip1.Size = new Size(1182, 26);
+            statusStrip1.Padding = new Padding(2, 0, 22, 0);
+            statusStrip1.Size = new Size(1839, 41);
             statusStrip1.TabIndex = 0;
             statusStrip1.Text = "statusStrip1";
             // 
@@ -110,13 +111,14 @@
             toolStripSplitButton1.Image = (Image)resources.GetObject("toolStripSplitButton1.Image");
             toolStripSplitButton1.ImageTransparentColor = Color.Magenta;
             toolStripSplitButton1.Name = "toolStripSplitButton1";
-            toolStripSplitButton1.Size = new Size(39, 24);
+            toolStripSplitButton1.Size = new Size(47, 37);
             toolStripSplitButton1.Text = "toolStripSplitButton1";
+            toolStripSplitButton1.Visible = false;
             // 
             // toolStripStatusLabel1
             // 
             toolStripStatusLabel1.Name = "toolStripStatusLabel1";
-            toolStripStatusLabel1.Size = new Size(69, 20);
+            toolStripStatusLabel1.Size = new Size(110, 31);
             toolStripStatusLabel1.Text = "连接状态";
             // 
             // tabControl1
@@ -126,9 +128,10 @@
             tabControl1.Controls.Add(tabPageDebug);
             tabControl1.Dock = DockStyle.Fill;
             tabControl1.Location = new Point(0, 0);
+            tabControl1.Margin = new Padding(5);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(1182, 707);
+            tabControl1.Size = new Size(1839, 1095);
             tabControl1.TabIndex = 1;
             // 
             // tabPageRealtime
@@ -138,10 +141,11 @@
             tabPageRealtime.Controls.Add(groupBoxTrend);
             tabPageRealtime.Controls.Add(dataGridView1);
             tabPageRealtime.Controls.Add(groupBox1);
-            tabPageRealtime.Location = new Point(4, 29);
+            tabPageRealtime.Location = new Point(8, 45);
+            tabPageRealtime.Margin = new Padding(5);
             tabPageRealtime.Name = "tabPageRealtime";
-            tabPageRealtime.Padding = new Padding(3);
-            tabPageRealtime.Size = new Size(1174, 674);
+            tabPageRealtime.Padding = new Padding(5);
+            tabPageRealtime.Size = new Size(1823, 1042);
             tabPageRealtime.TabIndex = 0;
             tabPageRealtime.Text = "实时监控";
             tabPageRealtime.UseVisualStyleBackColor = true;
@@ -149,9 +153,11 @@
             // groupBoxLog
             // 
             groupBoxLog.Controls.Add(dataGridViewLog);
-            groupBoxLog.Location = new Point(708, 353);
+            groupBoxLog.Location = new Point(1101, 547);
+            groupBoxLog.Margin = new Padding(5);
             groupBoxLog.Name = "groupBoxLog";
-            groupBoxLog.Size = new Size(458, 315);
+            groupBoxLog.Padding = new Padding(5);
+            groupBoxLog.Size = new Size(712, 488);
             groupBoxLog.TabIndex = 6;
             groupBoxLog.TabStop = false;
             groupBoxLog.Text = "状态/告警日志";
@@ -164,12 +170,13 @@
             dataGridViewLog.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewLog.Columns.AddRange(new DataGridViewColumn[] { ColumnLogTime, ColumnLogType, ColumnLogRemark });
             dataGridViewLog.Dock = DockStyle.Fill;
-            dataGridViewLog.Location = new Point(3, 23);
+            dataGridViewLog.Location = new Point(5, 36);
+            dataGridViewLog.Margin = new Padding(5);
             dataGridViewLog.Name = "dataGridViewLog";
             dataGridViewLog.ReadOnly = true;
             dataGridViewLog.RowHeadersVisible = false;
             dataGridViewLog.RowHeadersWidth = 51;
-            dataGridViewLog.Size = new Size(452, 289);
+            dataGridViewLog.Size = new Size(702, 447);
             dataGridViewLog.TabIndex = 0;
             // 
             // ColumnLogTime
@@ -212,9 +219,11 @@
             groupBoxAlarm.Controls.Add(lblDischargeOverCurrentAlarm);
             groupBoxAlarm.Controls.Add(lblChargeOverCurrentAlarm);
             groupBoxAlarm.Controls.Add(lblPackOverVoltageAlarm);
-            groupBoxAlarm.Location = new Point(376, 353);
+            groupBoxAlarm.Location = new Point(585, 547);
+            groupBoxAlarm.Margin = new Padding(5);
             groupBoxAlarm.Name = "groupBoxAlarm";
-            groupBoxAlarm.Size = new Size(326, 312);
+            groupBoxAlarm.Padding = new Padding(5);
+            groupBoxAlarm.Size = new Size(507, 484);
             groupBoxAlarm.TabIndex = 4;
             groupBoxAlarm.TabStop = false;
             groupBoxAlarm.Text = "状态/告警显示";
@@ -223,97 +232,106 @@
             // 
             lblHeatingState.BackColor = Color.Gainsboro;
             lblHeatingState.BorderStyle = BorderStyle.FixedSingle;
-            lblHeatingState.Location = new Point(211, 267);
+            lblHeatingState.Location = new Point(348, 414);
+            lblHeatingState.Margin = new Padding(5, 0, 5, 0);
             lblHeatingState.Name = "lblHeatingState";
-            lblHeatingState.Size = new Size(103, 34);
+            lblHeatingState.Size = new Size(139, 52);
             lblHeatingState.TabIndex = 2;
-            lblHeatingState.Text = "加热关闭";
+            lblHeatingState.Text = "加热通道";
             lblHeatingState.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCell7Alarm
             // 
             lblCell7Alarm.BackColor = Color.Gainsboro;
             lblCell7Alarm.BorderStyle = BorderStyle.FixedSingle;
-            lblCell7Alarm.Location = new Point(165, 212);
+            lblCell7Alarm.Location = new Point(257, 329);
+            lblCell7Alarm.Margin = new Padding(5, 0, 5, 0);
             lblCell7Alarm.Name = "lblCell7Alarm";
-            lblCell7Alarm.Size = new Size(149, 22);
+            lblCell7Alarm.Size = new Size(231, 33);
             lblCell7Alarm.TabIndex = 16;
-            lblCell7Alarm.Text = "单压7告警";
+            lblCell7Alarm.Text = "单压7告警位";
             lblCell7Alarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCell6Alarm
             // 
             lblCell6Alarm.BackColor = Color.Gainsboro;
             lblCell6Alarm.BorderStyle = BorderStyle.FixedSingle;
-            lblCell6Alarm.Location = new Point(165, 180);
+            lblCell6Alarm.Location = new Point(257, 279);
+            lblCell6Alarm.Margin = new Padding(5, 0, 5, 0);
             lblCell6Alarm.Name = "lblCell6Alarm";
-            lblCell6Alarm.Size = new Size(149, 22);
+            lblCell6Alarm.Size = new Size(231, 33);
             lblCell6Alarm.TabIndex = 15;
-            lblCell6Alarm.Text = "单压6告警";
+            lblCell6Alarm.Text = "单压6告警位";
             lblCell6Alarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCell5Alarm
             // 
             lblCell5Alarm.BackColor = Color.Gainsboro;
             lblCell5Alarm.BorderStyle = BorderStyle.FixedSingle;
-            lblCell5Alarm.Location = new Point(165, 148);
+            lblCell5Alarm.Location = new Point(257, 229);
+            lblCell5Alarm.Margin = new Padding(5, 0, 5, 0);
             lblCell5Alarm.Name = "lblCell5Alarm";
-            lblCell5Alarm.Size = new Size(149, 22);
+            lblCell5Alarm.Size = new Size(231, 33);
             lblCell5Alarm.TabIndex = 14;
-            lblCell5Alarm.Text = "单压5告警";
+            lblCell5Alarm.Text = "单压5告警位";
             lblCell5Alarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCell4Alarm
             // 
             lblCell4Alarm.BackColor = Color.Gainsboro;
             lblCell4Alarm.BorderStyle = BorderStyle.FixedSingle;
-            lblCell4Alarm.Location = new Point(165, 116);
+            lblCell4Alarm.Location = new Point(257, 180);
+            lblCell4Alarm.Margin = new Padding(5, 0, 5, 0);
             lblCell4Alarm.Name = "lblCell4Alarm";
-            lblCell4Alarm.Size = new Size(149, 22);
+            lblCell4Alarm.Size = new Size(231, 33);
             lblCell4Alarm.TabIndex = 13;
-            lblCell4Alarm.Text = "单压4告警";
+            lblCell4Alarm.Text = "单压4告警位";
             lblCell4Alarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCell3Alarm
             // 
             lblCell3Alarm.BackColor = Color.Gainsboro;
             lblCell3Alarm.BorderStyle = BorderStyle.FixedSingle;
-            lblCell3Alarm.Location = new Point(165, 84);
+            lblCell3Alarm.Location = new Point(257, 130);
+            lblCell3Alarm.Margin = new Padding(5, 0, 5, 0);
             lblCell3Alarm.Name = "lblCell3Alarm";
-            lblCell3Alarm.Size = new Size(149, 22);
+            lblCell3Alarm.Size = new Size(231, 33);
             lblCell3Alarm.TabIndex = 12;
-            lblCell3Alarm.Text = "单压3告警";
+            lblCell3Alarm.Text = "单压3告警位";
             lblCell3Alarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCell2Alarm
             // 
             lblCell2Alarm.BackColor = Color.Gainsboro;
             lblCell2Alarm.BorderStyle = BorderStyle.FixedSingle;
-            lblCell2Alarm.Location = new Point(165, 52);
+            lblCell2Alarm.Location = new Point(257, 81);
+            lblCell2Alarm.Margin = new Padding(5, 0, 5, 0);
             lblCell2Alarm.Name = "lblCell2Alarm";
-            lblCell2Alarm.Size = new Size(149, 22);
+            lblCell2Alarm.Size = new Size(231, 33);
             lblCell2Alarm.TabIndex = 11;
-            lblCell2Alarm.Text = "单压2告警";
+            lblCell2Alarm.Text = "单压2告警位";
             lblCell2Alarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCell1Alarm
             // 
             lblCell1Alarm.BackColor = Color.Gainsboro;
             lblCell1Alarm.BorderStyle = BorderStyle.FixedSingle;
-            lblCell1Alarm.Location = new Point(165, 20);
+            lblCell1Alarm.Location = new Point(257, 31);
+            lblCell1Alarm.Margin = new Padding(5, 0, 5, 0);
             lblCell1Alarm.Name = "lblCell1Alarm";
-            lblCell1Alarm.Size = new Size(149, 22);
+            lblCell1Alarm.Size = new Size(231, 33);
             lblCell1Alarm.TabIndex = 10;
-            lblCell1Alarm.Text = "单压1告警";
+            lblCell1Alarm.Text = "单压1告警位";
             lblCell1Alarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblVoltageDiffAlarm
             // 
             lblVoltageDiffAlarm.BackColor = Color.Gainsboro;
             lblVoltageDiffAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblVoltageDiffAlarm.Location = new Point(16, 213);
+            lblVoltageDiffAlarm.Location = new Point(25, 330);
+            lblVoltageDiffAlarm.Margin = new Padding(5, 0, 5, 0);
             lblVoltageDiffAlarm.Name = "lblVoltageDiffAlarm";
-            lblVoltageDiffAlarm.Size = new Size(122, 22);
+            lblVoltageDiffAlarm.Size = new Size(189, 33);
             lblVoltageDiffAlarm.TabIndex = 7;
             lblVoltageDiffAlarm.Text = "压差告警";
             lblVoltageDiffAlarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -322,20 +340,22 @@
             // 
             lblChargeLimitState.BackColor = Color.Gainsboro;
             lblChargeLimitState.BorderStyle = BorderStyle.FixedSingle;
-            lblChargeLimitState.Location = new Point(98, 267);
+            lblChargeLimitState.Location = new Point(172, 414);
+            lblChargeLimitState.Margin = new Padding(5, 0, 5, 0);
             lblChargeLimitState.Name = "lblChargeLimitState";
-            lblChargeLimitState.Size = new Size(107, 34);
+            lblChargeLimitState.Size = new Size(165, 52);
             lblChargeLimitState.TabIndex = 1;
-            lblChargeLimitState.Text = "限流回路异常";
+            lblChargeLimitState.Text = "限流回路状态";
             lblChargeLimitState.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblTempDiffAlarm
             // 
             lblTempDiffAlarm.BackColor = Color.Gainsboro;
             lblTempDiffAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblTempDiffAlarm.Location = new Point(16, 181);
+            lblTempDiffAlarm.Location = new Point(25, 281);
+            lblTempDiffAlarm.Margin = new Padding(5, 0, 5, 0);
             lblTempDiffAlarm.Name = "lblTempDiffAlarm";
-            lblTempDiffAlarm.Size = new Size(122, 22);
+            lblTempDiffAlarm.Size = new Size(189, 33);
             lblTempDiffAlarm.TabIndex = 6;
             lblTempDiffAlarm.Text = "温差告警";
             lblTempDiffAlarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -344,20 +364,22 @@
             // 
             lblChargeMainState.BackColor = Color.Gainsboro;
             lblChargeMainState.BorderStyle = BorderStyle.FixedSingle;
-            lblChargeMainState.Location = new Point(6, 267);
+            lblChargeMainState.Location = new Point(9, 414);
+            lblChargeMainState.Margin = new Padding(5, 0, 5, 0);
             lblChargeMainState.Name = "lblChargeMainState";
-            lblChargeMainState.Size = new Size(86, 34);
+            lblChargeMainState.Size = new Size(153, 52);
             lblChargeMainState.TabIndex = 0;
-            lblChargeMainState.Text = "主回路异常";
+            lblChargeMainState.Text = "主回路状态";
             lblChargeMainState.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblLowTempAlarm
             // 
             lblLowTempAlarm.BackColor = Color.Gainsboro;
             lblLowTempAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblLowTempAlarm.Location = new Point(17, 150);
+            lblLowTempAlarm.Location = new Point(26, 232);
+            lblLowTempAlarm.Margin = new Padding(5, 0, 5, 0);
             lblLowTempAlarm.Name = "lblLowTempAlarm";
-            lblLowTempAlarm.Size = new Size(121, 22);
+            lblLowTempAlarm.Size = new Size(187, 33);
             lblLowTempAlarm.TabIndex = 5;
             lblLowTempAlarm.Text = "低温告警";
             lblLowTempAlarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -366,9 +388,10 @@
             // 
             lblHighTempAlarm.BackColor = Color.Gainsboro;
             lblHighTempAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblHighTempAlarm.Location = new Point(17, 117);
+            lblHighTempAlarm.Location = new Point(26, 181);
+            lblHighTempAlarm.Margin = new Padding(5, 0, 5, 0);
             lblHighTempAlarm.Name = "lblHighTempAlarm";
-            lblHighTempAlarm.Size = new Size(122, 22);
+            lblHighTempAlarm.Size = new Size(189, 33);
             lblHighTempAlarm.TabIndex = 4;
             lblHighTempAlarm.Text = "高温告警";
             lblHighTempAlarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -377,9 +400,10 @@
             // 
             lblDischargeOverCurrentAlarm.BackColor = Color.Gainsboro;
             lblDischargeOverCurrentAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblDischargeOverCurrentAlarm.Location = new Point(17, 82);
+            lblDischargeOverCurrentAlarm.Location = new Point(26, 127);
+            lblDischargeOverCurrentAlarm.Margin = new Padding(5, 0, 5, 0);
             lblDischargeOverCurrentAlarm.Name = "lblDischargeOverCurrentAlarm";
-            lblDischargeOverCurrentAlarm.Size = new Size(122, 22);
+            lblDischargeOverCurrentAlarm.Size = new Size(189, 33);
             lblDischargeOverCurrentAlarm.TabIndex = 3;
             lblDischargeOverCurrentAlarm.Text = "放电过流告警";
             lblDischargeOverCurrentAlarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -388,9 +412,10 @@
             // 
             lblChargeOverCurrentAlarm.BackColor = Color.Gainsboro;
             lblChargeOverCurrentAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblChargeOverCurrentAlarm.Location = new Point(18, 52);
+            lblChargeOverCurrentAlarm.Location = new Point(28, 81);
+            lblChargeOverCurrentAlarm.Margin = new Padding(5, 0, 5, 0);
             lblChargeOverCurrentAlarm.Name = "lblChargeOverCurrentAlarm";
-            lblChargeOverCurrentAlarm.Size = new Size(122, 22);
+            lblChargeOverCurrentAlarm.Size = new Size(189, 33);
             lblChargeOverCurrentAlarm.TabIndex = 2;
             lblChargeOverCurrentAlarm.Text = "充电过流告警";
             lblChargeOverCurrentAlarm.TextAlign = ContentAlignment.MiddleLeft;
@@ -399,19 +424,22 @@
             // 
             lblPackOverVoltageAlarm.BackColor = Color.Gainsboro;
             lblPackOverVoltageAlarm.BorderStyle = BorderStyle.FixedSingle;
-            lblPackOverVoltageAlarm.Location = new Point(18, 20);
+            lblPackOverVoltageAlarm.Location = new Point(28, 31);
+            lblPackOverVoltageAlarm.Margin = new Padding(5, 0, 5, 0);
             lblPackOverVoltageAlarm.Name = "lblPackOverVoltageAlarm";
-            lblPackOverVoltageAlarm.Size = new Size(122, 22);
+            lblPackOverVoltageAlarm.Size = new Size(189, 33);
             lblPackOverVoltageAlarm.TabIndex = 0;
-            lblPackOverVoltageAlarm.Text = "电池组正常";
+            lblPackOverVoltageAlarm.Text = "电池组电压";
             lblPackOverVoltageAlarm.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // groupBoxTrend
             // 
             groupBoxTrend.Controls.Add(panelTrendPlaceholder);
-            groupBoxTrend.Location = new Point(376, 28);
+            groupBoxTrend.Location = new Point(585, 43);
+            groupBoxTrend.Margin = new Padding(5);
             groupBoxTrend.Name = "groupBoxTrend";
-            groupBoxTrend.Size = new Size(787, 319);
+            groupBoxTrend.Padding = new Padding(5);
+            groupBoxTrend.Size = new Size(1224, 494);
             groupBoxTrend.TabIndex = 5;
             groupBoxTrend.TabStop = false;
             groupBoxTrend.Text = "电压/电流曲线";
@@ -420,9 +448,10 @@
             // 
             panelTrendPlaceholder.BorderStyle = BorderStyle.FixedSingle;
             panelTrendPlaceholder.Dock = DockStyle.Fill;
-            panelTrendPlaceholder.Location = new Point(3, 23);
+            panelTrendPlaceholder.Location = new Point(5, 36);
+            panelTrendPlaceholder.Margin = new Padding(5);
             panelTrendPlaceholder.Name = "panelTrendPlaceholder";
-            panelTrendPlaceholder.Size = new Size(781, 293);
+            panelTrendPlaceholder.Size = new Size(1214, 453);
             panelTrendPlaceholder.TabIndex = 0;
             // 
             // dataGridView1
@@ -432,12 +461,13 @@
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3 });
-            dataGridView1.Location = new Point(23, 170);
+            dataGridView1.Location = new Point(36, 264);
+            dataGridView1.Margin = new Padding(5);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.ReadOnly = true;
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(328, 484);
+            dataGridView1.Size = new Size(510, 750);
             dataGridView1.TabIndex = 2;
             // 
             // Column1
@@ -466,21 +496,24 @@
             groupBox1.Controls.Add(button2);
             groupBox1.Controls.Add(button1);
             groupBox1.Controls.Add(cB_BaudRate);
-            groupBox1.Controls.Add(cB_Channel);
+            groupBox1.Controls.Add(cB_CanInd);
             groupBox1.Controls.Add(label2);
             groupBox1.Controls.Add(label1);
-            groupBox1.Location = new Point(23, 28);
+            groupBox1.Location = new Point(36, 43);
+            groupBox1.Margin = new Padding(5);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(328, 136);
+            groupBox1.Padding = new Padding(5);
+            groupBox1.Size = new Size(510, 211);
             groupBox1.TabIndex = 1;
             groupBox1.TabStop = false;
             groupBox1.Text = "通讯连接";
             // 
             // button2
             // 
-            button2.Location = new Point(209, 79);
+            button2.Location = new Point(325, 122);
+            button2.Margin = new Padding(5);
             button2.Name = "button2";
-            button2.Size = new Size(96, 39);
+            button2.Size = new Size(149, 60);
             button2.TabIndex = 5;
             button2.Text = "随机数据";
             button2.UseVisualStyleBackColor = true;
@@ -488,9 +521,10 @@
             // 
             // button1
             // 
-            button1.Location = new Point(209, 30);
+            button1.Location = new Point(325, 46);
+            button1.Margin = new Padding(5);
             button1.Name = "button1";
-            button1.Size = new Size(96, 39);
+            button1.Size = new Size(149, 60);
             button1.TabIndex = 4;
             button1.Text = "连接can";
             button1.UseVisualStyleBackColor = true;
@@ -500,45 +534,50 @@
             // 
             cB_BaudRate.DropDownStyle = ComboBoxStyle.DropDownList;
             cB_BaudRate.FormattingEnabled = true;
-            cB_BaudRate.Location = new Point(114, 85);
+            cB_BaudRate.Location = new Point(177, 132);
+            cB_BaudRate.Margin = new Padding(5);
             cB_BaudRate.Name = "cB_BaudRate";
-            cB_BaudRate.Size = new Size(79, 28);
+            cB_BaudRate.Size = new Size(121, 39);
             cB_BaudRate.TabIndex = 3;
             // 
-            // cB_Channel
+            // cB_CanInd
             // 
-            cB_Channel.DropDownStyle = ComboBoxStyle.DropDownList;
-            cB_Channel.FormattingEnabled = true;
-            cB_Channel.Location = new Point(114, 36);
-            cB_Channel.Name = "cB_Channel";
-            cB_Channel.Size = new Size(79, 28);
-            cB_Channel.TabIndex = 2;
+            cB_CanInd.DropDownStyle = ComboBoxStyle.DropDownList;
+            cB_CanInd.FormattingEnabled = true;
+            cB_CanInd.Location = new Point(177, 56);
+            cB_CanInd.Margin = new Padding(5);
+            cB_CanInd.Name = "cB_CanInd";
+            cB_CanInd.Size = new Size(121, 39);
+            cB_CanInd.TabIndex = 2;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(23, 88);
+            label2.Location = new Point(36, 136);
+            label2.Margin = new Padding(5, 0, 5, 0);
             label2.Name = "label2";
-            label2.Size = new Size(54, 20);
+            label2.Size = new Size(86, 31);
             label2.TabIndex = 1;
             label2.Text = "波特率";
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(23, 39);
+            label1.Location = new Point(36, 60);
+            label1.Margin = new Padding(5, 0, 5, 0);
             label1.Name = "label1";
-            label1.Size = new Size(64, 20);
+            label1.Size = new Size(102, 31);
             label1.TabIndex = 0;
             label1.Text = "can通道";
             // 
             // tabPageHistory
             // 
             tabPageHistory.Controls.Add(panelHistoryPlaceholder);
-            tabPageHistory.Location = new Point(4, 29);
+            tabPageHistory.Location = new Point(8, 45);
+            tabPageHistory.Margin = new Padding(5);
             tabPageHistory.Name = "tabPageHistory";
-            tabPageHistory.Padding = new Padding(3);
-            tabPageHistory.Size = new Size(1174, 674);
+            tabPageHistory.Padding = new Padding(5);
+            tabPageHistory.Size = new Size(1823, 1042);
             tabPageHistory.TabIndex = 1;
             tabPageHistory.Text = "历史查询";
             tabPageHistory.UseVisualStyleBackColor = true;
@@ -547,18 +586,20 @@
             // 
             panelHistoryPlaceholder.BorderStyle = BorderStyle.FixedSingle;
             panelHistoryPlaceholder.Dock = DockStyle.Fill;
-            panelHistoryPlaceholder.Location = new Point(3, 3);
+            panelHistoryPlaceholder.Location = new Point(5, 5);
+            panelHistoryPlaceholder.Margin = new Padding(5);
             panelHistoryPlaceholder.Name = "panelHistoryPlaceholder";
-            panelHistoryPlaceholder.Size = new Size(1168, 668);
+            panelHistoryPlaceholder.Size = new Size(1813, 1032);
             panelHistoryPlaceholder.TabIndex = 0;
             // 
             // tabPageDebug
             // 
             tabPageDebug.Controls.Add(panelDebugPlaceholder);
-            tabPageDebug.Location = new Point(4, 29);
+            tabPageDebug.Location = new Point(8, 45);
+            tabPageDebug.Margin = new Padding(5);
             tabPageDebug.Name = "tabPageDebug";
-            tabPageDebug.Padding = new Padding(3);
-            tabPageDebug.Size = new Size(1174, 674);
+            tabPageDebug.Padding = new Padding(5);
+            tabPageDebug.Size = new Size(1823, 1042);
             tabPageDebug.TabIndex = 2;
             tabPageDebug.Text = "调试/配置";
             tabPageDebug.UseVisualStyleBackColor = true;
@@ -567,19 +608,21 @@
             // 
             panelDebugPlaceholder.BorderStyle = BorderStyle.FixedSingle;
             panelDebugPlaceholder.Dock = DockStyle.Fill;
-            panelDebugPlaceholder.Location = new Point(3, 3);
+            panelDebugPlaceholder.Location = new Point(5, 5);
+            panelDebugPlaceholder.Margin = new Padding(5);
             panelDebugPlaceholder.Name = "panelDebugPlaceholder";
-            panelDebugPlaceholder.Size = new Size(1168, 668);
+            panelDebugPlaceholder.Size = new Size(1813, 1032);
             panelDebugPlaceholder.TabIndex = 0;
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(9F, 20F);
+            AutoScaleDimensions = new SizeF(14F, 31F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1182, 733);
+            ClientSize = new Size(1839, 1136);
             Controls.Add(tabControl1);
             Controls.Add(statusStrip1);
             Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(5);
             Name = "Form1";
             Text = "W12 EPS Battery 上位机";
             statusStrip1.ResumeLayout(false);
@@ -640,7 +683,7 @@
         private Label label1;
         private Button button1;
         private ComboBox cB_BaudRate;
-        private ComboBox cB_Channel;
+        private ComboBox cB_CanInd;
         private Label label2;
         private DataGridView dataGridView1;
         private DataGridViewTextBoxColumn Column1;

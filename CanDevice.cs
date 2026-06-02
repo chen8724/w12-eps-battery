@@ -6,7 +6,7 @@ namespace W12_EPS_Battery
 {
     internal class CanDevice
     {
-        [StructLayout(LayoutKind.Sequential)]
+        [StructLayout(LayoutKind.Sequential, Pack = 1)]
         private struct VCI_INIT_CONFIG
         {
             public uint AccCode;
@@ -20,7 +20,7 @@ namespace W12_EPS_Battery
         // 先创建变量
        
 
-        [StructLayout(LayoutKind.Sequential)]
+        [StructLayout(LayoutKind.Sequential, Pack = 1)]
         private struct VCI_CAN_OBJ
         {
             public uint ID;
@@ -37,22 +37,22 @@ namespace W12_EPS_Battery
             [MarshalAs(UnmanagedType.ByValArray, SizeConst = 3)]
             public byte[] Reserved;
         }
-        [DllImport("controlcan.dll")]
+        [DllImport("controlcan.dll", EntryPoint = "VCI_OpenDevice", ExactSpelling = true, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Ansi)]
         private static extern uint VCI_OpenDevice(uint DeviceType, uint DeviceInd, uint Reserved);
 
-        [DllImport("controlcan.dll")]
+        [DllImport("controlcan.dll", EntryPoint = "VCI_CloseDevice", ExactSpelling = true, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Ansi)]
         private static extern uint VCI_CloseDevice(uint DeviceType, uint DeviceInd);
 
-        [DllImport("controlcan.dll")]
+        [DllImport("controlcan.dll", EntryPoint = "VCI_InitCAN", ExactSpelling = true, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Ansi)]
         private static extern uint VCI_InitCAN(uint DeviceType, uint DeviceInd, uint CANInd, ref VCI_INIT_CONFIG pInitConfig);
 
-        [DllImport("controlcan.dll")]
+        [DllImport("controlcan.dll", EntryPoint = "VCI_StartCAN", ExactSpelling = true, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Ansi)]
         private static extern uint VCI_StartCAN(uint DeviceType, uint DeviceInd, uint CANInd);
 
-        [DllImport("controlcan.dll")]
+        [DllImport("controlcan.dll", EntryPoint = "VCI_Transmit", ExactSpelling = true, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Ansi)]
         private static extern uint VCI_Transmit(uint DeviceType, uint DeviceInd, uint CANInd, ref VCI_CAN_OBJ pSend, uint Len);
 
-        [DllImport("controlcan.dll")]
+        [DllImport("controlcan.dll", EntryPoint = "VCI_Receive", ExactSpelling = true, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Ansi)]
         private static extern uint VCI_Receive(uint DeviceType, uint DeviceInd, uint CANInd, [In, Out] VCI_CAN_OBJ[] pReceive, uint Len, int WaitTime);
 
         private const int ReceiveBufferSize = 1000;  //缓冲区大小临时存储can帧 
@@ -65,39 +65,61 @@ namespace W12_EPS_Battery
         {
             try
             {
-                 _canConfig = config;
+                _canConfig = config;
                 (byte timing0, byte timing1) = GetTimingValues(_canConfig.BaudRate);//根据波特率获取Timing0和Timing1的值               
                 VCI_INIT_CONFIG initConfig = new VCI_INIT_CONFIG();    
                 initConfig.AccCode = 0; 
                 initConfig.AccMask = 0xFFFFFFFF; //接收所有帧
                 initConfig.Reserved = 0; //保留字段
-                initConfig.Filter = 1; //根据需要设置过滤器
+                initConfig.Filter = 0; // 双滤波，兼容性更高
                 initConfig.Timing0 = timing0; //根据波特率设置
                 initConfig.Timing1 = timing1; //根据波特率设置
                 initConfig.Mode = 0; //正常模式
-       
+
+                Console.WriteLine(
+                    $"开始连接CAN设备: DeviceType={_canConfig.DeviceType}, DeviceIndex={_canConfig.DeviceIndex}, " +
+                    $"CanInd={_canConfig.CanInd}, BaudRate={_canConfig.BaudRate}, " +
+                    $"Is64BitProcess={Environment.Is64BitProcess}, Timing0=0x{timing0:X2}, Timing1=0x{timing1:X2}");
+
                 VCI_CloseDevice(_canConfig.DeviceType, _canConfig.DeviceIndex); // 先关闭设备，确保之前的连接被清理
                 uint result = VCI_OpenDevice(_canConfig.DeviceType, _canConfig.DeviceIndex, 0);
                 if (result != 1)
                 {
-                    throw new Exception($"打开CAN设备失败，错误代码: VCI_OpenDevice");
-                }
+                    throw new Exception(
+                        $"打开CAN设备失败: VCI_OpenDevice 返回 {result}, " +
+                        $"DeviceType={_canConfig.DeviceType}, DeviceIndex={_canConfig.DeviceIndex}, " +
+                        $"Is64BitProcess={Environment.Is64BitProcess}");
+                }              
                 uint initResult = VCI_InitCAN(_canConfig.DeviceType, _canConfig.DeviceIndex, _canConfig.CanInd, ref initConfig);
                 if (initResult != 1)
                 {
-                    throw new Exception($"初始化CAN设备失败，错误代码: VCI_InitCAN");
-                }
+                    throw new Exception(
+                        $"初始化CAN设备失败: VCI_InitCAN 返回 {initResult}, " +
+                        $"CanInd={_canConfig.CanInd}, Filter={initConfig.Filter}, " +
+                        $"Timing0=0x{timing0:X2}, Timing1=0x{timing1:X2}");
+                }                
                 uint startResult = VCI_StartCAN(_canConfig.DeviceType, _canConfig.DeviceIndex, _canConfig.CanInd);
                 if (startResult != 1)
                 {
-                    throw new Exception($"启动CAN设备失败，错误代码: VCI_StartCAN");
+                    throw new Exception($"启动CAN设备失败: VCI_StartCAN 返回 {startResult}, CanInd={_canConfig.CanInd}");
                 }
 
                 IsConnected = true;
             }
+            catch (BadImageFormatException ex)
+            {
+                Console.WriteLine(
+                    $"连接CAN设备失败: DLL位数不匹配或格式错误。Is64BitProcess={Environment.Is64BitProcess}, {ex.Message}");
+                IsConnected = false;
+            }
+            catch (DllNotFoundException ex)
+            {
+                Console.WriteLine($"连接CAN设备失败: 未找到 ControlCAN.dll 或其依赖库。{ex.Message}");
+                IsConnected = false;
+            }
             catch (Exception ex)
             {
-                Console.WriteLine($"连接CAN设备失败: {ex.Message}");
+                Console.WriteLine($"连接CAN设备失败: {ex.GetType().Name}: {ex.Message}");
                 IsConnected = false;
             }
         }

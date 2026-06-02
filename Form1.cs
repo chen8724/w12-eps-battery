@@ -8,11 +8,11 @@
         private readonly FrameQueue _frameQueue = new FrameQueue();
         private readonly CanConfig _canConfig = new CanConfig();
         private readonly CanFrameHistoryService _canFrameHistory = new CanFrameHistoryService();
-        private const int TrendPointLimit = 50;
-        private const uint TrendSourceFrameId = 0x00440040;
-        private const double PackOverVoltageThreshold = 29.4;
-        private readonly CommStatistics _commStatistics = new CommStatistics();
-        private readonly System.Windows.Forms.Timer _timerSend = new System.Windows.Forms.Timer();
+        private const int TrendPointLimit = 50;//折现图X坐标最大数量
+        private const uint TrendSourceFrameId = 0x00440040;  //配合日志显示电池组过压 对应ID
+        private const double PackOverVoltageThreshold = 29.4;  //配合日志显示电池组过压 对应阈值
+        private readonly CommStatistics _commStatistics = new CommStatistics();  //状态栏考虑后续布局变化
+        private readonly System.Windows.Forms.Timer _timerSend = new System.Windows.Forms.Timer(); // 查询发送计时器 
         private readonly List<double> _trendVoltagePoints = new List<double>();
         private readonly List<double> _trendCurrentPoints = new List<double>();
         private readonly ScottPlot.WinForms.FormsPlot _formsPlotTrend = new ScottPlot.WinForms.FormsPlot();
@@ -37,15 +37,16 @@
             cB_BaudRate.Items.Add("1M");
             cB_BaudRate.SelectedIndex = 0;
 
-            cB_Channel.Items.Add(0);
-            cB_Channel.Items.Add(1);
-            cB_Channel.SelectedIndex = 0;
+            cB_CanInd.Items.Add(0);
+            cB_CanInd.Items.Add(1);
+            cB_CanInd.SelectedIndex = 0;
 
             InitializeTelemetryGrid();
             InitializeLog();
             InitializeTrendChart();
             InitializeSendTimer();
             button1.Text = "连接CAN";
+            ResetAlarmIndicatorsToIdle();
             UpdateConnectionStatus("已断开");
         }
 
@@ -99,24 +100,29 @@
         {
             if (!_canDevice.IsConnected)
             {
-                _canConfig.CanInd = (uint)cB_Channel.SelectedIndex;
-                _canConfig.BaudRate = ConvertBaudRateToInt(cB_BaudRate.SelectedItem!.ToString()!);
+                _canConfig.CanInd = (uint)cB_CanInd.SelectedIndex; //获取通道
+                _canConfig.BaudRate = ConvertBaudRateToInt(cB_BaudRate.SelectedItem!.ToString()!); //获取波特率
                 _canDevice.Connect(_canConfig);
 
                 if (_canDevice.IsConnected)
                 {
                     _commStatistics.Reset();
                     button1.Text = "断开CAN";
+                    button1.BackColor = Color.Green;
+                 // ResetAlarmIndicatorsToWaitingData();
                     timer_rec.Start();
                     _timerSend.Start();
-                    UpdateConnectionStatus("已连接");
+                    UpdateConnectionStatus("已连接"); 
                 }
                 else
                 {
                     timer_rec.Stop();
                     _timerSend.Stop();
                     button1.Text = "连接CAN";
+                    button1.BackColor = Color.IndianRed;
+                    ResetAlarmIndicatorsToIdle();
                     UpdateConnectionStatus("连接失败");
+                    MessageBox.Show("can 连接失败 请检查can设备连接！", "连接错误", MessageBoxButtons.OK,MessageBoxIcon.Error);
                 }
 
                 return;
@@ -126,6 +132,8 @@
             _timerSend.Stop();
             _canDevice.Disconnect();
             button1.Text = "连接CAN";
+            button1.BackColor = Color.Empty;
+            //ResetAlarmIndicatorsToIdle();
             UpdateConnectionStatus("已断开");
         }
         private void ProcessFrames(List<CanFrame> frames)
@@ -139,14 +147,13 @@
                 {
                     hasNewVoltageCurrent = true;
                 }
-            }
-
-            UpdateUi();
+            }                       
 
             if (hasNewVoltageCurrent)
             {
                 AppendTrendPoint();
                 RefreshTrendChart();
+                UpdateUi();
             }
         }
         private void timer_rec_Tick(object sender, EventArgs e)
@@ -156,6 +163,7 @@
                 timer_rec.Stop();
                 _timerSend.Stop();
                 button1.Text = "连接CAN";
+                ResetAlarmIndicatorsToIdle();
                 UpdateConnectionStatus("已断开");
                 return;
             }
@@ -399,6 +407,45 @@
 
             toolStripStatusLabel1.Text = $"{statusText}  RX: {_commStatistics.ReceiveCount}  TX: {_commStatistics.SendCount}  最后接收: {lastReceiveText}";
         }
+
+        private void ResetAlarmIndicatorsToIdle()
+        {
+            SetAllAlarmIndicatorColors(Color.Gainsboro);//浅灰
+        }
+
+        private void ResetAlarmIndicatorsToWaitingData()
+        {
+            SetAllAlarmIndicatorColors(Color.Khaki);//卡其色
+        }
+
+        private void SetAllAlarmIndicatorColors(Color backColor)
+        {
+            Label[] indicators =
+            {
+                lblPackOverVoltageAlarm,
+                lblChargeOverCurrentAlarm,
+                lblDischargeOverCurrentAlarm,
+                lblHighTempAlarm,
+                lblLowTempAlarm,
+                lblTempDiffAlarm,
+                lblVoltageDiffAlarm,
+                lblCell1Alarm,
+                lblCell2Alarm,
+                lblCell3Alarm,
+                lblCell4Alarm,
+                lblCell5Alarm,
+                lblCell6Alarm,
+                lblCell7Alarm,
+                lblChargeMainState,
+                lblChargeLimitState,
+                lblHeatingState
+            };
+
+            foreach (Label indicator in indicators)
+            {
+                indicator.BackColor = backColor;
+            }
+        }
         private int ConvertBaudRateToInt(string baudString)
         {
             switch (baudString)
@@ -411,6 +458,7 @@
             }
         }
 
+       
     }
 }
 

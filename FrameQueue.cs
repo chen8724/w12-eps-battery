@@ -5,6 +5,7 @@ namespace W12_EPS_Battery
 {
     internal class FrameQueue
     {
+        //模拟数据
         private const uint TelemetryFrame1Id = 0x00440040;
         private const uint TelemetryFrame2Id = 0x00440041;
         private const uint TelemetryFrame3Id = 0x00440043;
