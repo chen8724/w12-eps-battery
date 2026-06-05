@@ -3,20 +3,22 @@ using System.Collections.Generic;
 
 namespace W12_EPS_Battery
 {
-    internal class FrameQueue
+    internal class RandomFrameGenerator
     {
         //模拟数据
-        private const uint TelemetryFrame1Id = 0x00440040;
-        private const uint TelemetryFrame2Id = 0x00440041;
-        private const uint TelemetryFrame3Id = 0x00440043;
-        private const uint TelemetryFrame4Id = 0x00440044;
+        private const uint TelemetryFrame1Id = Constants.Frame_VoltageCurrent;
+        private const uint TelemetryFrame2Id = Constants.Frame_CellVoltage1_4;
+        private const uint TelemetryFrame3Id = Constants.Frame_CellVoltage5_7;
+        private const uint TelemetryFrame4Id = Constants.Frame_TempAndAlarm;
+        private const uint ProtocolVersion = Constants.Frame_FirmwareVersion;
 
         private readonly Random _random = new Random();
 
         public List<CanFrame> CreateRandomTelemetryFrames()
         {
             double totalVoltage = NextDouble(0.0, 29.4);
-            double totalCurrent = NextDouble(-20.0, 18.0);
+            double totalCurrent = NextDouble(-3.0, 6.0);
+
             double[] cellVoltages = CreateCellVoltages();
             int maxCellIndex = Array.IndexOf(cellVoltages, cellVoltages.Max());
             int minCellIndex = Array.IndexOf(cellVoltages, cellVoltages.Min());
@@ -26,7 +28,8 @@ namespace W12_EPS_Battery
                 CreateFrame(TelemetryFrame1Id, CreateFrame1Data(totalVoltage, totalCurrent)),
                 CreateFrame(TelemetryFrame2Id, CreateFrame2Data(cellVoltages)),
                 CreateFrame(TelemetryFrame3Id, CreateFrame3Data(cellVoltages, maxCellIndex, minCellIndex)),
-                CreateFrame(TelemetryFrame4Id, CreateFrame4Data(cellVoltages, totalVoltage, totalCurrent))
+                CreateFrame(TelemetryFrame4Id, CreateFrame4Data(cellVoltages, totalVoltage, totalCurrent)),
+                CreateFrame(ProtocolVersion,GenerateVersionFrame(20,20,06,05))
             };
         }
 
@@ -38,7 +41,7 @@ namespace W12_EPS_Battery
             data[4] = RandomBool(0.92) ? (byte)0x55 : (byte)0xAA;
             data[5] = RandomBool(0.92) ? (byte)0x55 : (byte)0xAA;
             data[6] = (byte)_random.Next(20, 101);
-            data[7] = RandomBool(0.15) ? (byte)0xAA : (byte)0x55;
+            data[7] = RandomBool(0.92) ? (byte)0x55 : (byte)0xAA;
             return data;
         }
 
@@ -82,12 +85,12 @@ namespace W12_EPS_Battery
                 }
             }
 
-            if (totalVoltage > 29.0) SetBit(data, 5, 0);
+            if (totalVoltage > 29.4) SetBit(data, 5, 0);
             if (totalVoltage < 23.5) SetBit(data, 5, 1);
-            if (totalCurrent > 15.0) SetBit(data, 5, 2);
-            if (totalCurrent < -10.0) SetBit(data, 5, 3);
+            if (totalCurrent > 5.0) SetBit(data, 5, 2);
+            if (totalCurrent < -2.5) SetBit(data, 5, 3);
             if (data[0] - 55 > 42 || data[1] - 55 > 42 || data[2] - 55 > 42) SetBit(data, 5, 4);
-            if (data[0] - 55 < 18 || data[1] - 55 < 18 || data[2] - 55 < 18) SetBit(data, 5, 5);
+            if (data[0] - 55 < 0 || data[1] - 55 < 0 || data[2] - 55 < 0) SetBit(data, 5, 5);
             if (Math.Abs((data[0] - 55) - (data[1] - 55)) > 15) SetBit(data, 5, 6);
             if (cellVoltages.Max() - cellVoltages.Min() > 0.25) SetBit(data, 5, 7);
 
@@ -154,6 +157,21 @@ namespace W12_EPS_Battery
         private void SetBit(byte[] data, int byteIndex, int bitIndex)
         {
             data[byteIndex] |= (byte)(1 << bitIndex);
+        }
+        public byte[] GenerateVersionFrame(int versionCount, int year, int month, int day)
+        {
+            byte[] data = new byte[8];
+
+            data[0] = (byte)year;  // 年后两位
+            data[1] = (byte)month;
+            data[2] = (byte)day;
+            data[3] = (byte)versionCount;
+            data[4] = 0x57;  // 'W'
+            data[5] = 0x0C;  // 12 (W12)
+            data[6] = 0x00;  // 
+            data[7] = 0x00;  // 预留
+
+            return data;
         }
     }
 }

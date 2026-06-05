@@ -54,9 +54,14 @@ namespace W12_EPS_Battery
 
         public static string GetDefaultDatabasePath()
         {
-            string historyDirectory = GetDefaultHistoryDirectory();
-            Directory.CreateDirectory(historyDirectory);
-            return Path.Combine(historyDirectory, DatabaseFileName);
+            string databasePath = DataStorePathSettings.CurrentCanHistoryPath;
+            string? directory = Path.GetDirectoryName(databasePath);
+            if (!string.IsNullOrWhiteSpace(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
+            return databasePath;
         }
 
         public void SaveFrames(IEnumerable<CanFrame> frames, string direction, uint channel)
@@ -277,10 +282,5 @@ namespace W12_EPS_Battery
             return value.ToString("yyyy-MM-dd HH:mm:ss.fff", CultureInfo.InvariantCulture);
         }
 
-        private static string GetDefaultHistoryDirectory()
-        {
-            string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            return Path.Combine(localAppData, "W12_EPS_Battery", "CanHistory");
-        }
     }
 }

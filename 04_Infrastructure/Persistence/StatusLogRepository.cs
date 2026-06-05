@@ -7,9 +7,9 @@ namespace W12_EPS_Battery
     {
         private const string DatabaseFileName = "W12_EPS_Battery_StatusLog.db";
 
-        private readonly SqliteConnection _connection;
+        private SqliteConnection _connection;
 
-        public string DatabasePath { get; }
+        public string DatabasePath { get; private set; }
 
         public StatusLogRepository()
             : this(GetDefaultDatabasePath())
@@ -33,9 +33,14 @@ namespace W12_EPS_Battery
 
         public static string GetDefaultDatabasePath()
         {
-            string logDirectory = GetDefaultLogDirectory();
-            Directory.CreateDirectory(logDirectory);
-            return Path.Combine(logDirectory, DatabaseFileName);
+            string databasePath = DataStorePathSettings.CurrentStatusLogPath;
+            string? directory = Path.GetDirectoryName(databasePath);
+            if (!string.IsNullOrWhiteSpace(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
+            return databasePath;
         }
 
         public void SaveLog(StatusLogEntry entry)
@@ -144,6 +149,27 @@ namespace W12_EPS_Battery
             _connection.Dispose();
         }
 
+        public void ChangeDatabasePath(string databasePath)
+        {
+            if (string.Equals(DatabasePath, databasePath, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            _connection.Dispose();
+            DatabasePath = databasePath;
+
+            string? directory = Path.GetDirectoryName(databasePath);
+            if (!string.IsNullOrWhiteSpace(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
+            _connection = new SqliteConnection($"Data Source={DatabasePath}");
+            _connection.Open();
+            InitializeDatabase();
+        }
+
         private IReadOnlyList<StatusLogEntry> GetLogsCore(string commandText, Action<SqliteCommand> bindParameters)
         {
             List<StatusLogEntry> entries = new List<StatusLogEntry>();
@@ -194,10 +220,5 @@ namespace W12_EPS_Battery
             return value.ToString("yyyy-MM-dd HH:mm:ss.fff", CultureInfo.InvariantCulture);
         }
 
-        private static string GetDefaultLogDirectory()
-        {
-            string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            return Path.Combine(localAppData, "W12_EPS_Battery", "Logs");
-        }
     }
 }

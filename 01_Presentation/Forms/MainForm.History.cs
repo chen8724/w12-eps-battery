@@ -3,18 +3,18 @@ using System.Text;
 
 namespace W12_EPS_Battery
 {
-    public partial class Form1
+    public partial class MainForm
     {
         private const int HistoryFrameDisplayLimit = 1000;
         private const int StatusLogDisplayLimit = 500;
 
-        private const string MsgQueryFailedTitle = "\u67e5\u8be2\u5931\u8d25";
-        private const string MsgDeleteFailedTitle = "\u5220\u9664\u5931\u8d25";
-        private const string MsgDeleteDoneTitle = "\u5220\u9664\u5b8c\u6210";
-        private const string MsgExportFailedTitle = "\u5bfc\u51fa\u5931\u8d25";
-        private const string MsgPathErrorTitle = "\u8def\u5f84\u9519\u8bef";
-        private const string MsgTimeRangeErrorTitle = "\u65f6\u95f4\u8303\u56f4\u9519\u8bef";
-        private const string MsgConfirmDeleteTitle = "\u786e\u8ba4\u5220\u9664";
+        private const string MsgQueryFailedTitle = "查询失败";
+        private const string MsgDeleteFailedTitle = "删除失败";
+        private const string MsgDeleteDoneTitle = "删除完成";
+        private const string MsgExportFailedTitle = "导出失败";
+        private const string MsgPathErrorTitle = "路径错误";
+        private const string MsgTimeRangeErrorTitle = "时间范围错误";
+        private const string MsgConfirmDeleteTitle = "确认删除";
 
         private void InitializeHistoryPage()
         {
@@ -23,8 +23,7 @@ namespace W12_EPS_Battery
                 return;
             }
 
-            txtCanFrameDbPath.Text = CanFrameRepository.GetDefaultDatabasePath();
-            txtStatusLogDbPath.Text = StatusLogRepository.GetDefaultDatabasePath();
+            ApplyConfiguredDataStoreDirectoryToUi();
             txtHistoryCanIdFilter.Text = string.Empty;
 
             DateTime now = DateTime.Now;
@@ -33,6 +32,8 @@ namespace W12_EPS_Battery
 
             dgvHistoryCanFrames.Rows.Clear();
             dgvHistoryStatusLog.Rows.Clear();
+            lblHistoryTitle.Text = "历史记录";
+            lblStatusLogTitle.Text = "日志记录";
         }
 
         private void btnQueryHistory_Click(object sender, EventArgs e)
@@ -56,35 +57,33 @@ namespace W12_EPS_Battery
                 FillHistoryCanFramesGrid(frameRecords);
                 FillHistoryStatusLogGrid(logEntries);
 
-                string frameMessage = frameCount > HistoryFrameDisplayLimit
-                    ? $"\u5386\u53f2\u5e27 {frameCount} \u6761\uff0c\u4ec5\u663e\u793a\u6700\u8fd1 {HistoryFrameDisplayLimit} \u6761"
-                    : $"\u5386\u53f2\u5e27 {frameCount} \u6761";
-                string logMessage = logCount > StatusLogDisplayLimit
-                    ? $"\u72b6\u6001\u65e5\u5fd7 {logCount} \u6761\uff0c\u4ec5\u663e\u793a\u6700\u8fd1 {StatusLogDisplayLimit} \u6761"
-                    : $"\u72b6\u6001\u65e5\u5fd7 {logCount} \u6761";
-
-                UpdateConnectionStatus($"\u5386\u53f2\u67e5\u8be2\u5b8c\u6210 {frameMessage} / {logMessage}");
+                lblHistoryTitle.Text = frameCount > HistoryFrameDisplayLimit
+                    ? $"历史帧 {frameCount} 条，仅显示最近 {HistoryFrameDisplayLimit} 条"
+                    : $"历史帧 {frameCount} 条";
+                lblStatusLogTitle.Text = logCount > StatusLogDisplayLimit
+                    ? $"状态日志 {logCount} 条，仅显示最近 {StatusLogDisplayLimit} 条"
+                    : $"状态日志 {logCount} 条";
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"\u5386\u53f2\u67e5\u8be2\u5931\u8d25\uff1a{ex.Message}", MsgQueryFailedTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"历史查询失败：{ex.Message}", MsgQueryFailedTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void btnDeleteHistory_Click(object sender, EventArgs e)
         {
-            if (!TryValidateHistoryInputs(out DateTime startTime, out DateTime endTime, out string canFrameDbPath, out string statusLogDbPath, out _))
+            if (!TryValidateHistoryInputs(out DateTime startTime, out DateTime endTime, out string canFrameDbPath, out _, out _))
             {
                 return;
             }
 
             DialogResult confirm = MessageBox.Show(
-                "\u5c06\u5220\u9664\u5f53\u524d\u65f6\u95f4\u8303\u56f4\u5185\u7684\u5386\u53f2\u5e27\u548c\u72b6\u6001\u65e5\u5fd7\uff0c\u662f\u5426\u7ee7\u7eed\uff1f",
+                $"将删除 {startTime:yyyy-MM-dd HH:mm} 到 {endTime:yyyy-MM-dd HH:mm} 的历史帧数据，是否继续？",
                 MsgConfirmDeleteTitle,
-                MessageBoxButtons.OKCancel,
+                MessageBoxButtons.YesNo,
                 MessageBoxIcon.Warning);
 
-            if (confirm != DialogResult.OK)
+            if (confirm != DialogResult.Yes)
             {
                 return;
             }
@@ -92,31 +91,64 @@ namespace W12_EPS_Battery
             try
             {
                 int deletedFrames;
-                int deletedLogs;
-
                 using (CanFrameRepository canFrameRepository = new CanFrameRepository(canFrameDbPath))
                 {
                     deletedFrames = canFrameRepository.DeleteFrames(startTime, endTime);
                 }
 
-                using (StatusLogRepository statusLogRepository = new StatusLogRepository(statusLogDbPath))
-                {
-                    deletedLogs = statusLogRepository.DeleteLogs(startTime, endTime);
-                }
-
                 dgvHistoryCanFrames.Rows.Clear();
-                dgvHistoryStatusLog.Rows.Clear();
+                lblHistoryTitle.Text = $"历史记录 (已删除 {deletedFrames} 条)";
 
-                UpdateConnectionStatus($"\u5386\u53f2\u5220\u9664\u5b8c\u6210 \u5386\u53f2\u5e27 {deletedFrames} \u6761 / \u72b6\u6001\u65e5\u5fd7 {deletedLogs} \u6761");
                 MessageBox.Show(
-                    $"\u5220\u9664\u5b8c\u6210\u3002\r\n\u5386\u53f2\u5e27\uff1a{deletedFrames} \u6761\r\n\u72b6\u6001\u65e5\u5fd7\uff1a{deletedLogs} \u6761",
+                    $"删除完成。\n\n历史帧：{deletedFrames} 条",
                     MsgDeleteDoneTitle,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"\u5220\u9664\u5386\u53f2\u6570\u636e\u5931\u8d25\uff1a{ex.Message}", MsgDeleteFailedTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"删除历史帧失败：{ex.Message}", MsgDeleteFailedTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnDeleteStatusLog_Click(object sender, EventArgs e)
+        {
+            if (!TryValidateHistoryInputs(out DateTime startTime, out DateTime endTime, out _, out string statusLogDbPath, out _))
+            {
+                return;
+            }
+
+            DialogResult confirm = MessageBox.Show(
+                $"将删除 {startTime:yyyy-MM-dd HH:mm} 到 {endTime:yyyy-MM-dd HH:mm} 的状态日志，是否继续？",
+                MsgConfirmDeleteTitle,
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (confirm != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                int deletedLogs;
+                using (StatusLogRepository statusLogRepository = new StatusLogRepository(statusLogDbPath))
+                {
+                    deletedLogs = statusLogRepository.DeleteLogs(startTime, endTime);
+                }
+
+                dgvHistoryStatusLog.Rows.Clear();
+                lblStatusLogTitle.Text = $"日志记录 (已删除 {deletedLogs} 条)";
+
+                MessageBox.Show(
+                    $"删除完成。\n\n状态日志：{deletedLogs} 条",
+                    MsgDeleteDoneTitle,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"删除状态日志失败：{ex.Message}", MsgDeleteFailedTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -127,7 +159,7 @@ namespace W12_EPS_Battery
                 return;
             }
 
-            string? exportPath = SelectCsvPath("\u5bfc\u51fa\u5386\u53f2\u5e27", "history_can_frames");
+            string? exportPath = SelectCsvPath("导出历史帧", "history_can_frames");
             if (string.IsNullOrWhiteSpace(exportPath))
             {
                 return;
@@ -155,11 +187,11 @@ namespace W12_EPS_Battery
                 }
 
                 File.WriteAllText(exportPath, builder.ToString(), Encoding.UTF8);
-                UpdateConnectionStatus($"\u5386\u53f2\u5e27\u5bfc\u51fa\u5b8c\u6210 {records.Count} \u6761");
+                lblHistoryTitle.Text = $"历史帧导出完成：{records.Count} 条";
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"\u5bfc\u51fa\u5386\u53f2\u5e27\u5931\u8d25\uff1a{ex.Message}", MsgExportFailedTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"导出历史帧失败：{ex.Message}", MsgExportFailedTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -170,7 +202,7 @@ namespace W12_EPS_Battery
                 return;
             }
 
-            string? exportPath = SelectCsvPath("\u5bfc\u51fa\u72b6\u6001\u65e5\u5fd7", "history_status_logs");
+            string? exportPath = SelectCsvPath("导出状态日志", "history_status_logs");
             if (string.IsNullOrWhiteSpace(exportPath))
             {
                 return;
@@ -193,22 +225,22 @@ namespace W12_EPS_Battery
                 }
 
                 File.WriteAllText(exportPath, builder.ToString(), Encoding.UTF8);
-                UpdateConnectionStatus($"\u72b6\u6001\u65e5\u5fd7\u5bfc\u51fa\u5b8c\u6210 {entries.Count} \u6761");
+                lblStatusLogTitle.Text = $"状态日志导出完成：{entries.Count} 条";
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"\u5bfc\u51fa\u72b6\u6001\u65e5\u5fd7\u5931\u8d25\uff1a{ex.Message}", MsgExportFailedTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"导出状态日志失败：{ex.Message}", MsgExportFailedTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void btnBrowseCanFrameDb_Click(object sender, EventArgs e)
         {
-            BrowseDatabasePath(txtCanFrameDbPath, "\u9009\u62e9\u5386\u53f2\u5e27\u6570\u636e\u5e93");
+            BrowseDatabasePath(txtCanFrameDbPath, "选择历史帧数据库");
         }
 
         private void btnBrowseStatusLogDb_Click(object sender, EventArgs e)
         {
-            BrowseDatabasePath(txtStatusLogDbPath, "\u9009\u62e9\u72b6\u6001\u65e5\u5fd7\u6570\u636e\u5e93");
+            BrowseDatabasePath(txtStatusLogDbPath, "选择状态日志数据库");
         }
 
         private void FillHistoryCanFramesGrid(IReadOnlyList<CanFrameHistoryRecord> records)
@@ -247,16 +279,16 @@ namespace W12_EPS_Battery
 
             if (startTime > endTime)
             {
-                MessageBox.Show("\u8d77\u59cb\u65f6\u95f4\u4e0d\u80fd\u5927\u4e8e\u7ed3\u675f\u65f6\u95f4\u3002", MsgTimeRangeErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("起始时间不能大于结束时间。", MsgTimeRangeErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
-            if (!TryValidateDatabasePath(canFrameDbPath, "\u5386\u53f2\u5e27\u6570\u636e\u5e93"))
+            if (!TryValidateDatabasePath(canFrameDbPath, "历史帧数据库"))
             {
                 return false;
             }
 
-            if (!TryValidateDatabasePath(statusLogDbPath, "\u72b6\u6001\u65e5\u5fd7\u6570\u636e\u5e93"))
+            if (!TryValidateDatabasePath(statusLogDbPath, "状态日志数据库"))
             {
                 return false;
             }
@@ -289,19 +321,19 @@ namespace W12_EPS_Battery
         {
             if (string.IsNullOrWhiteSpace(path))
             {
-                MessageBox.Show($"{title}\u8def\u5f84\u4e0d\u80fd\u4e3a\u7a7a\u3002", MsgPathErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show($"{title}路径不能为空。", MsgPathErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
             if (!File.Exists(path))
             {
-                MessageBox.Show($"{title}\u6587\u4ef6\u4e0d\u5b58\u5728\uff1a\r\n{path}", MsgPathErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show($"{title}文件不存在：\r\n{path}", MsgPathErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
             if (!string.Equals(Path.GetExtension(path), ".db", StringComparison.OrdinalIgnoreCase))
             {
-                MessageBox.Show($"{title}\u5fc5\u987b\u662f .db \u6587\u4ef6\u3002", MsgPathErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show($"{title}必须是 .db 文件。", MsgPathErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
@@ -312,7 +344,7 @@ namespace W12_EPS_Battery
         {
             using SaveFileDialog dialog = new SaveFileDialog();
             dialog.Title = title;
-            dialog.Filter = "CSV \u6587\u4ef6 (*.csv)|*.csv";
+            dialog.Filter = "CSV 文件 (*.csv)|*.csv";
             dialog.FileName = $"{filePrefix}_{DateTime.Now:yyyyMMdd_HHmmss}.csv";
             return dialog.ShowDialog() == DialogResult.OK ? dialog.FileName : null;
         }
@@ -321,7 +353,7 @@ namespace W12_EPS_Battery
         {
             using OpenFileDialog dialog = new OpenFileDialog();
             dialog.Title = title;
-            dialog.Filter = "SQLite \u6570\u636e\u5e93 (*.db)|*.db|\u6240\u6709\u6587\u4ef6 (*.*)|*.*";
+            dialog.Filter = "SQLite 数据库 (*.db)|*.db|所有文件 (*.*)|*.*";
 
             if (dialog.ShowDialog() == DialogResult.OK)
             {
@@ -334,5 +366,6 @@ namespace W12_EPS_Battery
             string normalized = value.Replace("\"", "\"\"");
             return $"\"{normalized}\"";
         }
+
     }
 }

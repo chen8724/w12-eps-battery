@@ -54,6 +54,11 @@ namespace W12_EPS_Battery
         public bool BatteryLowTemp { get; set; }//=true 电池组低温告警
         public bool BatteryTempDiff { get; set; }//=true 电池组温差过大告警
         public bool BatteryVoltageDiff { get; set; }//=true 电池组压差过大告警
+        /// <summary>
+        /// 嵌入式软件版本号 (格式: 项目代号-版本号, 如 W12-V1.0)
+        /// </summary>
+        public string FirmwareVersion { get; set; } = "";
+
     }
 }
 
