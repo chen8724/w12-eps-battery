@@ -73,7 +73,34 @@
             label2 = new Label();
             label1 = new Label();
             tabPageHistory = new TabPage();
-            panelHistoryPlaceholder = new Panel();
+            panelHistoryMain = new Panel();
+            groupBoxHistoryFilter = new GroupBox();
+            lblHistoryStartTime = new Label();
+            dtpHistoryStartTime = new DateTimePicker();
+            dtpHistoryEndTime = new DateTimePicker();
+            lblHistoryEndTime = new Label();
+            btnBrowseStatusLogDb = new Button();
+            btnBrowseCanFrameDb = new Button();
+            txtStatusLogDbPath = new TextBox();
+            txtCanFrameDbPath = new TextBox();
+            lblStatusLogDbPath = new Label();
+            lblCanFrameDbPath = new Label();
+            txtHistoryCanIdFilter = new TextBox();
+            lblHistoryCanIdFilter = new Label();
+            btnQueryHistory = new Button();
+            btnDeleteHistory = new Button();
+            btnExportCanFrames = new Button();
+            btnExportStatusLogs = new Button();
+            groupBoxHistoryStatusLog = new GroupBox();
+            dgvHistoryStatusLog = new DataGridView();
+            colStatusLogTime = new DataGridViewTextBoxColumn();
+            colStatusLogText = new DataGridViewTextBoxColumn();
+            colStatusLogRemark = new DataGridViewTextBoxColumn();
+            groupBoxHistoryCanFrames = new GroupBox();
+            dgvHistoryCanFrames = new DataGridView();
+            historyTimes = new DataGridViewTextBoxColumn();
+            canId = new DataGridViewTextBoxColumn();
+            historyData = new DataGridViewTextBoxColumn();
             tabPageDebug = new TabPage();
             panelDebugPlaceholder = new Panel();
             statusStrip1.SuspendLayout();
@@ -86,6 +113,12 @@
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             groupBox1.SuspendLayout();
             tabPageHistory.SuspendLayout();
+            panelHistoryMain.SuspendLayout();
+            groupBoxHistoryFilter.SuspendLayout();
+            groupBoxHistoryStatusLog.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvHistoryStatusLog).BeginInit();
+            groupBoxHistoryCanFrames.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvHistoryCanFrames).BeginInit();
             tabPageDebug.SuspendLayout();
             SuspendLayout();
             // 
@@ -133,8 +166,8 @@
             tabControl1.Margin = new Padding(5);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.SizeMode = TabSizeMode.Fixed;
             tabControl1.Size = new Size(1839, 1095);
+            tabControl1.SizeMode = TabSizeMode.Fixed;
             tabControl1.TabIndex = 1;
             tabControl1.DrawItem += tabControl1_DrawItem;
             // 
@@ -145,11 +178,11 @@
             tabPageRealtime.Controls.Add(groupBoxTrend);
             tabPageRealtime.Controls.Add(dataGridView1);
             tabPageRealtime.Controls.Add(groupBox1);
-            tabPageRealtime.Location = new Point(8, 45);
+            tabPageRealtime.Location = new Point(4, 48);
             tabPageRealtime.Margin = new Padding(5);
             tabPageRealtime.Name = "tabPageRealtime";
             tabPageRealtime.Padding = new Padding(5);
-            tabPageRealtime.Size = new Size(1823, 1042);
+            tabPageRealtime.Size = new Size(1831, 1043);
             tabPageRealtime.TabIndex = 0;
             tabPageRealtime.Text = "实时监控";
             tabPageRealtime.UseVisualStyleBackColor = true;
@@ -236,10 +269,10 @@
             // 
             lblHeatingState.BackColor = Color.Gainsboro;
             lblHeatingState.BorderStyle = BorderStyle.FixedSingle;
-            lblHeatingState.Location = new Point(348, 414);
+            lblHeatingState.Location = new Point(368, 414);
             lblHeatingState.Margin = new Padding(5, 0, 5, 0);
             lblHeatingState.Name = "lblHeatingState";
-            lblHeatingState.Size = new Size(139, 52);
+            lblHeatingState.Size = new Size(120, 52);
             lblHeatingState.TabIndex = 2;
             lblHeatingState.Text = "加热通道";
             lblHeatingState.TextAlign = ContentAlignment.MiddleLeft;
@@ -344,7 +377,7 @@
             // 
             lblChargeLimitState.BackColor = Color.Gainsboro;
             lblChargeLimitState.BorderStyle = BorderStyle.FixedSingle;
-            lblChargeLimitState.Location = new Point(172, 414);
+            lblChargeLimitState.Location = new Point(190, 414);
             lblChargeLimitState.Margin = new Padding(5, 0, 5, 0);
             lblChargeLimitState.Name = "lblChargeLimitState";
             lblChargeLimitState.Size = new Size(165, 52);
@@ -371,9 +404,9 @@
             lblChargeMainState.Location = new Point(9, 414);
             lblChargeMainState.Margin = new Padding(5, 0, 5, 0);
             lblChargeMainState.Name = "lblChargeMainState";
-            lblChargeMainState.Size = new Size(153, 52);
+            lblChargeMainState.Size = new Size(165, 52);
             lblChargeMainState.TabIndex = 0;
-            lblChargeMainState.Text = "主回路状态";
+            lblChargeMainState.Text = "充电回路状态";
             lblChargeMainState.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblLowTempAlarm
@@ -471,7 +504,7 @@
             dataGridView1.ReadOnly = true;
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(510, 750);
+            dataGridView1.Size = new Size(510, 654);
             dataGridView1.TabIndex = 2;
             // 
             // Column1
@@ -576,34 +609,307 @@
             // 
             // tabPageHistory
             // 
-            tabPageHistory.Controls.Add(panelHistoryPlaceholder);
-            tabPageHistory.Location = new Point(8, 45);
+            tabPageHistory.Controls.Add(panelHistoryMain);
+            tabPageHistory.Location = new Point(4, 48);
             tabPageHistory.Margin = new Padding(5);
             tabPageHistory.Name = "tabPageHistory";
             tabPageHistory.Padding = new Padding(5);
-            tabPageHistory.Size = new Size(1823, 1042);
+            tabPageHistory.Size = new Size(1831, 1043);
             tabPageHistory.TabIndex = 1;
             tabPageHistory.Text = "历史查询";
             tabPageHistory.UseVisualStyleBackColor = true;
             // 
-            // panelHistoryPlaceholder
+            // panelHistoryMain
             // 
-            panelHistoryPlaceholder.BorderStyle = BorderStyle.FixedSingle;
-            panelHistoryPlaceholder.Dock = DockStyle.Fill;
-            panelHistoryPlaceholder.Location = new Point(5, 5);
-            panelHistoryPlaceholder.Margin = new Padding(5);
-            panelHistoryPlaceholder.Name = "panelHistoryPlaceholder";
-            panelHistoryPlaceholder.Size = new Size(1813, 1032);
-            panelHistoryPlaceholder.TabIndex = 0;
+            panelHistoryMain.BorderStyle = BorderStyle.FixedSingle;
+            panelHistoryMain.Controls.Add(groupBoxHistoryFilter);
+            panelHistoryMain.Controls.Add(btnExportCanFrames);
+            panelHistoryMain.Controls.Add(btnExportStatusLogs);
+            panelHistoryMain.Controls.Add(groupBoxHistoryStatusLog);
+            panelHistoryMain.Controls.Add(groupBoxHistoryCanFrames);
+            panelHistoryMain.Dock = DockStyle.Fill;
+            panelHistoryMain.Location = new Point(5, 5);
+            panelHistoryMain.Margin = new Padding(5);
+            panelHistoryMain.Name = "panelHistoryMain";
+            panelHistoryMain.Size = new Size(1821, 1033);
+            panelHistoryMain.TabIndex = 0;
+            // 
+            // groupBoxHistoryFilter
+            // 
+            groupBoxHistoryFilter.Controls.Add(lblHistoryStartTime);
+            groupBoxHistoryFilter.Controls.Add(dtpHistoryStartTime);
+            groupBoxHistoryFilter.Controls.Add(dtpHistoryEndTime);
+            groupBoxHistoryFilter.Controls.Add(lblHistoryEndTime);
+            groupBoxHistoryFilter.Controls.Add(btnBrowseStatusLogDb);
+            groupBoxHistoryFilter.Controls.Add(btnDeleteHistory);
+            groupBoxHistoryFilter.Controls.Add(btnBrowseCanFrameDb);
+            groupBoxHistoryFilter.Controls.Add(txtStatusLogDbPath);
+            groupBoxHistoryFilter.Controls.Add(txtCanFrameDbPath);
+            groupBoxHistoryFilter.Controls.Add(lblStatusLogDbPath);
+            groupBoxHistoryFilter.Controls.Add(lblCanFrameDbPath);
+            groupBoxHistoryFilter.Controls.Add(txtHistoryCanIdFilter);
+            groupBoxHistoryFilter.Controls.Add(lblHistoryCanIdFilter);
+            groupBoxHistoryFilter.Controls.Add(btnQueryHistory);
+            groupBoxHistoryFilter.Location = new Point(21, 21);
+            groupBoxHistoryFilter.Name = "groupBoxHistoryFilter";
+            groupBoxHistoryFilter.Size = new Size(1753, 209);
+            groupBoxHistoryFilter.TabIndex = 11;
+            groupBoxHistoryFilter.TabStop = false;
+            groupBoxHistoryFilter.Text = "查询条件";
+            // 
+            // lblHistoryStartTime
+            // 
+            lblHistoryStartTime.AutoSize = true;
+            lblHistoryStartTime.Location = new Point(40, 55);
+            lblHistoryStartTime.Name = "lblHistoryStartTime";
+            lblHistoryStartTime.Size = new Size(110, 31);
+            lblHistoryStartTime.TabIndex = 2;
+            lblHistoryStartTime.Text = "起始时间";
+            // 
+            // dtpHistoryStartTime
+            // 
+            dtpHistoryStartTime.CustomFormat = "yyyy-MM-dd HH:mm";
+            dtpHistoryStartTime.Format = DateTimePickerFormat.Custom;
+            dtpHistoryStartTime.Location = new Point(156, 50);
+            dtpHistoryStartTime.Name = "dtpHistoryStartTime";
+            dtpHistoryStartTime.Size = new Size(400, 38);
+            dtpHistoryStartTime.TabIndex = 0;
+            // 
+            // dtpHistoryEndTime
+            // 
+            dtpHistoryEndTime.CustomFormat = "yyyy-MM-dd HH:mm";
+            dtpHistoryEndTime.Format = DateTimePickerFormat.Custom;
+            dtpHistoryEndTime.Location = new Point(782, 49);
+            dtpHistoryEndTime.Name = "dtpHistoryEndTime";
+            dtpHistoryEndTime.Size = new Size(400, 38);
+            dtpHistoryEndTime.TabIndex = 1;
+            // 
+            // lblHistoryEndTime
+            // 
+            lblHistoryEndTime.AutoSize = true;
+            lblHistoryEndTime.Location = new Point(646, 49);
+            lblHistoryEndTime.Name = "lblHistoryEndTime";
+            lblHistoryEndTime.Size = new Size(110, 31);
+            lblHistoryEndTime.TabIndex = 3;
+            lblHistoryEndTime.Text = "结束时间";
+            // 
+            // btnBrowseStatusLogDb
+            // 
+            btnBrowseStatusLogDb.Location = new Point(1211, 144);
+            btnBrowseStatusLogDb.Name = "btnBrowseStatusLogDb";
+            btnBrowseStatusLogDb.Size = new Size(120, 40);
+            btnBrowseStatusLogDb.TabIndex = 11;
+            btnBrowseStatusLogDb.Text = "浏览";
+            btnBrowseStatusLogDb.UseVisualStyleBackColor = true;
+            btnBrowseStatusLogDb.Click += btnBrowseStatusLogDb_Click;
+            // 
+            // btnBrowseCanFrameDb
+            // 
+            btnBrowseCanFrameDb.Location = new Point(1211, 94);
+            btnBrowseCanFrameDb.Name = "btnBrowseCanFrameDb";
+            btnBrowseCanFrameDb.Size = new Size(120, 40);
+            btnBrowseCanFrameDb.TabIndex = 8;
+            btnBrowseCanFrameDb.Text = "浏览";
+            btnBrowseCanFrameDb.UseVisualStyleBackColor = true;
+            btnBrowseCanFrameDb.Click += btnBrowseCanFrameDb_Click;
+            // 
+            // txtStatusLogDbPath
+            // 
+            txtStatusLogDbPath.Location = new Point(156, 146);
+            txtStatusLogDbPath.Name = "txtStatusLogDbPath";
+            txtStatusLogDbPath.Size = new Size(1026, 38);
+            txtStatusLogDbPath.TabIndex = 10;
+            // 
+            // txtCanFrameDbPath
+            // 
+            txtCanFrameDbPath.Location = new Point(156, 98);
+            txtCanFrameDbPath.Name = "txtCanFrameDbPath";
+            txtCanFrameDbPath.Size = new Size(1026, 38);
+            txtCanFrameDbPath.TabIndex = 7;
+            // 
+            // lblStatusLogDbPath
+            // 
+            lblStatusLogDbPath.AutoSize = true;
+            lblStatusLogDbPath.Location = new Point(12, 149);
+            lblStatusLogDbPath.Name = "lblStatusLogDbPath";
+            lblStatusLogDbPath.Size = new Size(134, 31);
+            lblStatusLogDbPath.TabIndex = 9;
+            lblStatusLogDbPath.Text = "状态日志库";
+            // 
+            // lblCanFrameDbPath
+            // 
+            lblCanFrameDbPath.AutoSize = true;
+            lblCanFrameDbPath.Location = new Point(26, 101);
+            lblCanFrameDbPath.Name = "lblCanFrameDbPath";
+            lblCanFrameDbPath.Size = new Size(110, 31);
+            lblCanFrameDbPath.TabIndex = 6;
+            lblCanFrameDbPath.Text = "历史帧库";
+            // 
+            // txtHistoryCanIdFilter
+            // 
+            txtHistoryCanIdFilter.Location = new Point(1336, 50);
+            txtHistoryCanIdFilter.Name = "txtHistoryCanIdFilter";
+            txtHistoryCanIdFilter.Size = new Size(237, 38);
+            txtHistoryCanIdFilter.TabIndex = 5;
+            // 
+            // lblHistoryCanIdFilter
+            // 
+            lblHistoryCanIdFilter.AutoSize = true;
+            lblHistoryCanIdFilter.Location = new Point(1211, 53);
+            lblHistoryCanIdFilter.Name = "lblHistoryCanIdFilter";
+            lblHistoryCanIdFilter.Size = new Size(99, 31);
+            lblHistoryCanIdFilter.TabIndex = 4;
+            lblHistoryCanIdFilter.Text = "CAN ID";
+            // 
+            // btnQueryHistory
+            // 
+            btnQueryHistory.Location = new Point(1592, 49);
+            btnQueryHistory.Name = "btnQueryHistory";
+            btnQueryHistory.Size = new Size(150, 46);
+            btnQueryHistory.TabIndex = 12;
+            btnQueryHistory.Text = "查询数据";
+            btnQueryHistory.UseVisualStyleBackColor = true;
+            btnQueryHistory.Click += btnQueryHistory_Click;
+            // 
+            // btnDeleteHistory
+            // 
+            btnDeleteHistory.Location = new Point(1592, 113);
+            btnDeleteHistory.Name = "btnDeleteHistory";
+            btnDeleteHistory.Size = new Size(150, 46);
+            btnDeleteHistory.TabIndex = 13;
+            btnDeleteHistory.Text = "删除数据";
+            btnDeleteHistory.UseVisualStyleBackColor = true;
+            btnDeleteHistory.Click += btnDeleteHistory_Click;
+            // 
+            // btnExportCanFrames
+            // 
+            btnExportCanFrames.Location = new Point(856, 246);
+            btnExportCanFrames.Name = "btnExportCanFrames";
+            btnExportCanFrames.Size = new Size(150, 46);
+            btnExportCanFrames.TabIndex = 10;
+            btnExportCanFrames.Text = "导出历史帧";
+            btnExportCanFrames.UseVisualStyleBackColor = true;
+            btnExportCanFrames.Click += btnExportCanFrames_Click;
+            // 
+            // btnExportStatusLogs
+            // 
+            btnExportStatusLogs.Location = new Point(1629, 246);
+            btnExportStatusLogs.Name = "btnExportStatusLogs";
+            btnExportStatusLogs.Size = new Size(150, 46);
+            btnExportStatusLogs.TabIndex = 9;
+            btnExportStatusLogs.Text = "导出状态日志";
+            btnExportStatusLogs.UseVisualStyleBackColor = true;
+            btnExportStatusLogs.Click += btnExportStatusLogs_Click;
+            // 
+            // groupBoxHistoryStatusLog
+            // 
+            groupBoxHistoryStatusLog.Controls.Add(dgvHistoryStatusLog);
+            groupBoxHistoryStatusLog.Location = new Point(1060, 300);
+            groupBoxHistoryStatusLog.Margin = new Padding(5);
+            groupBoxHistoryStatusLog.Name = "groupBoxHistoryStatusLog";
+            groupBoxHistoryStatusLog.Padding = new Padding(5);
+            groupBoxHistoryStatusLog.Size = new Size(719, 727);
+            groupBoxHistoryStatusLog.TabIndex = 8;
+            groupBoxHistoryStatusLog.TabStop = false;
+            groupBoxHistoryStatusLog.Text = "状态/告警日志";
+            // 
+            // dgvHistoryStatusLog
+            // 
+            dgvHistoryStatusLog.AllowUserToAddRows = false;
+            dgvHistoryStatusLog.AllowUserToDeleteRows = false;
+            dgvHistoryStatusLog.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvHistoryStatusLog.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvHistoryStatusLog.Columns.AddRange(new DataGridViewColumn[] { colStatusLogTime, colStatusLogText, colStatusLogRemark });
+            dgvHistoryStatusLog.Dock = DockStyle.Fill;
+            dgvHistoryStatusLog.Location = new Point(5, 36);
+            dgvHistoryStatusLog.Margin = new Padding(5);
+            dgvHistoryStatusLog.Name = "dgvHistoryStatusLog";
+            dgvHistoryStatusLog.ReadOnly = true;
+            dgvHistoryStatusLog.RowHeadersVisible = false;
+            dgvHistoryStatusLog.RowHeadersWidth = 51;
+            dgvHistoryStatusLog.Size = new Size(709, 686);
+            dgvHistoryStatusLog.TabIndex = 0;
+            // 
+            // colStatusLogTime
+            // 
+            colStatusLogTime.HeaderText = "时间";
+            colStatusLogTime.MinimumWidth = 6;
+            colStatusLogTime.Name = "colStatusLogTime";
+            colStatusLogTime.ReadOnly = true;
+            // 
+            // colStatusLogText
+            // 
+            colStatusLogText.HeaderText = "信息";
+            colStatusLogText.MinimumWidth = 6;
+            colStatusLogText.Name = "colStatusLogText";
+            colStatusLogText.ReadOnly = true;
+            // 
+            // colStatusLogRemark
+            // 
+            colStatusLogRemark.HeaderText = "备注";
+            colStatusLogRemark.MinimumWidth = 6;
+            colStatusLogRemark.Name = "colStatusLogRemark";
+            colStatusLogRemark.ReadOnly = true;
+            // 
+            // groupBoxHistoryCanFrames
+            // 
+            groupBoxHistoryCanFrames.Controls.Add(dgvHistoryCanFrames);
+            groupBoxHistoryCanFrames.Location = new Point(21, 300);
+            groupBoxHistoryCanFrames.Name = "groupBoxHistoryCanFrames";
+            groupBoxHistoryCanFrames.Size = new Size(988, 736);
+            groupBoxHistoryCanFrames.TabIndex = 7;
+            groupBoxHistoryCanFrames.TabStop = false;
+            groupBoxHistoryCanFrames.Text = "历史数据";
+            // 
+            // dgvHistoryCanFrames
+            // 
+            dgvHistoryCanFrames.AllowUserToAddRows = false;
+            dgvHistoryCanFrames.AllowUserToDeleteRows = false;
+            dgvHistoryCanFrames.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvHistoryCanFrames.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvHistoryCanFrames.Columns.AddRange(new DataGridViewColumn[] { historyTimes, canId, historyData });
+            dgvHistoryCanFrames.Dock = DockStyle.Fill;
+            dgvHistoryCanFrames.Location = new Point(3, 34);
+            dgvHistoryCanFrames.Margin = new Padding(5);
+            dgvHistoryCanFrames.Name = "dgvHistoryCanFrames";
+            dgvHistoryCanFrames.ReadOnly = true;
+            dgvHistoryCanFrames.RowHeadersVisible = false;
+            dgvHistoryCanFrames.RowHeadersWidth = 82;
+            dgvHistoryCanFrames.Size = new Size(982, 699);
+            dgvHistoryCanFrames.TabIndex = 1;
+            // 
+            // historyTimes
+            // 
+            historyTimes.FillWeight = 56.2637253F;
+            historyTimes.HeaderText = "时间";
+            historyTimes.MinimumWidth = 6;
+            historyTimes.Name = "historyTimes";
+            historyTimes.ReadOnly = true;
+            // 
+            // canId
+            // 
+            canId.FillWeight = 49.2307663F;
+            canId.HeaderText = "canID";
+            canId.MinimumWidth = 6;
+            canId.Name = "canId";
+            canId.ReadOnly = true;
+            // 
+            // historyData
+            // 
+            historyData.FillWeight = 140.659332F;
+            historyData.HeaderText = "data";
+            historyData.MinimumWidth = 6;
+            historyData.Name = "historyData";
+            historyData.ReadOnly = true;
             // 
             // tabPageDebug
             // 
             tabPageDebug.Controls.Add(panelDebugPlaceholder);
-            tabPageDebug.Location = new Point(8, 45);
+            tabPageDebug.Location = new Point(4, 48);
             tabPageDebug.Margin = new Padding(5);
             tabPageDebug.Name = "tabPageDebug";
             tabPageDebug.Padding = new Padding(5);
-            tabPageDebug.Size = new Size(1823, 1042);
+            tabPageDebug.Size = new Size(1831, 1043);
             tabPageDebug.TabIndex = 2;
             tabPageDebug.Text = "调试/配置";
             tabPageDebug.UseVisualStyleBackColor = true;
@@ -615,7 +921,7 @@
             panelDebugPlaceholder.Location = new Point(5, 5);
             panelDebugPlaceholder.Margin = new Padding(5);
             panelDebugPlaceholder.Name = "panelDebugPlaceholder";
-            panelDebugPlaceholder.Size = new Size(1813, 1032);
+            panelDebugPlaceholder.Size = new Size(1821, 1033);
             panelDebugPlaceholder.TabIndex = 0;
             // 
             // Form1
@@ -641,6 +947,13 @@
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             tabPageHistory.ResumeLayout(false);
+            panelHistoryMain.ResumeLayout(false);
+            groupBoxHistoryFilter.ResumeLayout(false);
+            groupBoxHistoryFilter.PerformLayout();
+            groupBoxHistoryStatusLog.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvHistoryStatusLog).EndInit();
+            groupBoxHistoryCanFrames.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvHistoryCanFrames).EndInit();
             tabPageDebug.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
@@ -681,7 +994,7 @@
         private DataGridViewTextBoxColumn ColumnLogRemark;
         private TabPage tabPageHistory;
         private TabPage tabPageDebug;
-        private Panel panelHistoryPlaceholder;
+        private Panel panelHistoryMain;
         private Panel panelDebugPlaceholder;
         private GroupBox groupBox1;
         private Label label1;
@@ -694,6 +1007,33 @@
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column3;
         private Button button2;
+        private Label lblHistoryEndTime;
+        private Label lblHistoryStartTime;
+        private DateTimePicker dtpHistoryEndTime;
+        private DateTimePicker dtpHistoryStartTime;
+        private Button btnDeleteHistory;
+        private Button btnQueryHistory;
+        private GroupBox groupBoxHistoryCanFrames;
+        private GroupBox groupBoxHistoryStatusLog;
+        private DataGridView dgvHistoryStatusLog;
+        private DataGridViewTextBoxColumn colStatusLogTime;
+        private DataGridViewTextBoxColumn colStatusLogText;
+        private DataGridViewTextBoxColumn colStatusLogRemark;
+        private Button btnExportStatusLogs;
+        private DataGridView dgvHistoryCanFrames;
+        private DataGridViewTextBoxColumn historyTimes;
+        private DataGridViewTextBoxColumn canId;
+        private DataGridViewTextBoxColumn historyData;
+        private GroupBox groupBoxHistoryFilter;
+        private Button btnExportCanFrames;
+        private Button btnBrowseStatusLogDb;
+        private Button btnBrowseCanFrameDb;
+        private TextBox txtStatusLogDbPath;
+        private TextBox txtCanFrameDbPath;
+        private Label lblStatusLogDbPath;
+        private Label lblCanFrameDbPath;
+        private TextBox txtHistoryCanIdFilter;
+        private Label lblHistoryCanIdFilter;
     }
 }
 

@@ -1,8 +1,29 @@
-﻿using Microsoft.Data.Sqlite;
+using Microsoft.Data.Sqlite;
 using System.Globalization;
 
 namespace W12_EPS_Battery
 {
+    internal sealed class CanFrameHistoryRecord
+    {
+        public long Id { get; set; }
+
+        public DateTime Timestamp { get; set; }
+
+        public string CanId { get; set; } = string.Empty;
+
+        public string Data { get; set; } = string.Empty;
+
+        public string Direction { get; set; } = string.Empty;
+
+        public string FrameFormat { get; set; } = string.Empty;
+
+        public int Channel { get; set; }
+
+        public int DataLength { get; set; }
+
+        public bool IsRemoteFrame { get; set; }
+    }
+
     internal sealed class CanFrameRepository : IDisposable
     {
         private const string DatabaseFileName = "W12_EPS_Battery_CanHistory.db";
@@ -12,14 +33,30 @@ namespace W12_EPS_Battery
         public string DatabasePath { get; }
 
         public CanFrameRepository()
+            : this(GetDefaultDatabasePath())
         {
-            string historyDirectory = GetDefaultHistoryDirectory();
-            Directory.CreateDirectory(historyDirectory);
-            DatabasePath = Path.Combine(historyDirectory, DatabaseFileName);
+        }
+
+        public CanFrameRepository(string databasePath)
+        {
+            DatabasePath = databasePath;
+
+            string? directory = Path.GetDirectoryName(databasePath);
+            if (!string.IsNullOrWhiteSpace(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
 
             _connection = new SqliteConnection($"Data Source={DatabasePath}");
             _connection.Open();
             InitializeDatabase();
+        }
+
+        public static string GetDefaultDatabasePath()
+        {
+            string historyDirectory = GetDefaultHistoryDirectory();
+            Directory.CreateDirectory(historyDirectory);
+            return Path.Combine(historyDirectory, DatabaseFileName);
         }
 
         public void SaveFrames(IEnumerable<CanFrame> frames, string direction, uint channel)
@@ -71,7 +108,7 @@ namespace W12_EPS_Battery
                 data.Value = FormatData(frame);
                 directionParam.Value = direction;
                 frameFormat.Value = frame.IsExtendedFrame ? "Extended" : "Standard";
-                channelParam.Value = channel;
+                channelParam.Value = (int)channel;
                 dataLength.Value = frame.DataLength;
                 isRemoteFrame.Value = frame.IsRemoteFrame ? 1 : 0;
 
@@ -84,6 +121,89 @@ namespace W12_EPS_Battery
         public void SaveFrame(CanFrame frame, string direction, uint channel)
         {
             SaveFrames(new[] { frame }, direction, channel);
+        }
+
+        public IReadOnlyList<CanFrameHistoryRecord> GetFrames(DateTime startTime, DateTime endTime, string? canIdFilter, int limit)
+        {
+            List<CanFrameHistoryRecord> records = new List<CanFrameHistoryRecord>();
+
+            using SqliteCommand command = _connection.CreateCommand();
+            command.CommandText =
+                """
+                SELECT Id, Timestamp, CanId, Data, Direction, FrameFormat, Channel, DataLength, IsRemoteFrame
+                FROM CanFrameLog
+                WHERE Timestamp >= @StartTime AND Timestamp <= @EndTime
+                  AND (@CanId = '' OR CanId = @CanId)
+                ORDER BY Timestamp DESC, Id DESC
+                LIMIT @Limit;
+                """;
+            command.Parameters.AddWithValue("@StartTime", ToDbTime(startTime));
+            command.Parameters.AddWithValue("@EndTime", ToDbTime(endTime));
+            command.Parameters.AddWithValue("@CanId", canIdFilter ?? string.Empty);
+            command.Parameters.AddWithValue("@Limit", limit);
+
+            using SqliteDataReader reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                records.Add(ReadRecord(reader));
+            }
+
+            return records;
+        }
+
+        public IReadOnlyList<CanFrameHistoryRecord> GetFramesForExport(DateTime startTime, DateTime endTime, string? canIdFilter)
+        {
+            List<CanFrameHistoryRecord> records = new List<CanFrameHistoryRecord>();
+
+            using SqliteCommand command = _connection.CreateCommand();
+            command.CommandText =
+                """
+                SELECT Id, Timestamp, CanId, Data, Direction, FrameFormat, Channel, DataLength, IsRemoteFrame
+                FROM CanFrameLog
+                WHERE Timestamp >= @StartTime AND Timestamp <= @EndTime
+                  AND (@CanId = '' OR CanId = @CanId)
+                ORDER BY Timestamp DESC, Id DESC;
+                """;
+            command.Parameters.AddWithValue("@StartTime", ToDbTime(startTime));
+            command.Parameters.AddWithValue("@EndTime", ToDbTime(endTime));
+            command.Parameters.AddWithValue("@CanId", canIdFilter ?? string.Empty);
+
+            using SqliteDataReader reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                records.Add(ReadRecord(reader));
+            }
+
+            return records;
+        }
+
+        public int CountFrames(DateTime startTime, DateTime endTime, string? canIdFilter)
+        {
+            using SqliteCommand command = _connection.CreateCommand();
+            command.CommandText =
+                """
+                SELECT COUNT(1)
+                FROM CanFrameLog
+                WHERE Timestamp >= @StartTime AND Timestamp <= @EndTime
+                  AND (@CanId = '' OR CanId = @CanId);
+                """;
+            command.Parameters.AddWithValue("@StartTime", ToDbTime(startTime));
+            command.Parameters.AddWithValue("@EndTime", ToDbTime(endTime));
+            command.Parameters.AddWithValue("@CanId", canIdFilter ?? string.Empty);
+            return Convert.ToInt32(command.ExecuteScalar(), CultureInfo.InvariantCulture);
+        }
+
+        public int DeleteFrames(DateTime startTime, DateTime endTime)
+        {
+            using SqliteCommand command = _connection.CreateCommand();
+            command.CommandText =
+                """
+                DELETE FROM CanFrameLog
+                WHERE Timestamp >= @StartTime AND Timestamp <= @EndTime;
+                """;
+            command.Parameters.AddWithValue("@StartTime", ToDbTime(startTime));
+            command.Parameters.AddWithValue("@EndTime", ToDbTime(endTime));
+            return command.ExecuteNonQuery();
         }
 
         public void Dispose()
@@ -116,6 +236,23 @@ namespace W12_EPS_Battery
             command.ExecuteNonQuery();
         }
 
+        private static CanFrameHistoryRecord ReadRecord(SqliteDataReader reader)
+        {
+            string timestampText = reader.GetString(1);
+            return new CanFrameHistoryRecord
+            {
+                Id = reader.GetInt64(0),
+                Timestamp = DateTime.ParseExact(timestampText, "yyyy-MM-dd HH:mm:ss.fff", CultureInfo.InvariantCulture),
+                CanId = reader.GetString(2),
+                Data = reader.GetString(3),
+                Direction = reader.GetString(4),
+                FrameFormat = reader.GetString(5),
+                Channel = reader.GetInt32(6),
+                DataLength = reader.GetInt32(7),
+                IsRemoteFrame = reader.GetInt32(8) != 0
+            };
+        }
+
         private static string FormatData(CanFrame frame)
         {
             int dataLength = Math.Min(frame.DataLength, (byte)8);
@@ -135,6 +272,11 @@ namespace W12_EPS_Battery
             return string.Join(" ", bytes);
         }
 
+        private static string ToDbTime(DateTime value)
+        {
+            return value.ToString("yyyy-MM-dd HH:mm:ss.fff", CultureInfo.InvariantCulture);
+        }
+
         private static string GetDefaultHistoryDirectory()
         {
             string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
@@ -142,4 +284,3 @@ namespace W12_EPS_Battery
         }
     }
 }
-

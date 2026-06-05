@@ -2,12 +2,14 @@
 {
     public partial class Form1 : Form
     {
+        private static bool IsInDesignMode => System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime;
         private readonly CanDevice _canDevice = new CanDevice();
         private readonly BatteryProtocolParser _bPP = new BatteryProtocolParser();
         private readonly BatteryTelemetry _bT = new BatteryTelemetry();
         private readonly FrameQueue _frameQueue = new FrameQueue();
         private readonly CanConfig _canConfig = new CanConfig();
-        private readonly CanFrameHistoryService _canFrameHistory = new CanFrameHistoryService();
+        private readonly CanFrameHistoryService? _canFrameHistory;
+        private readonly StatusLogRepository? _statusLogRepository;
         private const int TrendPointLimit = 50;//折线图最多保留50个点
         private const uint TrendSourceFrameId = 0x00440040;  //用于刷新电压/电流趋势图的帧ID
         private const double PackOverVoltageThreshold = 29.4;  //日志备注显示用的电池组过压阈值
@@ -31,6 +33,11 @@
         public Form1()
         {
             InitializeComponent();
+            if (!IsInDesignMode)
+            {
+                _canFrameHistory = new CanFrameHistoryService();
+                _statusLogRepository = new StatusLogRepository();
+            }
             cB_BaudRate.Items.Add("125k");
             cB_BaudRate.Items.Add("250k");
             cB_BaudRate.Items.Add("500k");
@@ -43,8 +50,12 @@
 
             InitializeTelemetryGrid();//表格
             InitializeLog();        //清空日志
-            InitializeTrendChart();//折线图
-            InitializeSendTimer(); //初始化查询帧定时器
+            InitializeHistoryPage();//历史查询页
+            if (!IsInDesignMode)
+            {
+                InitializeTrendChart();//折线图
+                InitializeSendTimer(); //初始化查询帧定时器
+            }
             button1.Text = "连接CAN";
             ResetAlarmIndicatorsToIdle();//默认颜色
             UpdateConnectionStatus("未连接");
@@ -73,6 +84,15 @@
         private void InitializeLog()
         {
             dataGridViewLog.Rows.Clear();
+            if (_statusLogRepository == null)
+            {
+                return;
+            }
+
+            foreach (StatusLogEntry entry in _statusLogRepository.GetRecentLogs(200))
+            {
+                dataGridViewLog.Rows.Add(entry.Timestamp.ToString("MM-dd HH:mm:ss"), entry.Text, entry.Remark);
+            }
         }
         //曲线图绘制
         private void InitializeTrendChart()
@@ -89,7 +109,6 @@
             _formsPlotTrend.Plot.Axes.Right.Label.Text = "Current (A)";
             _formsPlotTrend.Plot.Axes.Right.IsVisible = true;
 
-          //  RefreshTrendChart();
         }
         private void InitializeSendTimer()
         {
@@ -109,10 +128,9 @@
                     _commStatistics.Reset();
                     button1.Text = "断开CAN";
                     button1.BackColor = Color.Green;
-                 // ResetAlarmIndicatorsToWaitingData();
                     timer_rec.Start();
                     _timerSend.Start();
-                    UpdateConnectionStatus("已连接"); 
+                    UpdateConnectionStatus("已连接");
                 }
                 else
                 {
@@ -122,7 +140,7 @@
                     button1.BackColor = Color.IndianRed;
                     ResetAlarmIndicatorsToIdle();
                     UpdateConnectionStatus("连接失败");
-                    MessageBox.Show("can 连接失败 请检查can设备连接！", "连接错误", MessageBoxButtons.OK,MessageBoxIcon.Error);
+                    MessageBox.Show("can 连接失败 请检查can设备连接！", "连接错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
 
                 return;
@@ -133,7 +151,6 @@
             _canDevice.Disconnect();
             button1.Text = "连接CAN";
             button1.BackColor = Color.Empty;
-            //ResetAlarmIndicatorsToIdle();
             UpdateConnectionStatus("已断开");
         }
         private void ProcessFrames(List<CanFrame> frames)
@@ -160,7 +177,7 @@
             }
 
             List<CanFrame> frames = _canDevice.receiveframe();
-            _canFrameHistory.RecordReceivedFrames(frames, _canConfig.CanInd);
+            _canFrameHistory?.RecordReceivedFrames(frames, _canConfig.CanInd);
             ProcessFrames(frames);
             UpdateConnectionStatus("已连接");
         }
@@ -168,6 +185,7 @@
         private void button2_Click(object sender, EventArgs e)
         {
             List<CanFrame> frames = _frameQueue.CreateRandomTelemetryFrames();
+            _canFrameHistory?.RecordReceivedFrames(frames, _canConfig.CanInd);
             ProcessFrames(frames);
             UpdateConnectionStatus("随机数据");
         }
@@ -181,14 +199,15 @@
 
             if (_canDevice.sendframe(_periodicSendFrame))
             {
-                _canFrameHistory.RecordSentFrame(_periodicSendFrame, _canConfig.CanInd);
+                _canFrameHistory?.RecordSentFrame(_periodicSendFrame, _canConfig.CanInd);
                 _commStatistics.RecordSend();
                 UpdateConnectionStatus("已连接");
             }
         }
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            _canFrameHistory.Dispose();
+            _canFrameHistory?.Dispose();
+            _statusLogRepository?.Dispose();
             base.OnFormClosed(e);
         }
         private void AppendTrendPoint()
@@ -223,16 +242,16 @@
             double[] xs = Enumerable.Range(1, _trendVoltagePoints.Count).Select(x => (double)x).ToArray();
             double[] voltageValues = _trendVoltagePoints.ToArray();
             double[] currentValues = _trendCurrentPoints.ToArray();
-            _voltagePlot = _formsPlotTrend.Plot.Add.Scatter(xs, voltageValues);
-            _voltagePlot.LegendText = "Voltage";
+            _voltagePlot = _formsPlotTrend.Plot.Add.Scatter(xs, voltageValues);  //（X,Y）浮点数的坐标轴
+            _voltagePlot.LegendText = "voltage";
             _voltagePlot.Color = ScottPlot.Colors.Blue;
 
             _currentPlot = _formsPlotTrend.Plot.Add.Scatter(xs, currentValues);
-            _currentPlot.LegendText = "Current";
+            _currentPlot.LegendText = "current";
             _currentPlot.Color = ScottPlot.Colors.Red;
             _currentPlot.Axes.YAxis = _formsPlotTrend.Plot.Axes.Right;
 
-            _formsPlotTrend.Plot.ShowLegend();
+            _formsPlotTrend.Plot.Legend.IsVisible = false; //图列显示状态
             _formsPlotTrend.Plot.Legend.FontSize = 20;
             _formsPlotTrend.Refresh();
         }
@@ -287,10 +306,11 @@
             dataGridView1[1, 0].Value = _bT.BatteryVoltage.ToString("F2");
             dataGridView1[1, 1].Value = _bT.BatteryCurrent.ToString("F2");
             dataGridView1[1, 2].Value = _bT.BatteryWh;
- 
-            SetStateIndicator(lblChargeMainState, "ChargeMainNormal", _bT.ChargeMainNormal, "主回路正常", "主回路异常");
-            SetStateIndicator(lblChargeLimitState, "ChargeLimitNormal", _bT.ChargeLimitNormal, "限流回路正常", "限流回路异常");
-            SetHeatingIndicator();
+
+            SetStateIndicator(lblChargeMainState, "ChargeMainNormal", _bT.ChargeMainNormal, "充电回路闭合", "充电回路断开");
+            SetStateIndicator(lblChargeLimitState, "ChargeLimitNormal", _bT.ChargeLimitNormal, "限流回路闭合", "限流回路断开");
+            SetStateIndicator(lblHeatingState, "HeatingOn", _bT.HeatingOn, "加热闭合", "加热断开");
+
         }
 
         private void UpdateFrame2Ui()
@@ -337,16 +357,8 @@
         {
             string text = isNormal ? normalText : abnormalText;
             label.Text = text;
-            label.BackColor = isNormal ? Color.LightGreen : Color.LightCoral;
-            AddLogIfChanged(key, text, isNormal ? "状态正常" : "状态异常");
-        }
-
-        private void SetHeatingIndicator()
-        {
-            string text = _bT.HeatingOn ? "加热开启" : "加热关闭";
-            lblHeatingState.Text = text;
-            lblHeatingState.BackColor = _bT.HeatingOn ? Color.Khaki : Color.Gainsboro;
-            AddLogIfChanged("HeatingOn", text, "状态变化");
+            label.BackColor = isNormal ? Color.LightGreen : Color.Gainsboro;
+            AddLogIfChanged(key, text, isNormal ? "状态闭合" : "状态断开");
         }
 
         private void SetAlarmIndicator(Label label, string key, bool isAlarm, string alarmText, string normalText)
@@ -417,7 +429,23 @@
         {
             if (_lastIndicatorStates.TryGetValue(key, out string? oldText) && oldText != text)
             {
-                dataGridViewLog.Rows.Insert(0, DateTime.Now.ToString("MM-dd HH:mm:ss"), text, remark);
+                DateTime now = DateTime.Now;
+                dataGridViewLog.Rows.Insert(0, now.ToString("MM-dd HH:mm:ss"), text, remark);
+
+                try
+                {
+                    _statusLogRepository?.SaveLog(new StatusLogEntry
+                    {
+                        Timestamp = now,
+                        Key = key,
+                        Text = text,
+                        Remark = remark
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"保存状态/告警日志失败: {ex.Message}");
+                }
             }
 
             _lastIndicatorStates[key] = text;
@@ -436,12 +464,6 @@
         {
             SetAllAlarmIndicatorColors(Color.Gainsboro);//浅灰
         }
-
-        private void ResetAlarmIndicatorsToWaitingData()
-        {
-            SetAllAlarmIndicatorColors(Color.Khaki);//卡其色
-        }
-
         private void SetAllAlarmIndicatorColors(Color backColor)
         {
             Label[] indicators =
@@ -481,8 +503,7 @@
                 default: return 125000;
             }
         }
-
-       
+        
     }
 }
 
