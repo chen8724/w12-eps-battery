@@ -15,6 +15,7 @@ namespace W12_EPS_Battery.Services
         // ========== 常量 ==========
         private const int ReceiveIntervalMs = 10;      // 接收定时器间隔
         private const int SendIntervalMs = 500;        // 发送间隔
+        private const int ReceiveTimeoutMs = 2000;     // 超过该时间未收到有效数据则判定断开
         private const string ReceiveDirection = "RX";
 
         // ========== 私有字段 ==========
@@ -25,6 +26,8 @@ namespace W12_EPS_Battery.Services
         private readonly CommStatistics _commStatistics;
         private readonly object _threadSync = new object();
         private CanConfig? _config;
+        private DateTime _receiveMonitorStartTime = DateTime.MinValue;
+        private DateTime _lastValidResponseTime = DateTime.MinValue;
         private bool _isDisposed;
 
         // ========== 公开属性 ==========
@@ -157,6 +160,8 @@ namespace W12_EPS_Battery.Services
             }
 
             // 启动接收定时器
+            _receiveMonitorStartTime = DateTime.Now;
+            _lastValidResponseTime = DateTime.MinValue;
             _receiveTimer.Start();
             SystemLogger.Info(nameof(CanSessionService), "接收定时器已启动");
 
@@ -185,6 +190,7 @@ namespace W12_EPS_Battery.Services
             // 停止发送线程
             StopSendThread();
             IsRunning = false;
+            _lastValidResponseTime = DateTime.MinValue;
         }
 
         // ========== 内部逻辑：接收定时器 ==========
@@ -210,11 +216,24 @@ namespace W12_EPS_Battery.Services
                 _commStatistics.RecordReceive();
             }
 
+            if (frames.Exists(IsValidResponseFrame))
+            {
+                _lastValidResponseTime = DateTime.Now;
+            }
+
             // 如果有帧，触发事件通知 UI
             if (frames.Count > 0)
             {
                 FrameReceived?.Invoke(frames);
                 ActivityUpdated?.Invoke();
+            }
+            else
+            {
+                CheckReceiveTimeout();
+                if (!_canDevice.IsConnected)
+                {
+                    return;
+                }
             }
 
             // 检查设备是否在 ReceiveFrames 过程中被标记为断开
@@ -225,6 +244,47 @@ namespace W12_EPS_Battery.Services
                 ActivityUpdated?.Invoke();
                 SystemLogger.Warning(nameof(CanSessionService), "接收过程中检测到 CAN 设备断开，已停止收发循环");
             }
+        }
+
+        private void CheckReceiveTimeout()
+        {
+            if (!_canDevice.IsConnected || !IsRunning)
+            {
+                return;
+            }
+
+            if (_commStatistics.SendCount == 0)
+            {
+                return;
+            }
+
+            DateTime lastReceiveTime = _lastValidResponseTime == DateTime.MinValue
+                ? _receiveMonitorStartTime
+                : _lastValidResponseTime;
+
+            if ((DateTime.Now - lastReceiveTime).TotalMilliseconds < ReceiveTimeoutMs)
+            {
+                return;
+            }
+
+            _canDevice.MarkCommunicationDisconnected($"超过 {ReceiveTimeoutMs}ms 未收到有效 CAN 数据响应，自动判定设备已断开");
+            Stop();
+            ConnectionStateChanged?.Invoke(false);
+            ActivityUpdated?.Invoke();
+        }
+
+        private static bool IsValidResponseFrame(CanFrame frame)
+        {
+            if (frame.DataLength < 8)
+            {
+                return false;
+            }
+
+            return frame.CanId == Constants.Frame_VoltageCurrent
+                || frame.CanId == Constants.Frame_CellVoltage1_4
+                || frame.CanId == Constants.Frame_CellVoltage5_7
+                || frame.CanId == Constants.Frame_TempAndAlarm
+                || frame.CanId == Constants.Frame_FirmwareVersion;
         }
 
         // ========== 内部逻辑：发送线程 ==========

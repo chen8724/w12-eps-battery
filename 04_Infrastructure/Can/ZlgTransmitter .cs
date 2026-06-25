@@ -66,6 +66,7 @@ namespace W12_EPS_Battery
         private CanConfig _config = null!;
         private readonly object _lock = new object();      // 多线程安全锁
         private const int ReceiveBufferSize = 1000;        // 接收缓冲区大小
+        private string? _lastReceiveFaultSignature;
 
         // ========== 4. 接口实现：打开 / 关闭 ==========
 
@@ -123,6 +124,7 @@ namespace W12_EPS_Battery
                 }
                 SystemLogger.Info(nameof(ZlgTransmitter), "VCI_StartCAN 成功");
 
+                _lastReceiveFaultSignature = null;
                 return true;
             }
             catch (DllNotFoundException ex)
@@ -144,6 +146,7 @@ namespace W12_EPS_Battery
             try
             {
                 VCI_CloseDevice(_config.DeviceType, _config.DeviceIndex);
+                _lastReceiveFaultSignature = null;
                 SystemLogger.Info(nameof(ZlgTransmitter), $"设备已关闭: DeviceType={_config.DeviceType}");
             }
             catch (Exception ex)
@@ -212,10 +215,25 @@ namespace W12_EPS_Battery
                     count = VCI_Receive(_config.DeviceType, _config.DeviceIndex, _config.CanInd, buffer, ReceiveBufferSize, 0);
                 }
 
+                if (count == 0)
+                {
+                    _lastReceiveFaultSignature = null;
+                    return frames;
+                }
+
+                if (count > ReceiveBufferSize)
+                {
+                    LogReceiveFaultOnce($"overflow:{count}",
+                        $"VCI_Receive 返回异常帧数 {count}，已超出缓冲区上限 {ReceiveBufferSize}，本次接收忽略");
+                    return frames;
+                }
+
+                _lastReceiveFaultSignature = null;
+
                 // 如果收到数据，逐帧处理
                 if (count > 0)
                 {
-                    for (int i = 0; i < count; i++)
+                    for (int i = 0; i < (int)count; i++)
                     {
                         // 过滤掉 ZLG 可能返回的全零无效帧（驱动偶发行为）
                         if (IsInvalidFrame(buffer[i]))
@@ -227,7 +245,8 @@ namespace W12_EPS_Battery
                     // 如果收到的全是无效帧，记录一条警告
                     if (frames.Count == 0 && count > 0)
                     {
-                        SystemLogger.Warning(nameof(ZlgTransmitter), $"收到 {count} 帧，但全部为无效空帧（已过滤）");
+                        LogReceiveFaultOnce($"invalid-empty:{count}",
+                            $"收到 {count} 帧，但全部为无效空帧（已过滤）");
                     }
                 }
 
@@ -235,7 +254,8 @@ namespace W12_EPS_Battery
             }
             catch (Exception ex)
             {
-                SystemLogger.Error(nameof(ZlgTransmitter), $"Receive 异常: {ex.Message}", ex);
+                LogReceiveFaultOnce($"exception:{ex.GetType().FullName}:{ex.Message}",
+                    $"Receive 异常: {ex.Message}", ex);
                 return new List<CanFrame>(); // 发生异常时返回空列表，不影响上层逻辑
             }
         }
@@ -308,6 +328,24 @@ namespace W12_EPS_Battery
                     if (b != 0) return false;
             }
             return true;
+        }
+
+        private void LogReceiveFaultOnce(string signature, string message, Exception? ex = null)
+        {
+            if (_lastReceiveFaultSignature == signature)
+            {
+                return;
+            }
+
+            _lastReceiveFaultSignature = signature;
+            if (ex == null)
+            {
+                SystemLogger.Warning(nameof(ZlgTransmitter), message);
+            }
+            else
+            {
+                SystemLogger.Error(nameof(ZlgTransmitter), message, ex);
+            }
         }
 
         /// <summary>

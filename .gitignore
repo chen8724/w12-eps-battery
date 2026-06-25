@@ -2,10 +2,23 @@
 bin/
 obj/
 artifacts/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.csv
+*.log
+*.bin
+*.exe
+*.msi
+datapath.config
 *.user
 *.suo
 *.userosscache
 *.sln.docstates
 Git-*-64-bit.exe
+04_Infrastructure/Can/ControlCAN.dll
+协议/
 
 /installer

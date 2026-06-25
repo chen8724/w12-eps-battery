@@ -27,6 +27,10 @@ namespace W12_EPS_Battery
         private readonly List<double> _trendVoltagePoints = new List<double>();
         private readonly List<double> _trendCurrentPoints = new List<double>();
         private readonly ScottPlot.WinForms.FormsPlot _formsPlotTrend = new ScottPlot.WinForms.FormsPlot();
+        private readonly TableLayoutPanel _trendLayoutPanel = new TableLayoutPanel();
+        private readonly FlowLayoutPanel _trendSummaryPanel = new FlowLayoutPanel();
+        private readonly Label _lblTrendVoltage = new Label();
+        private readonly Label _lblTrendCurrent = new Label();
         private ScottPlot.Plottables.Scatter? _voltagePlot;
         private ScottPlot.Plottables.Scatter? _currentPlot;
         private bool _trendChartDirty;
@@ -100,8 +104,23 @@ namespace W12_EPS_Battery
         {
             panelTrendPlaceholder.Controls.Clear();
             panelTrendPlaceholder.BorderStyle = BorderStyle.None;
+            InitializeTrendSummaryPanel();
+            _trendLayoutPanel.SuspendLayout();
+            _trendLayoutPanel.Controls.Clear();
+            _trendLayoutPanel.ColumnCount = 1;
+            _trendLayoutPanel.RowCount = 2;
+            _trendLayoutPanel.Dock = DockStyle.Fill;
+            _trendLayoutPanel.Margin = new Padding(0);
+            _trendLayoutPanel.Padding = new Padding(0);
+            _trendLayoutPanel.RowStyles.Clear();
+            _trendLayoutPanel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            _trendLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
             _formsPlotTrend.Dock = DockStyle.Fill;
-            panelTrendPlaceholder.Controls.Add(_formsPlotTrend);
+            _trendLayoutPanel.Controls.Add(_trendSummaryPanel, 0, 0);
+            _trendLayoutPanel.Controls.Add(_formsPlotTrend, 0, 1);
+            _trendLayoutPanel.ResumeLayout();
+            panelTrendPlaceholder.Controls.Add(_trendLayoutPanel);
             _formsPlotTrend.UserInputProcessor.DoubleLeftClickBenchmark(false);
 
             _formsPlotTrend.Plot.Title("");
@@ -109,6 +128,36 @@ namespace W12_EPS_Battery
             _formsPlotTrend.Plot.Axes.Left.Label.Text = "Voltage (V)";
             _formsPlotTrend.Plot.Axes.Right.Label.Text = "Current (A)";
             _formsPlotTrend.Plot.Axes.Right.IsVisible = true;
+            UpdateTrendSummaryDisplay();
+        }
+
+        private void InitializeTrendSummaryPanel()
+        {
+            _trendSummaryPanel.SuspendLayout();
+            _trendSummaryPanel.Controls.Clear();
+            _trendSummaryPanel.Dock = DockStyle.Fill;
+            _trendSummaryPanel.FlowDirection = FlowDirection.LeftToRight;
+            _trendSummaryPanel.WrapContents = false;
+            _trendSummaryPanel.AutoSize = true;
+            _trendSummaryPanel.Padding = new Padding(8, 6, 8, 2);
+            _trendSummaryPanel.Margin = new Padding(0);
+
+            ConfigureTrendSummaryLabel(_lblTrendVoltage, Color.FromArgb(30, 64, 175));
+            ConfigureTrendSummaryLabel(_lblTrendCurrent, Color.FromArgb(185, 28, 28));
+
+            _trendSummaryPanel.Controls.Add(_lblTrendVoltage);
+            _trendSummaryPanel.Controls.Add(_lblTrendCurrent);
+            _trendSummaryPanel.ResumeLayout();
+        }
+
+        private static void ConfigureTrendSummaryLabel(Label label, Color foreColor)
+        {
+            label.AutoSize = true;
+            label.Margin = new Padding(0, 0, 20, 0);
+            label.Padding = new Padding(8, 4, 8, 4);
+            label.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            label.ForeColor = foreColor;
+            label.BackColor = Color.FromArgb(245, 247, 250);
         }
 
         private void InitializeTrendRefreshTimer()
@@ -154,9 +203,11 @@ namespace W12_EPS_Battery
             {
                 case nameof(BatteryTelemetry.BatteryVoltage):
                     SetTelemetryGridValue(RowBatteryVoltage, _telemetry.BatteryVoltageDisplay);
+                    UpdateTrendSummaryDisplay();
                     break;
                 case nameof(BatteryTelemetry.BatteryCurrent):
                     SetTelemetryGridValue(RowBatteryCurrent, _telemetry.BatteryCurrentDisplay);
+                    UpdateTrendSummaryDisplay();
                     break;
                 case nameof(BatteryTelemetry.BatteryWh):
                     SetTelemetryGridValue(RowBatteryWh, _telemetry.BatteryWh);
@@ -329,11 +380,16 @@ namespace W12_EPS_Battery
             _voltagePlot = _formsPlotTrend.Plot.Add.Scatter(xs, voltageValues);
             _voltagePlot.LegendText = "voltage";
             _voltagePlot.Color = ScottPlot.Colors.Blue;
+            _voltagePlot.LineWidth = 3;
+            _voltagePlot.MarkerSize = 0;
 
             _currentPlot = _formsPlotTrend.Plot.Add.Scatter(xs, currentValues);
             _currentPlot.LegendText = "current";
             _currentPlot.Color = ScottPlot.Colors.Red;
             _currentPlot.Axes.YAxis = _formsPlotTrend.Plot.Axes.Right;
+            _currentPlot.LineWidth = 2;
+            _currentPlot.MarkerSize = 0;
+            _currentPlot.LinePattern = new ScottPlot.LinePattern([8, 6], 0, "Dashed");
 
             _formsPlotTrend.Plot.Legend.IsVisible = false;
             _formsPlotTrend.Refresh();
@@ -584,6 +640,7 @@ namespace W12_EPS_Battery
             _trendVoltagePoints.Clear();
             _trendCurrentPoints.Clear();
             RefreshTrendChart();
+            UpdateTrendSummaryDisplay();
         }
 
         private void ResetTelemetryBinding()
@@ -592,6 +649,13 @@ namespace W12_EPS_Battery
             _telemetry = new BatteryTelemetry();
             _telemetry.PropertyChanged += OnTelemetryPropertyChanged;
             _dataDisplayService.ReplaceTelemetry(_telemetry);
+            UpdateTrendSummaryDisplay();
+        }
+
+        private void UpdateTrendSummaryDisplay()
+        {
+            _lblTrendVoltage.Text = $"电压  实线  {_telemetry.BatteryVoltageDisplay} V";
+            _lblTrendCurrent.Text = $"电流  虚线  {_telemetry.BatteryCurrentDisplay} A";
         }
     }
 }

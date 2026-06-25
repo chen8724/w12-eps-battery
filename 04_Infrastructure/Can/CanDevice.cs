@@ -11,12 +11,10 @@ namespace W12_EPS_Battery
     internal class CanDevice
     {
         // ========== 策略常量 ==========
-        private const int InvalidReceiveBurstThreshold = 3; // 连续无效接收多少次后触发断开
         private const int SendFailureThreshold = 3;         // 连续发送失败多少次后触发断开
 
         // ========== 私有字段 ==========
         private ICanTransmitter _transmitter = null!;       // 当前使用的硬件收发器
-        private int _invalidReceiveBurstCount;              // 无效接收累加器
         private int _sendFailureCount;                      // 发送失败累加器
 
         /// <summary>
@@ -134,7 +132,7 @@ namespace W12_EPS_Battery
         }
 
         /// <summary>
-        /// 接收所有待处理的数据帧（带无效帧防护策略）
+        /// 接收所有待处理的数据帧
         /// </summary>
         public List<CanFrame> ReceiveFrames()
         {
@@ -149,25 +147,6 @@ namespace W12_EPS_Battery
             try
             {
                 frames = _transmitter.Receive();
-
-                // 策略：如果本次接收返回 0 帧（或全部被过滤），累加无效计数
-                if (frames.Count == 0)
-                {
-                    _invalidReceiveBurstCount++;
-                    if (_invalidReceiveBurstCount >= InvalidReceiveBurstThreshold)
-                    {
-                       // MarkDisconnected($"检测到连续 {InvalidReceiveBurstThreshold} 次无效接收（空帧），自动判定设备已断开");
-                    }
-                }
-                else
-                {
-                    // 收到有效数据，重置所有故障计数器（说明设备恢复正常）
-                    if (_invalidReceiveBurstCount > 0 || _sendFailureCount > 0)
-                    {
-                        SystemLogger.Info(nameof(CanDevice), $"收到有效数据，重置故障计数 (接收无效计数={_invalidReceiveBurstCount}, 发送失败计数={_sendFailureCount})");
-                    }
-                    ResetIoState();
-                }
             }
             catch (Exception ex)
             {
@@ -176,6 +155,11 @@ namespace W12_EPS_Battery
             }
 
             return frames;
+        }
+
+        internal void MarkCommunicationDisconnected(string reason)
+        {
+            MarkDisconnected(reason);
         }
 
         // ========== 私有辅助方法 ==========
@@ -199,7 +183,6 @@ namespace W12_EPS_Battery
         /// </summary>
         private void ResetIoState()
         {
-            _invalidReceiveBurstCount = 0;
             _sendFailureCount = 0;
         }
     }
